@@ -1,7 +1,7 @@
 {
   "last_updated": "202610",
   "last_updated_label": "October 2026",
-  "generated_at": "2026-11-06T09:24:29",
+  "generated_at": "2026-11-27T09:44:26",
   "months": {
     "202601": {
       "FFGGAUL": {
@@ -409138,12 +409138,12 @@
                   "pct": 4.9
                 },
                 {
-                  "label": "INDIHOME - ONT - RESTART ONT - ONT sering hang",
+                  "label": "INDIHOME - DROP CORE - SAMBUNG DROP CORE - Dropcore putus karena tertimpa/tertabrak",
                   "n": 97,
                   "pct": 4.8
                 },
                 {
-                  "label": "INDIHOME - DROP CORE - SAMBUNG DROP CORE - Dropcore putus karena tertimpa/tertabrak",
+                  "label": "INDIHOME - ONT - RESTART ONT - ONT sering hang",
                   "n": 97,
                   "pct": 4.8
                 }
@@ -409740,12 +409740,12 @@
                     "pct": 0.9
                   },
                   {
-                    "label": "GAMAS - FEEDER - FORCE MAJEUR (BENCANA ALAM, KELAKAAN, LAINNYA)",
+                    "label": "GAMAS - DISTRIBUSI - FORCE MAJEUR (BENCANA ALAM, KELAKAAN, LAINNYA)",
                     "n": 11,
                     "pct": 0.4
                   },
                   {
-                    "label": "GAMAS - DISTRIBUSI - FORCE MAJEUR (BENCANA ALAM, KELAKAAN, LAINNYA)",
+                    "label": "GAMAS - FEEDER - FORCE MAJEUR (BENCANA ALAM, KELAKAAN, LAINNYA)",
                     "n": 11,
                     "pct": 0.4
                   },
@@ -409755,7 +409755,7 @@
                     "pct": 0.4
                   },
                   {
-                    "label": "GAMAS - OLT - CATUAN PLN OFF",
+                    "label": "GAMAS - OLT - SFP",
                     "n": 8,
                     "pct": 0.3
                   }
