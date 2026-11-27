@@ -1,7 +1,7 @@
 {
   "last_updated": "202610",
   "last_updated_label": "October 2026",
-  "generated_at": "2026-11-06T09:24:21",
+  "generated_at": "2026-11-27T09:44:13",
   "months": {
     "202601": {
       "FFGGAUL": {
@@ -410653,12 +410653,12 @@
                     "pct": 1.7
                   },
                   {
-                    "label": "GAMAS - DISTRIBUSI - PIHAK KETIGA (PROYEK UTILITAS, INSTANSI)",
+                    "label": "GAMAS - FEEDER - FORCE MAJEUR (BENCANA ALAM, KERUSUHAN, KEBAKARAN)",
                     "n": 4,
                     "pct": 0.6
                   },
                   {
-                    "label": "GAMAS - FEEDER - FORCE MAJEUR (BENCANA ALAM, KERUSUHAN, KEBAKARAN)",
+                    "label": "GAMAS - DISTRIBUSI - PIHAK KETIGA (PROYEK UTILITAS, INSTANSI)",
                     "n": 4,
                     "pct": 0.6
                   },
@@ -410668,7 +410668,7 @@
                     "pct": 0.4
                   },
                   {
-                    "label": "HSI - CUSTOMER - OPTIK AKSES CUT (DROPCORE)",
+                    "label": "GAMAS - FEEDER - PIHAK KETIGA (PROYEK UTILITAS, INSTANSI)",
                     "n": 3,
                     "pct": 0.4
                   }
