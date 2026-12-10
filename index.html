@@ -747,6 +747,29 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
 #trNotifList time{display:block;font-size:.7rem;color:var(--muted);margin-top:2px}
 .tr-notif-foot{padding:8px 14px;font-size:.72rem;color:var(--muted)}
 .tr-notif-foot button{background:none;border:none;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;margin-left:4px}
+/* kalender di samping Board */
+.kb-wrap{display:flex;gap:16px;align-items:flex-start}
+.kb-wrap .kb-board{flex:1;min-width:0}
+.kb-cal{width:304px;flex-shrink:0;border:1px solid #E7E1D5;border-radius:8px;padding:12px;background:#fff}
+.kc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:.88rem}
+.kc-nav{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:0 8px}
+.kc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.kc-dow{font-size:.68rem;color:var(--muted);padding-bottom:3px}
+.kc-day{position:relative;font:inherit;font-size:.76rem;line-height:28px;border:1px solid transparent;border-radius:6px;background:none;color:var(--text)}
+.kc-day.today{border-color:var(--navy)}
+button.kc-day{cursor:pointer;background:#EEF2F6;font-weight:700}
+.kc-day.has::after{content:'';position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--dot)}
+button.kc-day.picked{background:var(--navy);color:#fff}
+.kc-list{list-style:none;margin:10px 0 0;padding:0;max-height:240px;overflow-y:auto}
+.kc-list li{border-left:3px solid;padding:2px 0 2px 9px;margin-bottom:9px}
+.kc-list li.past{opacity:.55}
+.kc-list li.kc-empty{border:none;padding-left:0;font-size:.76rem;color:var(--muted)}
+.kc-item{display:block;width:100%;text-align:left;background:none;border:none;padding:0;font:inherit;color:var(--text);cursor:pointer}
+.kc-item b{display:block;font-size:.76rem;font-weight:700}
+.kc-item span{display:block;font-size:.78rem;line-height:1.4;overflow-wrap:anywhere}
+.kc-list a{display:block;font-size:.72rem;color:#2A6BB0;overflow-wrap:anywhere}
+.kc-list small{display:block;font-size:.68rem;color:var(--red);margin-top:2px}
+@media (max-width:1000px){.kb-wrap{flex-direction:column;align-items:stretch}.kb-cal{width:auto}}
 </style>
 </head>
 <body>
@@ -1423,7 +1446,7 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
       <div id="trackerContent" style="display:none">
         <div class="card pt-section">
           <div class="pt-toolbar"><h2>Board</h2><span id="ptSync" style="font-size:.76rem;font-weight:600"></span></div>
-          <div class="kb-board" id="ptBoard"></div>
+          <div class="kb-wrap"><div class="kb-board" id="ptBoard"></div><aside class="kb-cal" id="kbCal" aria-label="Kalender jadwal"></aside></div>
         </div>
         <div class="card">
           <div class="pt-toolbar">
@@ -4007,6 +4030,7 @@ function kbRender(){
   const btn=document.createElement('button'); btn.className='kb-add'; btn.textContent='+ Add list';
   btn.onclick=()=>_kbInput(btn,'','List name, then Enter',kbAddList);
   addCol.appendChild(btn); board.appendChild(addCol);
+  kbCalRender();
 }
 
 function _kbCardEl(c){
@@ -4028,6 +4052,95 @@ function _kbCardEl(c){
   card.onclick=()=>kbOpenCard(c.id);
   card.onkeydown=e=>{ if(e.key==='Enter') kbOpenCard(c.id); };
   return card;
+}
+
+// ── Kalender jadwal dari kartu Board ───────────────────────────────────────
+// Tanggal diambil dari "Due date" kartu; kalau kosong, dibaca dari judulnya
+// (mis. "Selasa/ 15 Desember 2026 13.30"). Jam dibaca dari judul.
+const _KC_MONTHS={jan:0,feb:1,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,agu:7,ags:7,aug:7,sep:8,okt:9,oct:9,nov:10,nop:10,des:11,dec:11};
+const _KC_DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const _KC_MONTH_ID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let _kcView=null, _kcShown=null, _kcDay='';
+
+const _kcKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function _kcDate(y,m,d){ const x=new Date(y,m,d); return x.getMonth()===m&&x.getDate()===d?x:null; }
+function kbParseEvent(c){
+  let title=String(c.name||''), date=null;
+  const word=/\b(\d{1,2})\s+(januari|january|jan|februari|february|feb|maret|march|mar|april|apr|mei|may|juni|june|jun|juli|july|jul|agustus|august|agu|ags|aug|september|sept|sep|oktober|october|okt|oct|november|nopember|nov|desember|december|des|dec)\b\.?(?:\s+(\d{4}))?/i.exec(title);
+  const num=/\b(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})\b/.exec(title);
+  if(word){ date=_kcDate(+(word[3]||new Date().getFullYear()), _KC_MONTHS[word[2].slice(0,3).toLowerCase()], +word[1]); title=title.replace(word[0],' '); }
+  else if(num){ date=_kcDate(+num[3], +num[2]-1, +num[1]); title=title.replace(num[0],' '); }
+  const due=/^(\d{4})-(\d{2})-(\d{2})/.exec(c.dueDate||'');
+  if(due) date=_kcDate(+due[1], +due[2]-1, +due[3]);
+  if(!date) return null;
+  const t=/\b([01]?\d|2[0-3])[.:]([0-5]\d)\b/.exec(title);
+  if(t) title=title.replace(t[0],' ');
+  const said=/\b(senin|selasa|rabu|kamis|jumat|jum'at|jum’at|sabtu|minggu)\b/i.exec(title);
+  let wrongDay='';
+  if(said){
+    const norm=said[1].toLowerCase().replace(/['’]/,'');
+    if(norm!==_KC_DAYS[date.getDay()].toLowerCase()) wrongDay=said[1];
+    title=title.replace(said[0],' ');
+  }
+  title=title.replace(/\b(pukul|jam|wib|wita|wit)\b/gi,' ').replace(/^[\s\/,|:–-]+|[\s\/,|:–-]+$/g,'').replace(/\s{2,}/g,' ');
+  const lines=String(c.notes||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const url=(String(c.notes||'').match(/https?:\/\/[^\s<>"”’]+/)||[''])[0];
+  const agenda=title || lines.find(x=>!/^https?:\/\//.test(x)) || 'Video conference';
+  return {id:c.id, key:_kcKey(date), date, time:t?t[1].padStart(2,'0')+'.'+t[2]:'', agenda, url, wrongDay,
+          color:KB_LABELS[(c.labels||[])[0]]||'#2A3F5E'};
+}
+function kbEvents(){
+  const out=[];
+  kbLists.forEach(l=>l.cards.forEach(c=>{ const e=kbParseEvent(c); if(e) out.push(Object.assign(e,{list:l.name})); }));
+  return out.sort((a,b)=>(a.key+a.time).localeCompare(b.key+b.time));
+}
+function kbCalStep(dir){ const v=_kcShown||new Date(); _kcView=new Date(v.getFullYear(), v.getMonth()+dir, 1); _kcDay=''; kbCalRender(); }
+function kbCalRender(){
+  const box=$('kbCal'); if(!box) return;
+  const events=kbEvents(), today=_kcKey(new Date());
+  // ikut jadwal terdekat sampai pengguna sendiri berpindah bulan
+  const upcoming=events.find(e=>e.key>=today)||events[events.length-1];
+  const base=upcoming?upcoming.date:new Date();
+  _kcShown=_kcView||new Date(base.getFullYear(), base.getMonth(), 1);
+  const y=_kcShown.getFullYear(), m=_kcShown.getMonth(), month=_kcKey(_kcShown).slice(0,7);
+  const lead=(new Date(y,m,1).getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  let cells=['Sn','Sl','Rb','Km','Jm','Sb','Mg'].map(d=>`<span class="kc-dow">${d}</span>`).join('')+'<span></span>'.repeat(lead);
+  for(let d=1;d<=days;d++){
+    const key=month+'-'+String(d).padStart(2,'0'), hit=events.filter(e=>e.key===key);
+    const cls='kc-day'+(key===today?' today':'')+(hit.length?' has':'')+(key===_kcDay?' picked':'');
+    cells+=hit.length
+      ? `<button type="button" class="${cls}" data-day="${key}" style="--dot:${hit[0].color}" aria-label="${d} ${_KC_MONTH_ID[m]}, ${hit.length} jadwal">${d}</button>`
+      : `<span class="${cls}">${d}</span>`;
+  }
+  box.innerHTML=`<div class="kc-head"><button type="button" class="kc-nav" aria-label="Bulan sebelumnya">‹</button>
+      <strong>${_KC_MONTH_ID[m]} ${y}</strong><button type="button" class="kc-nav" aria-label="Bulan berikutnya">›</button></div>
+    <div class="kc-grid">${cells}</div><ul class="kc-list"></ul>`;
+  const [prev,next]=box.querySelectorAll('.kc-nav');
+  prev.onclick=e=>{ e.stopPropagation(); kbCalStep(-1); };
+  next.onclick=e=>{ e.stopPropagation(); kbCalStep(1); };
+  box.querySelectorAll('button.kc-day').forEach(b=>b.onclick=e=>{ e.stopPropagation(); _kcDay=_kcDay===b.dataset.day?'':b.dataset.day; kbCalRender(); });
+  const ul=box.querySelector('.kc-list');
+  const shown=events.filter(e=>_kcDay?e.key===_kcDay:e.key.startsWith(month));
+  if(!shown.length){ ul.innerHTML='<li class="kc-empty">Belum ada jadwal di bulan ini.</li>'; return; }
+  shown.forEach(e=>{
+    const li=document.createElement('li');
+    if(e.key<today) li.className='past';
+    li.style.borderLeftColor=e.color;
+    const open=document.createElement('button'); open.type='button'; open.className='kc-item'; open.title='Buka kartu ('+e.list+')';
+    const when=document.createElement('b');
+    when.textContent=`${_KC_DAYS[e.date.getDay()]}, ${e.date.getDate()} ${_KC_MONTH_ID[e.date.getMonth()].slice(0,3)}${e.time?' · '+e.time:''}`;
+    const what=document.createElement('span'); what.textContent=e.agenda;
+    open.append(when,what); open.onclick=()=>kbOpenCard(e.id); li.appendChild(open);
+    if(/^https?:\/\//i.test(e.url)){
+      const a=document.createElement('a'); a.href=e.url; a.target='_blank'; a.rel='noopener noreferrer';
+      a.textContent=e.url.replace(/^https?:\/\//,''); li.appendChild(a);
+    }
+    if(e.wrongDay){
+      const w=document.createElement('small'); w.textContent=`Judul kartu menulis ${e.wrongDay}, tanggalnya jatuh ${_KC_DAYS[e.date.getDay()]}.`;
+      li.appendChild(w);
+    }
+    ul.appendChild(li);
+  });
 }
 
 // ── Detail kartu ──
