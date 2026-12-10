@@ -640,35 +640,79 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
 @media(max-width:480px){
   .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
 }
-/* ── Project Tracker: papan kartu (gaya Trello) ── */
-.kb-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,260px);gap:12px;overflow-x:auto;padding:12px 0 4px;align-items:start}
-.kb-col{background:rgba(42,63,94,.06);border-radius:10px;padding:10px;min-height:120px;border:2px solid transparent}
-.kb-col.kb-over{border-color:var(--teal);background:rgba(42,63,94,.11)}
-.kb-col-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:8px}
-.kb-count{background:#fff;border-radius:99px;padding:1px 8px;font-size:.72rem}
-.kb-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 11px;margin-bottom:8px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.07)}
-.kb-card:hover{box-shadow:0 3px 9px rgba(0,0,0,.13)}
-.kb-card.dragging{opacity:.4}
-.kb-card:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.kb-title{font-size:.85rem;font-weight:600;line-height:1.35;margin-bottom:6px;overflow-wrap:anywhere}
-.kb-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted)}
-.kb-meta .kb-late{color:var(--red);font-weight:700}
-.kb-bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:8px}
-.kb-bar i{display:block;height:100%}
-.kb-add{width:100%;background:none;border:1px dashed var(--border);border-radius:8px;padding:6px;font:inherit;font-size:.75rem;color:var(--muted);cursor:pointer}
-.kb-add:hover{background:#fff;color:var(--navy)}
-.kb-col-head{gap:4px}
-.kb-name{flex:1;min-width:0;text-align:left;background:none;border:none;font:inherit;font-size:.82rem;font-weight:700;color:var(--navy);cursor:text;overflow-wrap:anywhere}
-.kb-mini{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0 3px}
+/* ── Project Tracker: tampilan ringkas ──────────────────────────────────── */
+#page-tracker .card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
+#page-tracker .pt-section{margin-bottom:20px}
+#page-tracker .pt-toolbar{background:none;border-radius:0;padding:0;margin-bottom:12px}
+#page-tracker .pt-toolbar h2{font-size:1rem;font-weight:700;color:var(--text);letter-spacing:0}
+#page-tracker .btn-add{background:var(--navy);color:#fff;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:6px}
+#page-tracker .btn-add:hover{background:#1E2F49;color:#fff;transform:none;box-shadow:none}
+
+/* ringkasan: tab angka, bukan kotak besar */
+#page-tracker .pt-summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;border-bottom:1px solid #E7E1D5;margin:0 0 12px}
+.pt-tab{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 0;font:inherit;font-size:.85rem;color:var(--muted);cursor:pointer}
+.pt-tab b{margin-left:5px;font-weight:700;color:var(--text)}
+.pt-tab:hover{color:var(--text)}
+.pt-tab.active{color:var(--text);font-weight:600;border-bottom-color:var(--navy)}
+.pt-tab.alert b{color:var(--red)}
+.pt-tab:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.pt-breakdown{margin-left:auto;font-size:.78rem;color:var(--muted);padding:8px 0}
+
+/* filter satu baris */
+#page-tracker .pt-filters{align-items:center;gap:8px;margin-bottom:12px}
+#page-tracker .search-input{width:220px;font-size:.83rem;padding:6px 11px;border:1px solid #D9D2C4;border-radius:6px;background:#fff}
+#page-tracker .pt-filters select{min-width:0;font-size:.83rem;padding:6px 8px;border:1px solid #D9D2C4;border-radius:6px}
+#page-tracker .pt-filters .pt-reset{border:none;background:none;color:var(--muted);font-size:.8rem;font-weight:500;padding:6px 4px;text-decoration:underline}
+#page-tracker .pt-filters .pt-reset:hover{background:none;color:var(--text)}
+#page-tracker .pt-count{font-size:.78rem}
+
+/* tabel */
+#page-tracker thead th{background:#fff;color:var(--muted);text-transform:none;letter-spacing:0;font-size:.78rem;font-weight:600;border-bottom:1px solid #E7E1D5}
+#page-tracker tbody td{font-size:.86rem;padding:10px 12px}
+#page-tracker tbody tr.main-row{border-bottom:1px solid #EFEAE0}
+#page-tracker tbody tr.sub-row{background:#FAF8F4}
+#page-tracker tbody tr.sub-row:hover{background:#F4F1EA}
+#page-tracker tbody tr.sub-row td{font-size:.82rem;padding:8px 12px}
+#page-tracker .pt-status,#page-tracker .pt-priority{font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:4px}
+#page-tracker .pt-priority.high,#page-tracker .pt-priority.medium,#page-tracker .pt-priority.low{background:none;padding-left:0}
+#page-tracker .btn-add-sub,#page-tracker .btn-notes{font-size:.76rem;padding:2px 8px;border:1px solid #D9D2C4;color:var(--muted)}
+#page-tracker .btn-del{font-size:.8rem;color:#A89C8C}
+#page-tracker .row-expand{font-size:.8rem}
+#page-tracker .drag-handle{font-size:.95rem;color:#B3A798}
+.pt-prog-track{height:5px}
+.pt-prog-pct{font-weight:600;font-size:.8rem}
+
+/* papan kartu */
+.kb-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,264px);gap:12px;overflow-x:auto;padding-bottom:6px;align-items:start}
+.kb-col{background:#fff;border:1px solid #E7E1D5;border-radius:8px;padding:10px}
+.kb-col.kb-over{border-color:var(--navy);background:#F7F9FC}
+.kb-col-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;min-height:24px}
+.kb-name{min-width:0;text-align:left;background:none;border:none;padding:0 2px;font:inherit;font-size:.85rem;font-weight:600;color:var(--text);cursor:text;overflow-wrap:anywhere}
+.kb-count{font-size:.78rem;color:var(--muted);margin-right:auto}
+.kb-mini{background:none;border:none;color:#A89C8C;cursor:pointer;font-size:.85rem;padding:0 3px}
+.kb-mini:hover{color:var(--text)}
 .kb-mini:disabled{opacity:.25;cursor:default}
-.kb-col-new{background:transparent}
-.kb-input{width:100%;box-sizing:border-box;padding:7px 9px;border:1.5px solid var(--teal);border-radius:8px;font:inherit;font-size:.8rem;outline:none}
+@media (hover:hover){.kb-col-head .kb-mini{opacity:0}.kb-col:hover .kb-col-head .kb-mini,.kb-col-head:focus-within .kb-mini{opacity:1}.kb-col:hover .kb-col-head .kb-mini:disabled{opacity:.25}}
+.kb-card{background:#fff;border:1px solid #DDD6C8;border-radius:6px;padding:9px 10px;margin-bottom:7px;cursor:grab;box-shadow:0 1px 2px rgba(30,26,20,.06)}
+.kb-card:hover{border-color:#B9AF9D}
+.kb-card.dragging{opacity:.4}
+.kb-card:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.kb-title{font-size:.83rem;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.kb-meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:.72rem;color:var(--muted)}
+.kb-meta:not(:empty){margin-top:6px}
+.kb-meta .kb-late{color:var(--red);font-weight:600}
+.kb-add{width:100%;background:none;border:none;border-radius:6px;padding:6px 4px;font:inherit;font-size:.8rem;text-align:left;color:var(--muted);cursor:pointer}
+.kb-add:hover{background:#F4F1EA;color:var(--text)}
+.kb-col-new{background:none;border-style:dashed}
+.kb-input{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--navy);border-radius:6px;font:inherit;font-size:.82rem;outline:none}
 .kb-labels{display:flex;gap:4px;margin-bottom:6px}
-.kb-labels i{width:30px;height:6px;border-radius:99px}
-#kbModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:501;background:var(--card);border-radius:14px;width:520px;max-width:96vw;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:20px}
-#kbModal label{font-size:.72rem;font-weight:700;color:var(--navy);display:block;margin:12px 0 5px;text-transform:uppercase}
-#kbModal input:not([type=checkbox]),#kbModal textarea,#kbModal select{width:100%;box-sizing:border-box;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.85rem;background:#fff}
-.kb-label-btn{width:46px;height:26px;border:none;border-radius:6px;color:#fff;font-weight:700;cursor:pointer;margin-right:6px}
+.kb-labels i{width:28px;height:4px;border-radius:99px}
+#kbModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:501;background:#fff;border-radius:10px;width:520px;max-width:96vw;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.22);padding:20px}
+#kbModal label{font-size:.76rem;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px}
+#kbModal input:not([type=checkbox]),#kbModal textarea,#kbModal select{width:100%;box-sizing:border-box;padding:8px 11px;border:1px solid #D9D2C4;border-radius:6px;font:inherit;font-size:.85rem;background:#fff}
+#kbModal .btn-add{padding:7px 14px;background:var(--navy);border-radius:6px}
+#kbModal .btn-export{background:#fff;color:var(--text);border:1px solid #D9D2C4}
+.kb-label-btn{width:40px;height:22px;border:none;border-radius:4px;color:#fff;font-weight:700;cursor:pointer;margin-right:6px}
 .kb-item{display:flex;gap:8px;align-items:center;font-size:.83rem;padding:3px 0}
 .kb-item span{flex:1;overflow-wrap:anywhere}
 </style>
@@ -1336,17 +1380,14 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
     <div class="page" id="page-tracker">
       <div class="loading" id="trackerLoading"><div class="spinner"></div> Loading…</div>
       <div id="trackerContent" style="display:none">
-        <div class="card" style="margin-bottom:16px">
+        <div class="pt-section">
           <div class="pt-toolbar"><h2>Board</h2></div>
           <div class="kb-board" id="ptBoard"></div>
         </div>
         <div class="card">
           <div class="pt-toolbar">
             <h2>Projects</h2>
-            <div style="display:flex;gap:8px;align-items:center">
-              <input class="search-input" type="text" placeholder="🔍 Search…" oninput="filterProjects(this.value)"/>
-              <button class="btn-add" onclick="openAddProjectModal()">+ Add Project</button>
-            </div>
+            <button class="btn-add" onclick="openAddProjectModal()">+ Add project</button>
           </div>
           <div class="save-bar" id="saveBanner" style="display:none">
             <span>💾 Changes are saved in this browser only. Other people won't see them until you export and publish projects.json.</span>
@@ -1354,11 +1395,12 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
           </div>
           <div class="pt-summary" id="ptSummary"></div>
           <div class="pt-filters">
-            <div><label for="ptFStatus">Status</label><select id="ptFStatus" onchange="ptSetFilter('status',this.value)"></select></div>
-            <div><label for="ptFPriority">Priority</label><select id="ptFPriority" onchange="ptSetFilter('priority',this.value)"></select></div>
-            <div><label for="ptFPic" title="Matches the project PIC or any of its subtask PICs">PIC</label><select id="ptFPic" onchange="ptSetFilter('pic',this.value)"></select></div>
-            <div><label for="ptFCategory">Category</label><select id="ptFCategory" onchange="ptSetFilter('category',this.value)"></select></div>
-            <button class="pt-reset" onclick="ptResetFilters()">Reset filters</button>
+            <input class="search-input" type="text" placeholder="Search projects" aria-label="Search projects" oninput="filterProjects(this.value)"/>
+            <select id="ptFStatus" aria-label="Status" onchange="ptSetFilter('status',this.value)"></select>
+            <select id="ptFPriority" aria-label="Priority" onchange="ptSetFilter('priority',this.value)"></select>
+            <select id="ptFPic" aria-label="PIC" title="Matches the project PIC or any of its subtask PICs" onchange="ptSetFilter('pic',this.value)"></select>
+            <select id="ptFCategory" aria-label="Category" onchange="ptSetFilter('category',this.value)"></select>
+            <button class="pt-reset" onclick="ptResetFilters()">Reset</button>
             <span class="pt-count" id="ptCount"></span>
           </div>
           <div class="pt-table-wrap">
@@ -3933,10 +3975,10 @@ function _kbCardEl(c){
     ${(c.labels||[]).length?`<div class="kb-labels">${c.labels.filter(x=>KB_LABELS[x]).map(x=>`<i style="background:${KB_LABELS[x]}" title="${x}"></i>`).join('')}</div>`:''}
     <div class="kb-title">${_trClean(c.name)}</div>
     <div class="kb-meta">
-      ${c.dueDate?`<span class="${late?'kb-late':''}">📅 ${_fmtDate(c.dueDate)}${late?' ⚠':''}</span>`:''}
-      ${total?`<span>☑ ${done}/${total}</span>`:''}
-      ${c.notes?'<span title="Has description">📝</span>':''}
-      ${c.pic?`<span>👤 ${_trClean(c.pic)}</span>`:''}
+      ${c.dueDate?`<span class="${late?'kb-late':''}">Due ${_fmtDate(c.dueDate)}</span>`:''}
+      ${total?`<span>${done}/${total} done</span>`:''}
+      ${c.notes?'<span title="Has description">≡</span>':''}
+      ${c.pic?`<span>${_trClean(c.pic)}</span>`:''}
     </div>`;
   card.addEventListener('dragstart',e=>{ _drag={type:'card',id:c.id}; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',c.id); setTimeout(()=>card.classList.add('dragging'),0); });
   card.addEventListener('dragend',()=>{ card.classList.remove('dragging'); document.querySelectorAll('.kb-over').forEach(x=>x.classList.remove('kb-over')); _drag=null; });
@@ -4074,7 +4116,7 @@ function renderTable(projects){
       </td>
       <td id="pprog_${p.id}">${_projProgressCell(p)}</td>
       <td style="color:var(--muted);font-size:.92rem"><span class="editable" onclick="editCell(this,'${p.id}','category')">${fmt(p.category)}</span></td>
-      <td><button class="btn-del" onclick="deleteProject('${p.id}')" title="Delete">🗑️</button></td>`;
+      <td><button class="btn-del" onclick="deleteProject('${p.id}')" title="Delete">✕</button></td>`;
     tbody.appendChild(mainRow);
     _attachDrag(mainRow,'project',p.id,null);
 
@@ -4095,7 +4137,7 @@ function renderTable(projects){
           ↳ <span class="editable" onclick="editCell(this,'${s.id}','name',true,'${p.id}')">${fmt(s.name)}</span>
         </td>
         <td class="pt-status-cell"><span class="editable" onclick="editSelect(this,'${s.id}','status',STATUS_OPTIONS,true,'${p.id}')" title="Click to change status" style="cursor:pointer"><span class="pt-status ${sCls}">${fmt(s.status)}</span></span></td>
-        <td><button class="btn-notes ${s.notes||s.blockers?'has-notes':''}" onclick="openSubtaskNotes('${s.id}','${p.id}')" title="${s.notes||s.blockers?'View/edit notes':'Add notes'}">${s.notes||s.blockers?'📝':'📋'} <span>${s.notes||s.blockers?'Notes':'+ Notes'}</span></button></td>
+        <td><button class="btn-notes ${s.notes||s.blockers?'has-notes':''}" onclick="openSubtaskNotes('${s.id}','${p.id}')" title="${s.notes||s.blockers?'View/edit notes':'Add notes'}"><span>${s.notes||s.blockers?'Notes':'+ Notes'}</span></button></td>
         <td><span class="editable" onclick="editCell(this,'${s.id}','pic',true,'${p.id}')">${fmt(s.pic)}</span></td>
         <td><span class="editable" onclick="editSelect(this,'${s.id}','priority',PRIORITY_OPTIONS,true,'${p.id}')"><span class="pt-priority ${sPriCls}">● ${fmt(s.priority)}</span></span></td>
         <td style="font-size:.88rem">
@@ -4106,7 +4148,7 @@ function renderTable(projects){
         </td>
         <td>${_progressSlider(s.id, sPct, true, p.id)}</td>
         <td style="color:var(--muted);font-size:.88rem"><span class="editable" onclick="editCell(this,'${s.id}','category',true,'${p.id}')">${fmt(s.category)}</span></td>
-        <td><button class="btn-del" onclick="deleteSubtask('${p.id}','${s.id}')" title="Delete subtask">🗑️</button></td>`;
+        <td><button class="btn-del" onclick="deleteSubtask('${p.id}','${s.id}')" title="Delete subtask">✕</button></td>`;
       tbody.appendChild(sr);
       _attachDrag(sr,'subtask',s.id,p.id);
     });
@@ -4272,7 +4314,7 @@ function saveLocal(){
 // ─── PROJECT TRACKER · DATA BERSAMA (Google Sheets) ─────────────────────────
 // Isi dengan URL web app Apps Script (berakhiran /exec). Kosong = tracker
 // hanya tersimpan di browser masing-masing, seperti sebelumnya.
-const TRACKER_API = '';
+const TRACKER_API = 'https://script.google.com/macros/s/AKfycbzWnxDJw7f6iHRAC46z-U_jmZm18r7X0tMC1xQ0EDevTU7_9uPO5jVNVmYdsfnWCKS5/exec';
 const TRACKER_POLL_MS = 15000;
 const TR_FIELDS = ['name','status','priority','pic','startDate','dueDate','progress','category','notes','blockers','notesUpdated','dueDateHistory'];
 const _trState = () => Object.assign(_trFlatten(allProjects), _kbFlatten(kbLists));
@@ -4993,20 +5035,18 @@ function _ptBuildFilters(){
 function _renderPtSummary(){
   const el=$('ptSummary'); if(!el) return;
   const all=allProjects, fl=all.map(_ptFlags);
-  const cnt=pred=>all.filter(pred).length;
-  const sum=k=>fl.reduce((t,f)=>t+f[k],0);
-  const cards=[
-    {k:'',            n:all.length,                                  l:'Total projects', s:`${cnt(p=>p.status==='Completed')} completed`},
-    {k:'inprogress',  n:cnt(p=>p.status==='In Progress'),            l:'In progress',    s:`${cnt(p=>p.status==='Not Started')} not started · ${cnt(p=>p.status==='On Hold')} on hold`},
-    {k:'overdue',     n:fl.filter(f=>f.overdue).length,              l:'Overdue',        s:`${fl.filter(f=>f.overdueSelf).length} project · ${sum('overdueSubs')} subtask`, alert:true},
-    {k:'soon',        n:fl.filter(f=>f.soon).length,                 l:'Due in 7 days',  s:`${fl.filter(f=>f.soonSelf).length} project · ${sum('soonSubs')} subtask`},
-    {k:'blocked',     n:fl.filter(f=>f.blocked).length,              l:'Blocked',        s:`${sum('blockedSubs')} subtask with a blocker`, alert:true},
+  const cnt=st=>all.filter(p=>p.status===st).length;
+  const tabs=[
+    ['','All',all.length],
+    ['inprogress','In progress',cnt('In Progress')],
+    ['overdue','Overdue',fl.filter(f=>f.overdue).length,true],
+    ['soon','Due in 7 days',fl.filter(f=>f.soon).length],
+    ['blocked','Blocked',fl.filter(f=>f.blocked).length,true],
   ];
-  el.innerHTML=cards.map(c=>{
-    const on = c.k ? ptF.quick===c.k : !ptF.quick;
-    return `<button type="button" class="pt-card${c.alert&&c.n?' alert':''}${on?' active':''}" onclick="ptQuick('${c.k}')" aria-pressed="${on}">
-      <span class="n">${c.n}</span><span class="l">${c.l}</span><span class="s">${c.s}</span></button>`;
-  }).join('');
+  el.innerHTML=tabs.map(([k,label,n,alert])=>{
+    const on = k ? ptF.quick===k : !ptF.quick;
+    return `<button type="button" class="pt-tab${alert&&n?' alert':''}${on?' active':''}" onclick="ptQuick('${k}')" aria-pressed="${on}">${label}<b>${n}</b></button>`;
+  }).join('')+`<span class="pt-breakdown">${cnt('Completed')} completed · ${cnt('Not Started')} not started · ${cnt('On Hold')} on hold</span>`;
 }
 
 // ─── DRILL PANEL ─────────────────────────────────────────────────────────────
