@@ -728,6 +728,25 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
 #page-tracker tbody tr.main-row:hover{background:#EAF0F7}
 #page-tracker tbody tr.sub-row{background:#F6F9FC}
 #page-tracker tbody tr.sub-row:hover{background:#EAF0F7}
+/* judul Board & Projects */
+#page-tracker .pt-toolbar h2{font-size:1.8rem;line-height:1.25}
+/* penanda NEW */
+.tr-new{display:inline-block;vertical-align:middle;margin-left:6px;line-height:0}
+.kb-card .tr-new{float:right;margin:-2px -3px 2px 6px}
+.kb-col-head .tr-new{margin-left:0}
+/* lonceng riwayat */
+#trBell{position:relative;background:none;border:1px solid var(--border);border-radius:99px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer}
+#trBell:hover{color:var(--text);background:#fff}
+#trBellCount{position:absolute;top:-5px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#D62828;color:#fff;font-size:.62rem;font-weight:700;line-height:16px;text-align:center}
+#trNotifPanel{display:none;position:fixed;top:50px;right:14px;width:360px;max-width:calc(100vw - 28px);background:#fff;border:1px solid #E7E1D5;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.16);z-index:400;color:var(--text)}
+.tr-notif-head{padding:11px 14px;font-weight:700;font-size:.86rem;border-bottom:1px solid #EFEAE0}
+#trNotifList{list-style:none;margin:0;padding:0;max-height:min(420px,60vh);overflow-y:auto}
+#trNotifList li{padding:9px 14px;border-bottom:1px solid #F3EFE7;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+#trNotifList li.unread{background:#FFF8DC}
+#trNotifList li.empty{color:var(--muted)}
+#trNotifList time{display:block;font-size:.7rem;color:var(--muted);margin-top:2px}
+.tr-notif-foot{padding:8px 14px;font-size:.72rem;color:var(--muted)}
+.tr-notif-foot button{background:none;border:none;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;margin-left:4px}
 </style>
 </head>
 <body>
@@ -782,6 +801,15 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span class="header-meta" id="headerDate"></span>
+      <button id="trBell" type="button" onclick="trToggleNotif()" aria-label="Riwayat perubahan" aria-expanded="false" title="Riwayat perubahan Project Tracker">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+        <span id="trBellCount" style="display:none"></span>
+      </button>
+      <div id="trNotifPanel">
+        <div class="tr-notif-head">Perubahan terbaru</div>
+        <ul id="trNotifList"></ul>
+        <div class="tr-notif-foot">Nama Anda: <b id="trNotifMe"></b> <button type="button" onclick="trRename()">ubah</button></div>
+      </div>
       <button onclick="clearDashboardCache()" title="Paksa reload data terbaru dari server" style="background:none;border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:99px;font-size:.68rem;font-weight:700;cursor:pointer;line-height:1.4">🔄 Clear Cache</button>
       <span class="live-badge">LIVE</span>
     </div>
@@ -1394,7 +1422,7 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
       <div class="loading" id="trackerLoading"><div class="spinner"></div> Loading…</div>
       <div id="trackerContent" style="display:none">
         <div class="card pt-section">
-          <div class="pt-toolbar"><h2>Board</h2></div>
+          <div class="pt-toolbar"><h2>Board</h2><span id="ptSync" style="font-size:.76rem;font-weight:600"></span></div>
           <div class="kb-board" id="ptBoard"></div>
         </div>
         <div class="card">
@@ -3947,7 +3975,7 @@ function kbRender(){
     const col=document.createElement('div'); col.className='kb-col';
     col.innerHTML=`<div class="kb-col-head">
         <button class="kb-name" title="Rename list">${_trClean(l.name)}</button>
-        <span class="kb-count">${l.cards.length}</span>
+        <span class="kb-count">${l.cards.length}${trNewBadge(l.id)}</span>
         <button class="kb-mini" title="Move list left" ${li===0?'disabled':''}>‹</button>
         <button class="kb-mini" title="Move list right" ${li===kbLists.length-1?'disabled':''}>›</button>
         <button class="kb-mini" title="Delete list">✕</button>
@@ -3988,7 +4016,7 @@ function _kbCardEl(c){
   card.className='kb-card'; card.draggable=true; card.tabIndex=0; card.dataset.id=c.id;
   card.innerHTML=`
     ${(c.labels||[]).length?`<div class="kb-labels">${c.labels.filter(x=>KB_LABELS[x]).map(x=>`<i style="background:${KB_LABELS[x]}" title="${x}"></i>`).join('')}</div>`:''}
-    <div class="kb-title">${_trClean(c.name)}</div>
+    <div class="kb-title">${trNewBadge(c.id)}${_trClean(c.name)}</div>
     <div class="kb-meta">
       ${c.dueDate?`<span class="${late?'kb-late':''}">Due ${_fmtDate(c.dueDate)}</span>`:''}
       ${total?`<span>${done}/${total} done</span>`:''}
@@ -4116,12 +4144,12 @@ function renderTable(projects){
         ${hasSubs?`<br><button class="row-expand ${p._open?'open':''}" onclick="toggleSubs('${p.id}')" title="Toggle subtasks">▶</button>`:''}
       </td>
       <td class="pt-name-cell" style="font-weight:600" title="${fmt(p.name)}">
-        <span class="editable" onclick="editCell(this,'${p.id}','name')">${fmt(p.name)}</span>
+        <span class="editable" onclick="editCell(this,'${p.id}','name')">${fmt(p.name)}</span>${trNewBadge(p.id)}
       </td>
       <td class="pt-status-cell"><span class="editable" onclick="editSelect(this,'${p.id}','status',STATUS_OPTIONS)" title="Click to change status" style="cursor:pointer"><span class="pt-status ${cls}">${fmt(p.status)}</span></span></td>
       <td>
         <button class="btn-add-sub" onclick="addSubtask('${p.id}')">+ Add</button>
-        ${subCount?`<span style="font-size:.82rem;color:var(--muted);margin-left:4px">${subCount} task${subCount>1?'s':''}</span>`:''}
+        ${subCount?`<span style="font-size:.82rem;color:var(--muted);margin-left:4px">${subCount} task${subCount>1?'s':''}</span>`:''}${(p.subtasks||[]).some(s=>_trIsNew(s.id))?trNewBadge(p.subtasks.find(s=>_trIsNew(s.id)).id):''}
       </td>
       <td><span class="editable" onclick="editCell(this,'${p.id}','pic')">${fmt(p.pic)}</span></td>
       <td><span class="editable" onclick="editSelect(this,'${p.id}','priority',PRIORITY_OPTIONS)"><span class="pt-priority ${priCls}">● ${fmt(p.priority)}</span></span></td>
@@ -4149,7 +4177,7 @@ function renderTable(projects){
       sr.innerHTML=`
         <td style="width:28px;text-align:center"><span class="drag-handle" title="Drag to reorder subtask" onmousedown="_dragAllowed=true">⠿</span></td>
         <td class="sub-indent pt-name-cell" title="${fmt(s.name)}">
-          ↳ <span class="editable" onclick="editCell(this,'${s.id}','name',true,'${p.id}')">${fmt(s.name)}</span>
+          ↳ <span class="editable" onclick="editCell(this,'${s.id}','name',true,'${p.id}')">${fmt(s.name)}</span>${trNewBadge(s.id)}
         </td>
         <td class="pt-status-cell"><span class="editable" onclick="editSelect(this,'${s.id}','status',STATUS_OPTIONS,true,'${p.id}')" title="Click to change status" style="cursor:pointer"><span class="pt-status ${sCls}">${fmt(s.status)}</span></span></td>
         <td><button class="btn-notes ${s.notes||s.blockers?'has-notes':''}" onclick="openSubtaskNotes('${s.id}','${p.id}')" title="${s.notes||s.blockers?'View/edit notes':'Add notes'}"><span>${s.notes||s.blockers?'Notes':'+ Notes'}</span></button></td>
@@ -4380,7 +4408,7 @@ function _trBuild(rows){
     o.dueDateHistory=hist;
     return o;
   };
-  const ok=rows.filter(r=>/^[A-Za-z0-9_-]+$/.test(r.id||'') && !/^k[lc]_/.test(r.id));
+  const ok=rows.filter(r=>/^[A-Za-z0-9_-]+$/.test(r.id||'') && !/^(k[lc]|ac)_/.test(r.id));
   ok.sort((a,b)=>(Number(a.order)-Number(b.order))||String(a.id).localeCompare(String(b.id)));
   return ok.filter(r=>!r.parentId).map(r=>{
     const p=toItem(r);
@@ -4394,7 +4422,7 @@ function _trBuild(rows){
 // Jangan menimpa layar saat pengguna sedang mengetik, memilih, atau menggeser.
 function _trEditing(){
   const a=document.activeElement, t=$('projectTable');
-  if(a && t && t.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return true;
+  if(a && t && t.contains(a) && a.type!=='range' && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return true;
   if(_drag) return true;
   if(a && $('ptBoard') && $('ptBoard').contains(a) && a.tagName==='INPUT') return true;
   return ['ptModal','stNotesModal','kbModal'].some(id=>$(id) && $(id).style.display==='block');
@@ -4450,6 +4478,7 @@ async function trackerSync(){
       const flat=_trState();
       data=await _trCall({seed:Object.keys(flat).map(id=>Object.assign({id},flat[id]))});
     }
+    trLoadActivity(data.rows);
     _trApply(data);
     _trStatus('● Tersinkron '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}), true);
   } catch(e){
@@ -4465,7 +4494,8 @@ async function trackerSync(){
 function _trPush(){
   if(!TRACKER_API || !_trShadow) return;
   const now=_trState();
-  _trQueue.push(..._trDiff(_trShadow, now));
+  const ops=_trDiff(_trShadow, now);
+  _trQueue.push(...ops, ..._trLogOps(_trShadow, now, ops));
   _trShadow=now;
   _trSaveQueue();
   trackerSync();
@@ -4478,7 +4508,133 @@ function trackerStart(){
   $('saveBanner').style.display='none';
   trackerSync();
   setInterval(()=>{ if(!document.hidden) trackerSync(); }, TRACKER_POLL_MS);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) trackerSync(); });
+  window.addEventListener('focus',()=>trackerSync());
 }
+
+// ─── PROJECT TRACKER · RIWAYAT PERUBAHAN & PENANDA NEW ──────────────────────
+// Catatan perubahan disimpan sebagai baris "ac_..." di tab Sheet yang sama
+// (parentId "_log"). Pembuat perubahan = nama yang diketik di browser itu.
+const TR_LOG_MAX = 100;
+const TR_NEW_MS = 3*24*60*60*1000;
+const TR_NAME_KEY = 'tracker_user', TR_SEEN_KEY = 'tracker_seen';
+let trActivity = [];
+let _trRecent = {};   // supaya edit beruntun pada item yang sama jadi satu catatan
+
+// Waktu pembuatan tersimpan di dalam id (lihat _newId).
+function _trCreatedAt(id){
+  const m=/^(?:kc_|kl_|p|s)([0-9a-z]{12})$/.exec(id||''); if(!m) return 0;
+  const t=parseInt(m[1].slice(0,8),36);
+  return t>1.7e12 && t<Date.now()+86400000 ? t : 0;
+}
+const _trIsNew = id => { const t=_trCreatedAt(id); return t>0 && Date.now()-t<TR_NEW_MS; };
+const _NEW_SVG = '<svg viewBox="0 0 48 26" width="38" height="21" aria-hidden="true"><path fill="#FFE98A" stroke="#F2C94C" stroke-width="1" d="M24 1l4 3 5-2 3 4 6-1v5l5 2-3 4 3 4-6 2v4l-6-1-3 4-5-2-3 3-4-3-5 2-3-4-6 1v-5l-5-2 3-4-3-4 6-2V5l6 1 3-4 5 2z"/><text x="24" y="17.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="12" font-weight="900" fill="#D62828">NEW</text></svg>';
+function trNewBadge(id){ return _trIsNew(id) ? `<span class="tr-new" title="Ditambahkan dalam 3 hari terakhir" aria-label="Baru">${_NEW_SVG}</span>` : ''; }
+
+function trUserName(){
+  let n=(localStorage.getItem(TR_NAME_KEY)||'').trim();
+  if(!n){
+    n=(window.prompt('Tulis nama Anda. Nama ini tampil di riwayat perubahan:')||'').trim().slice(0,40);
+    if(n) localStorage.setItem(TR_NAME_KEY,n);
+  }
+  return n||'Tanpa nama';
+}
+function trRename(){
+  const cur=localStorage.getItem(TR_NAME_KEY)||'';
+  const n=(window.prompt('Nama Anda:',cur)||'').trim().slice(0,40);
+  if(n){ localStorage.setItem(TR_NAME_KEY,n); trRenderNotif(); }
+}
+
+const _TR_FIELD_LABEL={name:'nama',status:'status',priority:'prioritas',pic:'PIC',startDate:'start date',dueDate:'due date',progress:'progress',category:'kategori',notes:'catatan',blockers:'blocker',labels:'label',checklist:'checklist'};
+function _trKind(id,row){
+  if(id.startsWith('kc_')) return 'kartu';
+  if(id.startsWith('kl_')) return 'list';
+  return row&&row.parentId ? 'subtask' : 'project';
+}
+// Ubah daftar operasi sinkronisasi menjadi kalimat yang bisa dibaca.
+function _trLogOps(before, after, ops){
+  const deleted=new Set(ops.filter(o=>o.op==='delete').map(o=>o.id));
+  const entries=[];
+  ops.forEach(op=>{
+    const row=op.op==='delete'?before[op.id]:after[op.id]; if(!row) return;
+    const kind=_trKind(op.id,row), title=`${kind} “${(row.name||'(tanpa nama)').slice(0,90)}”`;
+    if(op.op==='delete'){
+      if(!deleted.has(row.parentId)) entries.push([op.id,'del',`menghapus ${title}`]);
+      return;
+    }
+    if(op.create){ entries.push([op.id,'add',`menambah ${title}`]); return; }
+    const moved='parentId' in op.set;
+    if(moved){ entries.push([op.id,'move',`memindahkan ${title} ke list “${(after[row.parentId]||{}).name||'?'}”`]); }
+    let fields=Object.keys(op.set).filter(f=>_TR_FIELD_LABEL[f]);
+    // progress project yang punya subtask dihitung otomatis, bukan diubah orang
+    if(kind==='project' && Object.values(after).some(r=>r.parentId===op.id)) fields=fields.filter(f=>f!=='progress');
+    if(!fields.length) return;
+    let detail=fields.map(f=>_TR_FIELD_LABEL[f]).join(', ');
+    if(fields.length===1 && ['status','priority','pic','dueDate','progress'].includes(fields[0]))
+      detail+=` jadi ${row[fields[0]]||'kosong'}${fields[0]==='progress'?'%':''}`;
+    entries.push([op.id,'edit',`mengubah ${detail} pada ${title}`]);
+  });
+  if(!entries.length) return [];
+  const who=trUserName(), now=Date.now(), out=[];
+  entries.forEach(([ref,action,text])=>{
+    const key=ref+'|'+action, last=_trRecent[key];
+    const id=last && now-last.t<60000 ? last.id : _newId('ac_');
+    _trRecent[key]={id,t:now};
+    const set={parentId:'_log', name:text, pic:who, category:action, notesUpdated:new Date(now).toISOString()};
+    out.push({op:'patch',id,set,create:true});
+    trActivity=[{id,...set}].concat(trActivity.filter(a=>a.id!==id));
+  });
+  trActivity.slice(TR_LOG_MAX).forEach(a=>out.push({op:'delete',id:a.id}));
+  trActivity=trActivity.slice(0,TR_LOG_MAX);
+  trRenderNotif();
+  return out;
+}
+
+function trLoadActivity(rows){
+  const server=rows.filter(r=>/^ac_[A-Za-z0-9_-]+$/.test(r.id||''))
+    .map(r=>({id:r.id,name:_trClean(r.name),pic:_trClean(r.pic),category:_trClean(r.category),notesUpdated:_trClean(r.notesUpdated)}));
+  const known=new Set(server.map(r=>r.id));
+  const waiting=new Set(_trQueue.map(o=>o.id));
+  trActivity=server.concat(trActivity.filter(a=>!known.has(a.id)&&waiting.has(a.id)))
+    .sort((a,b)=>String(b.notesUpdated).localeCompare(String(a.notesUpdated)));
+  trRenderNotif();
+}
+
+function _trWhen(iso){
+  const d=new Date(iso); if(isNaN(d)) return '';
+  const min=Math.round((Date.now()-d)/60000);
+  const jam=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  if(min<1) return 'baru saja';
+  if(min<60) return `${min} menit lalu`;
+  const hari=d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+  return d.toDateString()===new Date().toDateString() ? `hari ini ${jam}` : `${hari} ${jam}`;
+}
+function trRenderNotif(){
+  const badge=$('trBellCount'); if(!badge) return;
+  const seen=localStorage.getItem(TR_SEEN_KEY)||'';
+  const me=localStorage.getItem(TR_NAME_KEY)||'';
+  const unread=trActivity.filter(a=>a.notesUpdated>seen && a.pic!==_trClean(me)).length;
+  badge.textContent=unread>99?'99+':unread; badge.style.display=unread?'':'none';
+  const panel=$('trNotifPanel'); if(panel.style.display!=='block') return;
+  $('trNotifList').innerHTML=trActivity.length
+    ? trActivity.map(a=>`<li class="${a.notesUpdated>(panel.dataset.seen||'')?'unread':''}"><div><b>${a.pic||'Tanpa nama'}</b> ${a.name}</div><time>${_trWhen(a.notesUpdated)}</time></li>`).join('')
+    : '<li class="empty">Belum ada perubahan.</li>';
+  $('trNotifMe').textContent=me||'belum diisi';
+}
+function trToggleNotif(){
+  const panel=$('trNotifPanel'), open=panel.style.display!=='block';
+  if(open){
+    panel.dataset.seen=localStorage.getItem(TR_SEEN_KEY)||'';
+    panel.style.display='block';
+    if(trActivity.length) localStorage.setItem(TR_SEEN_KEY,trActivity[0].notesUpdated);
+    trRenderNotif(); trackerSync();
+  } else panel.style.display='none';
+  $('trBell').setAttribute('aria-expanded',open);
+}
+document.addEventListener('click',e=>{
+  const p=$('trNotifPanel');
+  if(p && p.style.display==='block' && !e.target.closest('#trNotifPanel,#trBell')) trToggleNotif();
+});
 
 // ─── DATA CONVERTER ───────────────────────────────────────────────────────────
 let _convData = null;      // parsed rows (array of objects)
