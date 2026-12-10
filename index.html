@@ -640,6 +640,37 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
 @media(max-width:480px){
   .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
 }
+/* ── Project Tracker: papan kartu (gaya Trello) ── */
+.kb-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,260px);gap:12px;overflow-x:auto;padding:12px 0 4px;align-items:start}
+.kb-col{background:rgba(42,63,94,.06);border-radius:10px;padding:10px;min-height:120px;border:2px solid transparent}
+.kb-col.kb-over{border-color:var(--teal);background:rgba(42,63,94,.11)}
+.kb-col-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+.kb-count{background:#fff;border-radius:99px;padding:1px 8px;font-size:.72rem}
+.kb-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 11px;margin-bottom:8px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.kb-card:hover{box-shadow:0 3px 9px rgba(0,0,0,.13)}
+.kb-card.dragging{opacity:.4}
+.kb-card:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.kb-title{font-size:.85rem;font-weight:600;line-height:1.35;margin-bottom:6px;overflow-wrap:anywhere}
+.kb-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted)}
+.kb-meta .kb-late{color:var(--red);font-weight:700}
+.kb-bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:8px}
+.kb-bar i{display:block;height:100%}
+.kb-add{width:100%;background:none;border:1px dashed var(--border);border-radius:8px;padding:6px;font:inherit;font-size:.75rem;color:var(--muted);cursor:pointer}
+.kb-add:hover{background:#fff;color:var(--navy)}
+.kb-col-head{gap:4px}
+.kb-name{flex:1;min-width:0;text-align:left;background:none;border:none;font:inherit;font-size:.82rem;font-weight:700;color:var(--navy);cursor:text;overflow-wrap:anywhere}
+.kb-mini{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0 3px}
+.kb-mini:disabled{opacity:.25;cursor:default}
+.kb-col-new{background:transparent}
+.kb-input{width:100%;box-sizing:border-box;padding:7px 9px;border:1.5px solid var(--teal);border-radius:8px;font:inherit;font-size:.8rem;outline:none}
+.kb-labels{display:flex;gap:4px;margin-bottom:6px}
+.kb-labels i{width:30px;height:6px;border-radius:99px}
+#kbModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:501;background:var(--card);border-radius:14px;width:520px;max-width:96vw;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:20px}
+#kbModal label{font-size:.72rem;font-weight:700;color:var(--navy);display:block;margin:12px 0 5px;text-transform:uppercase}
+#kbModal input:not([type=checkbox]),#kbModal textarea,#kbModal select{width:100%;box-sizing:border-box;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:.85rem;background:#fff}
+.kb-label-btn{width:46px;height:26px;border:none;border-radius:6px;color:#fff;font-weight:700;cursor:pointer;margin-right:6px}
+.kb-item{display:flex;gap:8px;align-items:center;font-size:.83rem;padding:3px 0}
+.kb-item span{flex:1;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1305,6 +1336,10 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
     <div class="page" id="page-tracker">
       <div class="loading" id="trackerLoading"><div class="spinner"></div> Loading…</div>
       <div id="trackerContent" style="display:none">
+        <div class="card" style="margin-bottom:16px">
+          <div class="pt-toolbar"><h2>Board</h2></div>
+          <div class="kb-board" id="ptBoard"></div>
+        </div>
         <div class="card">
           <div class="pt-toolbar">
             <h2>Projects</h2>
@@ -1346,6 +1381,29 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
             <div class="empty-state" id="noProjects" style="display:none">No projects yet. Click <strong>+ Add Project</strong> to get started.</div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- ══ BOARD CARD MODAL ══ -->
+    <div id="kbOverlay" onclick="kbCloseCard()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500"></div>
+    <div id="kbModal" role="dialog" aria-label="Card detail">
+      <label for="kbTitle" style="margin-top:0">Card title</label><input id="kbTitle" maxlength="200">
+      <label for="kbList">List</label><select id="kbList"></select>
+      <label>Labels</label><div id="kbLabelPick"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label for="kbMember">Members</label><input id="kbMember" placeholder="Name or team" maxlength="100"></div>
+        <div><label for="kbDue">Due date</label><input id="kbDue" type="date"></div>
+      </div>
+      <label for="kbDesc">Description</label><textarea id="kbDesc" rows="3" maxlength="3000"></textarea>
+      <label>Checklist <span id="kbCheckCount"></span></label>
+      <div id="kbItems"></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="kbNewItem" placeholder="Add an item" maxlength="150" onkeydown="if(event.key==='Enter')kbAddItem()">
+        <button type="button" class="btn-add" onclick="kbAddItem()">Add</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:18px">
+        <button type="button" class="btn-export" onclick="kbDeleteCard()">Delete card</button>
+        <span style="display:flex;gap:8px"><button type="button" class="btn-export" onclick="kbCloseCard()">Cancel</button><button type="button" class="btn-add" onclick="kbSaveCard()">Save</button></span>
       </div>
     </div>
 
@@ -2115,7 +2173,7 @@ function renderKPIs(data){
       <div class="card" style="padding:48px 24px;text-align:center">
         <div style="font-size:2.2rem;margin-bottom:12px">📭</div>
         <div style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px">No KPI 2025 data available</div>
-        <div style="color:var(--muted);font-size:.84rem">Once update_dashboard.py processes a source file, its legacy-formula result shows up here. New-formula results for the same periods live separately on the <strong>KPI 2026</strong> page.</div>
+        <div style="color:var(--muted);font-size:.84rem">Once update_dashboard.py processes a source file, its result shows up here.</div>
       </div>`;
     return;
   }
@@ -3772,6 +3830,208 @@ function _attachDrag(row, type, id, parentId){
   });
 }
 
+// ── Papan kartu (gaya Trello) ──────────────────────────────────────────────
+// Datanya terpisah dari daftar project di bawahnya. Id list diawali "kl_",
+// id kartu "kc_", supaya bisa berbagi tab Sheet yang sama dengan project.
+const KB_KEY = 'dashboard_board';
+const KB_LABELS = {green:'#3A7848', yellow:'#C89020', red:'#A83020', blue:'#2A6BB0', purple:'#7A4FA3'};
+let kbLists = [];
+let _kbCardId = null, _kbDraft = null;
+
+const _kbDefault = () => [['kl_todo','To Do'],['kl_doing','Doing'],['kl_done','Done']].map(([id,name])=>({id,name,cards:[]}));
+
+function kbLoad(){
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem(KB_KEY)); }catch(e){}
+  kbLists=Array.isArray(saved)?saved:_kbDefault();
+}
+function _kbStore(){ try{ localStorage.setItem(KB_KEY, JSON.stringify(kbLists)); }catch(e){} }
+function kbCommit(){ _kbStore(); _trPush(); kbRender(); }
+
+function _kbFind(cardId){
+  for(const l of kbLists){ const i=l.cards.findIndex(c=>c.id===cardId); if(i>=0) return {list:l, index:i, card:l.cards[i]}; }
+  return null;
+}
+function kbMoveCard(cardId, listId, index){
+  const from=_kbFind(cardId), to=kbLists.find(l=>l.id===listId); if(!from||!to) return;
+  from.list.cards.splice(from.index,1);
+  to.cards.splice(Math.max(0,Math.min(index,to.cards.length)),0,from.card);
+  kbCommit();
+}
+function kbAddList(name){ name=name.trim(); if(!name) return; kbLists.push({id:_newId('kl_'),name:name.slice(0,60),cards:[]}); kbCommit(); }
+function kbAddCard(listId, name){
+  name=name.trim(); const l=kbLists.find(x=>x.id===listId); if(!name||!l) return;
+  l.cards.push({id:_newId('kc_'),name:name.slice(0,200),notes:'',pic:'',dueDate:'',labels:[],checklist:[]}); kbCommit();
+}
+function kbDeleteList(listId){
+  const l=kbLists.find(x=>x.id===listId); if(!l) return;
+  if(!confirm(`Delete list "${l.name}" and its ${l.cards.length} card(s)?`)) return;
+  kbLists=kbLists.filter(x=>x.id!==listId); kbCommit();
+}
+function kbShiftList(listId, dir){
+  const i=kbLists.findIndex(x=>x.id===listId), j=i+dir; if(i<0||j<0||j>=kbLists.length) return;
+  [kbLists[i],kbLists[j]]=[kbLists[j],kbLists[i]]; kbCommit();
+}
+
+// Kotak ketik sementara untuk menambah kartu/list atau mengganti nama list.
+function _kbInput(host, value, placeholder, onSave){
+  const input=document.createElement('input');
+  input.className='kb-input'; input.value=value; input.placeholder=placeholder; input.maxLength=200;
+  host.replaceWith(input); input.focus(); input.select();
+  let done=false;
+  const finish=ok=>{ if(done) return; done=true; const v=input.value.trim(); input.blur(); if(ok&&v) onSave(v); else kbRender(); };
+  input.onkeydown=e=>{ if(e.key==='Enter') finish(true); if(e.key==='Escape') finish(false); };
+  input.onblur=()=>finish(true);
+}
+
+function kbRender(){
+  const board=$('ptBoard'); if(!board) return;
+  board.innerHTML='';
+  kbLists.forEach((l,li)=>{
+    const col=document.createElement('div'); col.className='kb-col';
+    col.innerHTML=`<div class="kb-col-head">
+        <button class="kb-name" title="Rename list">${_trClean(l.name)}</button>
+        <span class="kb-count">${l.cards.length}</span>
+        <button class="kb-mini" title="Move list left" ${li===0?'disabled':''}>‹</button>
+        <button class="kb-mini" title="Move list right" ${li===kbLists.length-1?'disabled':''}>›</button>
+        <button class="kb-mini" title="Delete list">✕</button>
+      </div><div class="kb-cards"></div>`;
+    const [nameBtn,left,right,del]=col.querySelectorAll('button');
+    nameBtn.onclick=()=>_kbInput(nameBtn,l.name,'List name',v=>{ l.name=v.slice(0,60); kbCommit(); });
+    left.onclick=()=>kbShiftList(l.id,-1);
+    right.onclick=()=>kbShiftList(l.id,1);
+    del.onclick=()=>kbDeleteList(l.id);
+    const holder=col.querySelector('.kb-cards');
+    l.cards.forEach(c=>holder.appendChild(_kbCardEl(c)));
+    const add=document.createElement('button'); add.className='kb-add'; add.textContent='+ Add a card';
+    add.onclick=()=>_kbInput(add,'','Card title, then Enter',v=>kbAddCard(l.id,v));
+    col.appendChild(add);
+    col.addEventListener('dragover',e=>{ if(_drag&&_drag.type==='card'){ e.preventDefault(); col.classList.add('kb-over'); } });
+    col.addEventListener('dragleave',e=>{ if(!col.contains(e.relatedTarget)) col.classList.remove('kb-over'); });
+    col.addEventListener('drop',e=>{
+      if(!_drag||_drag.type!=='card') return;
+      e.preventDefault();
+      const id=_drag.id; _drag=null;
+      // Posisi jatuh: di atas kartu pertama yang titik tengahnya di bawah kursor.
+      const others=[...holder.children].filter(el=>el.dataset.id!==id);
+      let at=others.findIndex(el=>{ const r=el.getBoundingClientRect(); return e.clientY<r.top+r.height/2; });
+      kbMoveCard(id,l.id,at<0?others.length:at);
+    });
+    board.appendChild(col);
+  });
+  const addCol=document.createElement('div'); addCol.className='kb-col kb-col-new';
+  const btn=document.createElement('button'); btn.className='kb-add'; btn.textContent='+ Add list';
+  btn.onclick=()=>_kbInput(btn,'','List name, then Enter',kbAddList);
+  addCol.appendChild(btn); board.appendChild(addCol);
+}
+
+function _kbCardEl(c){
+  const done=(c.checklist||[]).filter(i=>i.d).length, total=(c.checklist||[]).length;
+  const late=_isOverdue(c.dueDate, total&&done===total?'Completed':'');
+  const card=document.createElement('div');
+  card.className='kb-card'; card.draggable=true; card.tabIndex=0; card.dataset.id=c.id;
+  card.innerHTML=`
+    ${(c.labels||[]).length?`<div class="kb-labels">${c.labels.filter(x=>KB_LABELS[x]).map(x=>`<i style="background:${KB_LABELS[x]}" title="${x}"></i>`).join('')}</div>`:''}
+    <div class="kb-title">${_trClean(c.name)}</div>
+    <div class="kb-meta">
+      ${c.dueDate?`<span class="${late?'kb-late':''}">📅 ${_fmtDate(c.dueDate)}${late?' ⚠':''}</span>`:''}
+      ${total?`<span>☑ ${done}/${total}</span>`:''}
+      ${c.notes?'<span title="Has description">📝</span>':''}
+      ${c.pic?`<span>👤 ${_trClean(c.pic)}</span>`:''}
+    </div>`;
+  card.addEventListener('dragstart',e=>{ _drag={type:'card',id:c.id}; e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',c.id); setTimeout(()=>card.classList.add('dragging'),0); });
+  card.addEventListener('dragend',()=>{ card.classList.remove('dragging'); document.querySelectorAll('.kb-over').forEach(x=>x.classList.remove('kb-over')); _drag=null; });
+  card.onclick=()=>kbOpenCard(c.id);
+  card.onkeydown=e=>{ if(e.key==='Enter') kbOpenCard(c.id); };
+  return card;
+}
+
+// ── Detail kartu ──
+function kbOpenCard(id){
+  const f=_kbFind(id); if(!f) return;
+  _kbCardId=id; _kbDraft=JSON.parse(JSON.stringify(f.card));
+  _kbDraft.labels=_kbDraft.labels||[]; _kbDraft.checklist=_kbDraft.checklist||[];
+  $('kbTitle').value=_kbDraft.name; $('kbDesc').value=_kbDraft.notes||'';
+  $('kbMember').value=_kbDraft.pic||''; $('kbDue').value=String(_kbDraft.dueDate||'').slice(0,10);
+  $('kbList').innerHTML=kbLists.map(l=>`<option value="${l.id}" ${l.id===f.list.id?'selected':''}>${_trClean(l.name)}</option>`).join('');
+  $('kbNewItem').value='';
+  _kbDrawLabels(); _kbDrawChecklist();
+  $('kbModal').style.display='block'; $('kbOverlay').style.display='block';
+}
+function kbCloseCard(){ $('kbModal').style.display='none'; $('kbOverlay').style.display='none'; _kbCardId=null; _kbDraft=null; }
+function _kbDrawLabels(){
+  const box=$('kbLabelPick'); box.innerHTML='';
+  Object.keys(KB_LABELS).forEach(name=>{
+    const on=_kbDraft.labels.includes(name);
+    const b=document.createElement('button'); b.type='button'; b.className='kb-label-btn';
+    b.style.background=KB_LABELS[name]; b.style.opacity=on?'1':'.3';
+    b.textContent=on?'✓':''; b.title=name; b.setAttribute('aria-pressed',on);
+    b.onclick=()=>{ _kbDraft.labels=on?_kbDraft.labels.filter(x=>x!==name):[..._kbDraft.labels,name]; _kbDrawLabels(); };
+    box.appendChild(b);
+  });
+}
+function _kbDrawChecklist(){
+  const box=$('kbItems'); box.innerHTML='';
+  const list=_kbDraft.checklist, done=list.filter(i=>i.d).length;
+  $('kbCheckCount').textContent=list.length?`${done}/${list.length}`:'';
+  list.forEach((item,i)=>{
+    const row=document.createElement('div'); row.className='kb-item';
+    const tick=document.createElement('input'); tick.type='checkbox'; tick.checked=!!item.d;
+    tick.onchange=()=>{ item.d=tick.checked?1:0; _kbDrawChecklist(); };
+    const text=document.createElement('span'); text.textContent=item.t;
+    if(item.d) text.style.textDecoration='line-through';
+    const del=document.createElement('button'); del.type='button'; del.className='kb-mini'; del.textContent='✕'; del.title='Remove item';
+    del.onclick=()=>{ list.splice(i,1); _kbDrawChecklist(); };
+    row.append(tick,text,del); box.appendChild(row);
+  });
+}
+function kbAddItem(){
+  const v=$('kbNewItem').value.trim(); if(!v||!_kbDraft||_kbDraft.checklist.length>=30) return;
+  _kbDraft.checklist.push({t:v.slice(0,150),d:0}); $('kbNewItem').value=''; _kbDrawChecklist(); $('kbNewItem').focus();
+}
+function kbSaveCard(){
+  const f=_kbFind(_kbCardId);
+  if(!f){ kbCloseCard(); alert('This card was deleted by someone else.'); return; }
+  kbAddItem();
+  const name=$('kbTitle').value.trim(); if(!name){ $('kbTitle').focus(); return; }
+  Object.assign(f.card,{name:name.slice(0,200), notes:$('kbDesc').value.trim().slice(0,3000), pic:$('kbMember').value.trim().slice(0,100),
+    dueDate:$('kbDue').value, labels:_kbDraft.labels, checklist:_kbDraft.checklist});
+  const target=$('kbList').value, id=_kbCardId;
+  kbCloseCard();
+  if(target!==f.list.id) kbMoveCard(id,target,Infinity); else kbCommit();
+}
+function kbDeleteCard(){
+  const f=_kbFind(_kbCardId); if(!f){ kbCloseCard(); return; }
+  if(!confirm('Delete this card?')) return;
+  f.list.cards.splice(f.index,1); kbCloseCard(); kbCommit();
+}
+
+// ── Bentuk baris untuk sinkronisasi ──
+function _kbFlatten(lists){
+  const out={};
+  const base={parentId:'',order:'0',name:'',status:'',priority:'',pic:'',startDate:'',dueDate:'',progress:'',category:'',notes:'',blockers:'',notesUpdated:'',dueDateHistory:'',labels:'',checklist:''};
+  lists.forEach((l,i)=>{
+    out[l.id]=Object.assign({},base,{order:String(i),name:l.name});
+    l.cards.forEach((c,j)=>{
+      out[c.id]=Object.assign({},base,{parentId:l.id,order:String(j),name:c.name,pic:c.pic||'',dueDate:c.dueDate||'',notes:c.notes||'',
+        labels:(c.labels||[]).length?JSON.stringify(c.labels):'', checklist:(c.checklist||[]).length?JSON.stringify(c.checklist):''});
+    });
+  });
+  return out;
+}
+function _kbBuild(rows){
+  const sorted=rows.filter(r=>/^k[lc]_[A-Za-z0-9_-]+$/.test(r.id||''))
+    .sort((a,b)=>(Number(a.order)-Number(b.order))||String(a.id).localeCompare(String(b.id)));
+  const parse=t=>{ try{ const v=JSON.parse(t||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } };
+  return sorted.filter(r=>r.id.startsWith('kl_')).map(l=>({
+    id:l.id, name:_trClean(l.name),
+    cards:sorted.filter(c=>c.id.startsWith('kc_')&&c.parentId===l.id).map(c=>({
+      id:c.id, name:_trClean(c.name), notes:_trClean(c.notes), pic:_trClean(c.pic), dueDate:_trClean(c.dueDate),
+      labels:parse(c.labels).filter(x=>KB_LABELS[x]),
+      checklist:parse(c.checklist).map(i=>({t:_trClean(i&&i.t), d:i&&i.d?1:0}))
+    }))
+  }));
+}
+
 function renderTable(projects){
   const tbody=$('projectTable');
   tbody.innerHTML='';
@@ -3947,7 +4207,7 @@ function savePtModal(){
   const name=$('ptEvName').value.trim();
   if(!name){ $('ptModalErr').textContent='Project name is required.'; $('ptModalErr').style.display='block'; return; }
   const payload={
-    id: _ptEditId||'p'+(++projectIdCounter),
+    id: _ptEditId||_newId('p'),
     name, status:$('ptEvStatus').value, priority:$('ptEvPriority').value,
     pic:$('ptEvPic').value.trim(), startDate:$('ptEvStart').value, dueDate:$('ptEvDue').value,
     progress:Math.min(100,Math.max(0,parseInt($('ptEvProgress').value)||0)),
@@ -3962,7 +4222,7 @@ function addProject(){ openAddProjectModal(); }
 function addSubtask(pid){
   const p=allProjects.find(p=>p.id===pid); if(!p) return;
   p.subtasks=p.subtasks||[];
-  p.subtasks.push({id:'s'+(++projectIdCounter),name:'New Subtask',status:'Not Started',priority:p.priority||'Medium',pic:p.pic||'',startDate:p.startDate||'',dueDate:p.dueDate||'',progress:0,category:p.category||''});
+  p.subtasks.push({id:_newId('s'),name:'New Subtask',status:'Not Started',priority:p.priority||'Medium',pic:p.pic||'',startDate:p.startDate||'',dueDate:p.dueDate||'',progress:0,category:p.category||''});
   _syncRollup(p); p._open=true; projectsDirty=true; saveLocal(); renderTable(getFiltered());
 }
 
@@ -4005,7 +4265,162 @@ function saveSubtaskNotes(){
 }
 
 function saveLocal(){
-  try{ localStorage.setItem('dashboard_projects',JSON.stringify(allProjects)); $('saveBanner').style.display='flex'; }catch(e){}
+  try{ localStorage.setItem('dashboard_projects',JSON.stringify(allProjects)); if(!TRACKER_API) $('saveBanner').style.display='flex'; }catch(e){}
+  _trPush();
+}
+
+// ─── PROJECT TRACKER · DATA BERSAMA (Google Sheets) ─────────────────────────
+// Isi dengan URL web app Apps Script (berakhiran /exec). Kosong = tracker
+// hanya tersimpan di browser masing-masing, seperti sebelumnya.
+const TRACKER_API = '';
+const TRACKER_POLL_MS = 15000;
+const TR_FIELDS = ['name','status','priority','pic','startDate','dueDate','progress','category','notes','blockers','notesUpdated','dueDateHistory'];
+const _trState = () => Object.assign(_trFlatten(allProjects), _kbFlatten(kbLists));
+const TR_QUEUE_KEY = 'dashboard_projects_queue';
+let _trShadow = null;   // keadaan terakhir yang sudah dikenal server
+let _trQueue = [];      // perubahan yang belum terkirim
+let _trBusy = false;
+
+function _newId(prefix){ return prefix+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+// Siapa pun bisa menulis ke Sheet, sedangkan tabel dirender lewat innerHTML:
+// karakter pembentuk HTML/atribut diganti sebelum ditampilkan.
+function _trClean(v){ return String(v==null?'':v).replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”').replace(/['`]/g,'’'); }
+
+function _trFlatten(list){
+  const out={};
+  const add=(o,parentId,order)=>{
+    const row={parentId, order:String(order)};
+    TR_FIELDS.forEach(f=>{
+      let v=o[f];
+      if(f==='dueDateHistory') v=(v&&v.length)?JSON.stringify(v):'';
+      row[f]=v==null?'':String(v);
+    });
+    out[o.id]=row;
+  };
+  (list||[]).forEach((p,i)=>{ add(p,'',i); (p.subtasks||[]).forEach((s,j)=>add(s,p.id,j)); });
+  return out;
+}
+
+function _trDiff(before, after){
+  const ops=[];
+  Object.keys(after).forEach(id=>{
+    const a=after[id], b=before[id], set={};
+    Object.keys(a).forEach(f=>{ if(!b || a[f]!==b[f]) set[f]=a[f]; });
+    if(Object.keys(set).length) ops.push(b?{op:'patch',id,set}:{op:'patch',id,set,create:true});
+  });
+  Object.keys(before).forEach(id=>{ if(!after[id]) ops.push({op:'delete',id}); });
+  return ops;
+}
+
+function _trBuild(rows){
+  const open=new Set(allProjects.filter(p=>p._open).map(p=>p.id));
+  const toItem=r=>{
+    const o={id:r.id};
+    TR_FIELDS.forEach(f=>{ o[f]=_trClean(r[f]); });
+    o.progress=Math.max(0,Math.min(100,parseInt(r.progress,10)||0));
+    let hist=[]; try{ hist=JSON.parse(r.dueDateHistory||'[]').map(_trClean); }catch(e){}
+    o.dueDateHistory=hist;
+    return o;
+  };
+  const ok=rows.filter(r=>/^[A-Za-z0-9_-]+$/.test(r.id||'') && !/^k[lc]_/.test(r.id));
+  ok.sort((a,b)=>(Number(a.order)-Number(b.order))||String(a.id).localeCompare(String(b.id)));
+  return ok.filter(r=>!r.parentId).map(r=>{
+    const p=toItem(r);
+    p.subtasks=ok.filter(s=>s.parentId===r.id).map(toItem);
+    p._open=open.has(p.id);
+    _syncRollup(p);
+    return p;
+  });
+}
+
+// Jangan menimpa layar saat pengguna sedang mengetik, memilih, atau menggeser.
+function _trEditing(){
+  const a=document.activeElement, t=$('projectTable');
+  if(a && t && t.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return true;
+  if(_drag) return true;
+  if(a && $('ptBoard') && $('ptBoard').contains(a) && a.tagName==='INPUT') return true;
+  return ['ptModal','stNotesModal','kbModal'].some(id=>$(id) && $(id).style.display==='block');
+}
+
+function _trStatus(text, ok){
+  let el=$('ptSync');
+  if(!el){
+    const c=$('ptCount'); if(!c) return;
+    el=document.createElement('span'); el.id='ptSync';
+    el.style.cssText='margin-left:10px;font-size:.78rem;font-weight:600';
+    c.insertAdjacentElement('afterend',el);
+  }
+  el.textContent=text; el.style.color=ok?'#166534':'#C0392B';
+}
+
+function _trSaveQueue(){ try{ localStorage.setItem(TR_QUEUE_KEY, JSON.stringify(_trQueue)); }catch(e){} }
+
+function _trApply(data){
+  if(_trQueue.length || _trEditing()) return;
+  const next=_trBuild(data.rows||[]), nextBoard=_kbBuild(data.rows||[]);
+  const changed=JSON.stringify(_trFlatten(next))!==JSON.stringify(_trFlatten(allProjects));
+  const boardChanged=JSON.stringify(_kbFlatten(nextBoard))!==JSON.stringify(_kbFlatten(kbLists));
+  allProjects=next; kbLists=nextBoard; _kbStore();
+  _trShadow=_trState();
+  if(boardChanged) kbRender();
+  try{ localStorage.setItem('dashboard_projects',JSON.stringify(allProjects)); }catch(e){}
+  if(changed) renderTable(getFiltered());
+}
+
+async function _trCall(body){
+  const opt = body ? {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)} : {cache:'no-store'};
+  const r=await fetch(TRACKER_API+(body?'':'?t='+Date.now()), opt);
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const data=await r.json();
+  if(!Array.isArray(data.rows)) throw new Error('bad response');
+  return data;
+}
+
+async function trackerSync(){
+  if(!TRACKER_API || _trBusy) return;
+  _trBusy=true;
+  try{
+    let data;
+    if(_trQueue.length){
+      const n=_trQueue.length;
+      data=await _trCall({ops:_trQueue.slice(0,n)});
+      _trQueue.splice(0,n); _trSaveQueue();
+    } else {
+      data=await _trCall();
+    }
+    if(!data.initialized && !data.rows.length){
+      const flat=_trState();
+      data=await _trCall({seed:Object.keys(flat).map(id=>Object.assign({id},flat[id]))});
+    }
+    _trApply(data);
+    _trStatus('● Tersinkron '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}), true);
+  } catch(e){
+    console.warn('tracker sync:', e);
+    _trStatus('● Belum tersambung, dicoba lagi otomatis', false);
+  } finally {
+    _trBusy=false;
+    if(_trQueue.length) setTimeout(trackerSync, 3000);
+  }
+}
+
+// Dipanggil setiap kali ada perubahan di tracker.
+function _trPush(){
+  if(!TRACKER_API || !_trShadow) return;
+  const now=_trState();
+  _trQueue.push(..._trDiff(_trShadow, now));
+  _trShadow=now;
+  _trSaveQueue();
+  trackerSync();
+}
+
+function trackerStart(){
+  if(!TRACKER_API) return;
+  try{ _trQueue=JSON.parse(localStorage.getItem(TR_QUEUE_KEY)||'[]'); }catch(e){ _trQueue=[]; }
+  _trShadow=_trState();
+  $('saveBanner').style.display='none';
+  trackerSync();
+  setInterval(()=>{ if(!document.hidden) trackerSync(); }, TRACKER_POLL_MS);
 }
 
 // ─── DATA CONVERTER ───────────────────────────────────────────────────────────
@@ -5113,8 +5528,10 @@ async function init(){
   if(projRes.status==='fulfilled'){
     loadProjects(projRes.value);
     renderTracker();
+    kbLoad(); kbRender();
     $('trackerLoading').style.display='none';
     $('trackerContent').style.display='block';
+    trackerStart();
   } else showErr('trackerLoading','Could not load project data.');
 }
 
