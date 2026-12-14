@@ -800,6 +800,20 @@ button.kc-day.picked{background:var(--navy);color:#fff}
   body.br-printing #brPaper{padding:0}
   body.br-printing #brPaper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* daftar MoM */
+#momForm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#momForm input{font:inherit;font-size:.84rem;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text)}
+#momTitle{flex:2 1 240px}
+#momLink{flex:3 1 260px}
+#momErr{color:var(--red);font-size:.76rem}
+#momList{list-style:none;margin:0;padding:0}
+#momList li{display:flex;gap:14px;align-items:center;padding:9px 4px;border-bottom:1px solid #EFEAE0;font-size:.88rem}
+#momList li:last-child{border-bottom:none}
+#momList time{width:104px;flex-shrink:0;font-size:.76rem;color:var(--muted)}
+#momList a{color:var(--navy);font-weight:600;overflow-wrap:anywhere}
+#momList li.mom-empty{color:var(--muted);font-size:.8rem}
+.mom-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:4px 8px}
+.mom-del:hover{color:var(--red)}
 </style>
 </head>
 <body>
@@ -1477,6 +1491,18 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         <div class="card pt-section">
           <div class="pt-toolbar"><h2>Board</h2><span id="ptSync" style="font-size:.76rem;font-weight:600"></span></div>
           <div class="kb-wrap"><div class="kb-board" id="ptBoard"></div><aside class="kb-cal" id="kbCal" aria-label="Kalender jadwal"></aside></div>
+        </div>
+        <div class="card pt-section">
+          <div class="pt-toolbar"><h2>Daftar MoM</h2><button type="button" class="br-open" onclick="momForm(true)">+ Tambah MoM</button></div>
+          <form id="momForm" style="display:none" onsubmit="momAdd(event)">
+            <input id="momTitle" type="text" placeholder="Judul rapat" aria-label="Judul rapat" maxlength="200">
+            <input id="momDate" type="date" aria-label="Tanggal rapat">
+            <input id="momLink" type="url" placeholder="Link file (salin dari OneDrive)" aria-label="Link file">
+            <button type="submit" class="btn-add">Simpan</button>
+            <button type="button" class="br-x" onclick="momForm(false)">Batal</button>
+            <span id="momErr" role="alert"></span>
+          </form>
+          <ul id="momList"></ul>
         </div>
         <div class="card">
           <div class="pt-toolbar">
@@ -4551,7 +4577,7 @@ function _trBuild(rows){
     o.dueDateHistory=hist;
     return o;
   };
-  const ok=rows.filter(r=>/^[A-Za-z0-9_-]+$/.test(r.id||'') && !/^(k[lc]|ac)_/.test(r.id));
+  const ok=rows.filter(r=>/^[A-Za-z0-9_-]+$/.test(r.id||'') && !/^(k[lc]|ac|mm)_/.test(r.id));
   ok.sort((a,b)=>(Number(a.order)-Number(b.order))||String(a.id).localeCompare(String(b.id)));
   return ok.filter(r=>!r.parentId).map(r=>{
     const p=toItem(r);
@@ -4622,6 +4648,7 @@ async function trackerSync(){
       data=await _trCall({seed:Object.keys(flat).map(id=>Object.assign({id},flat[id]))});
     }
     trLoadActivity(data.rows);
+    trLoadMom(data.rows);
     _trApply(data);
     _trStatus('● Tersinkron '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}), true);
   } catch(e){
@@ -4666,7 +4693,7 @@ let _trRecent = {};   // supaya edit beruntun pada item yang sama jadi satu cata
 
 // Waktu pembuatan tersimpan di dalam id (lihat _newId).
 function _trCreatedAt(id){
-  const m=/^(?:kc_|kl_|p|s)([0-9a-z]{12})$/.exec(id||''); if(!m) return 0;
+  const m=/^(?:kc_|kl_|mm_|p|s)([0-9a-z]{12})$/.exec(id||''); if(!m) return 0;
   const t=parseInt(m[1].slice(0,8),36);
   return t>1.7e12 && t<Date.now()+86400000 ? t : 0;
 }
@@ -4867,6 +4894,71 @@ async function openBahanRapat(){
   if($('brPaper')) $('brPaper').innerHTML=brHTML(brData());
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') brClose(); });
+
+// ─── PROJECT TRACKER · DAFTAR MoM ───────────────────────────────────────────
+// Hanya judul, tanggal, dan link. Isi file tetap di OneDrive (perlu login kantor).
+// Disimpan di Sheet sebagai baris "mm_..." (parentId "_mom").
+let trMom = [];
+const _momUrl = u => /^https:\/\/[^\s<>"'`]+$/i.test(u||'') ? u : '';
+
+function trLoadMom(rows){
+  const server=rows.filter(r=>/^mm_[A-Za-z0-9_-]+$/.test(r.id||''))
+    .map(r=>({id:r.id,name:_trClean(r.name),startDate:_trClean(r.startDate).slice(0,10),notes:_trClean(r.notes)}));
+  // perubahan yang belum terkirim tetap dipertahankan
+  const pending=new Map(_trQueue.filter(o=>String(o.id).startsWith('mm_')).map(o=>[o.id,o]));
+  trMom=server.filter(m=>!pending.has(m.id));
+  pending.forEach((o,id)=>{ if(o.op!=='delete') trMom.push({id,...o.set}); });
+  momRender();
+}
+
+function momRender(){
+  const ul=$('momList'); if(!ul) return;
+  ul.textContent='';
+  if(!trMom.length){ const li=document.createElement('li'); li.className='mom-empty'; li.textContent='Belum ada MoM.'; ul.appendChild(li); return; }
+  [...trMom].sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate))).forEach(m=>{
+    const li=document.createElement('li');
+    const d=new Date(m.startDate+'T00:00:00');
+    const when=document.createElement('time'); when.textContent=isNaN(d)?'-':d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+    const url=_momUrl(m.notes);
+    const a=document.createElement(url?'a':'span'); a.textContent=m.name||'(tanpa judul)';
+    if(url){ a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; }
+    const badge=document.createElement('span'); badge.innerHTML=trNewBadge(m.id);
+    const del=document.createElement('button'); del.type='button'; del.className='mom-del'; del.textContent='✕';
+    del.setAttribute('aria-label','Hapus dari daftar'); del.title='Hapus dari daftar (file di OneDrive tidak ikut terhapus)';
+    del.onclick=()=>momDelete(m.id);
+    li.append(when,a,badge,del); ul.appendChild(li);
+  });
+}
+
+function _momPush(ops, action, text){
+  const id=_newId('ac_');
+  const set={parentId:'_log', name:text, pic:trUserName(), category:action, notesUpdated:new Date().toISOString()};
+  trActivity=[{id,...set}].concat(trActivity);
+  _trQueue.push(...ops, {op:'patch',id,set,create:true});
+  _trSaveQueue();
+  momRender(); trRenderNotif(); trackerSync();
+}
+function momForm(show){
+  const f=$('momForm'); f.style.display=show?'':'none';
+  if(show){ $('momTitle').value=''; $('momDate').value=_todayISO(); $('momLink').value=''; $('momErr').textContent=''; $('momTitle').focus(); }
+}
+function momAdd(e){
+  e.preventDefault();
+  const name=$('momTitle').value.trim().slice(0,200), date=$('momDate').value;
+  const url=$('momLink').value.trim().replace(/'/g,'%27').replace(/ /g,'%20');
+  if(!name){ $('momErr').textContent='Judul belum diisi.'; return; }
+  if(!_momUrl(url)){ $('momErr').textContent='Link harus diawali https:// (salin dari OneDrive).'; return; }
+  const id=_newId('mm_'), set={parentId:'_mom', name, startDate:date, notes:url, category:'mom'};
+  trMom.push({id,...set});
+  momForm(false);
+  _momPush([{op:'patch',id,set,create:true}],'add',`menambah MoM “${name.slice(0,90)}”`);
+}
+function momDelete(id){
+  const m=trMom.find(x=>x.id===id); if(!m) return;
+  if(!confirm(`Hapus “${m.name}” dari daftar? File di OneDrive tidak ikut terhapus.`)) return;
+  trMom=trMom.filter(x=>x.id!==id);
+  _momPush([{op:'delete',id}],'del',`menghapus MoM “${m.name.slice(0,90)}” dari daftar`);
+}
 
 // ─── DATA CONVERTER ───────────────────────────────────────────────────────────
 let _convData = null;      // parsed rows (array of objects)
