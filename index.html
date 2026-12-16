@@ -814,6 +814,24 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 #momList li.mom-empty{color:var(--muted);font-size:.8rem}
 .mom-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:4px 8px}
 .mom-del:hover{color:var(--red)}
+/* KPI Overview (mockup) */
+#page-kpimock .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:20px 22px}
+.kmk-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.kmk-top h3{font-size:1rem;font-weight:700;color:var(--navy)}
+.kmk-top span{font-size:.76rem;color:var(--muted)}
+.kmk-tblwrap{overflow-x:auto}
+.kmk-tbl{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
+.kmk-tbl th{font-size:.7rem;font-weight:600;color:var(--muted);text-align:right;padding:8px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.kmk-tbl td{text-align:right;padding:13px 14px;border-bottom:1px solid #EFEAE0;white-space:nowrap}
+.kmk-tbl th:first-child,.kmk-tbl td:first-child{text-align:left;padding-left:0}
+.kmk-tbl td:first-child b{display:block;font-weight:600;color:var(--text)}
+.kmk-tbl td:first-child small{font-size:.68rem;color:var(--muted)}
+.kmk-tbl tbody tr:last-child td{border-bottom:none}
+.kmk-tbl .kmk-nat{font-weight:700;border-left:1px solid #EFEAE0;border-right:1px solid #EFEAE0}
+.kmk-tbl .kmk-gap{color:var(--muted)}
+.kmk-tbl .kmk-bad{color:var(--red)}
+.kmk-tbl .kmk-nat.kmk-bad{color:var(--red)}
+.kmk-note{margin-top:12px;font-size:.7rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -850,6 +868,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
       </div>
       <div class="nav-submenu" id="nav-sub-mockup">
         <a onclick="showPage('slawsarekon')" id="nav-slawsarekon">SLA WSA REKON</a>
+        <a onclick="showPage('kpimock')" id="nav-kpimock">KPI Overview</a>
       </div>
     </div>
     <a onclick="showPage('tracker')" id="nav-tracker"><span class="icon">📋</span> Project Tracker</a>
@@ -1483,6 +1502,24 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         TTI 93.31% · FFG 98.29% · TTR FFG 80.81% · PS/RE 75.17% · FFG GAUL 91.76%
       </div>
     </div><!-- /page-slawsarekon -->
+
+    <!-- ══ KPI OVERVIEW (Mockup → KPI Overview) ══
+         MOCKUP ONLY. Satu tabel scorecard untuk Fulfill AO, Fulfill MO, Fulfill PDA,
+         PS-RE dan FFG: target, realisasi nasional, selisih, lalu Area 1–4. Warna
+         hanya menandai yang di bawah target. Seluruh angka CONTOH, tetapi konsisten
+         (Nasional = jumlah Area 1–4). Target dari TARGETS / TARGETS_2026 di
+         update_dashboard.py. -->
+    <div class="page" id="page-kpimock">
+      <div class="mrg-warn" style="margin:0 0 16px">
+        <strong>🧪 Halaman mockup</strong> — angka di bawah ini contoh dan belum terhubung ke sumber data.
+      </div>
+      <div class="card kmk-card">
+        <div class="kmk-top"><h3>Ringkasan KPI</h3><span>Periode: November 2026</span></div>
+        <div class="kmk-tblwrap"><table class="kmk-tbl" id="kmkTbl"></table></div>
+        <p class="kmk-note">Angka merah = di bawah target. Selisih dalam poin persentase terhadap target.</p>
+      </div>
+    </div><!-- /page-kpimock -->
+
 
     <!-- ══ PROJECT TRACKER ══ -->
     <div class="page" id="page-tracker">
@@ -2173,7 +2210,7 @@ async function fetchJSON(url){
 }
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
-const pageTitles = { kpi:'KPI 2025', kpidef:'KPI Definition', tracker:'Project Tracker', calendar:'Calendar of Event', converter:'File Converter', merger:'File Merger', devprogress:'Dev Progress', slawsarekon:'SLA WSA REKON' };
+const pageTitles = { kpi:'KPI 2025', kpidef:'KPI Definition', tracker:'Project Tracker', calendar:'Calendar of Event', converter:'File Converter', merger:'File Merger', devprogress:'Dev Progress', slawsarekon:'SLA WSA REKON', kpimock:'KPI Overview' };
 
 // Collapsible sidebar groups: group id → the page ids living inside it.
 // showPage() auto-expands whichever group owns the page being opened, so adding
@@ -2181,7 +2218,7 @@ const pageTitles = { kpi:'KPI 2025', kpidef:'KPI Definition', tracker:'Project T
 const navGroups = {
   fileedit: ['converter', 'merger'],
   kpi:      ['kpi', 'kpidef'],
-  mockup:   ['slawsarekon'],
+  mockup:   ['slawsarekon', 'kpimock'],
 };
 
 function showPage(id){
@@ -2199,6 +2236,30 @@ function showPage(id){
   if(id==='devprogress') renderDevProgress();
   if(id==='calendar') calRender();
   if(id==='slawsarekon') rekonInitFilters();
+  if(id==='kpimock') kmkRender();
+}
+
+/* ─── KPI OVERVIEW (mockup) ────────────────────────────────────────────────
+   Angka contoh, bukan data. Per KPI: target + [comply, total] per Area 1–4.
+   Nasional dan persen dihitung dari angka itu, jadi baris selalu konsisten. */
+const KMK = [
+  {name:'Fulfill AO',  sub:'Pasang baru',      target:95.50,  areas:[[28810,30240],[24960,26100],[27340,28800],[22510,23700]]},
+  {name:'Fulfill MO',  sub:'Modify order',     target:95.00,  areas:[[4120,4390],[3780,3990],[4010,4260],[3350,3560]]},
+  {name:'Fulfill PDA', sub:'Pindah alamat',    target:100.00, areas:[[612,640],[558,575],[590,611],[470,492]]},
+  {name:'PS-RE',       sub:'Provisioning vs registrasi', target:75.17, areas:[[19020,24800],[17110,21900],[18240,23400],[15380,20200]]},
+  {name:'FFG',         sub:'Gangguan berulang', target:98.50, areas:[[29980,30240],[25810,26100],[28390,28800],[23350,23700]]},
+];
+const kmkF = n => n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+function kmkRender(){
+  const pct = ([ok,t]) => ok/t*100;
+  const rows = KMK.map(k=>{
+    const nat = pct(k.areas.reduce((a,r)=>[a[0]+r[0],a[1]+r[1]],[0,0])), gap = nat - k.target;
+    const cell = (v,cls='') => `<td class="${cls}${v<k.target?' kmk-bad':''}">${kmkF(v)}%</td>`;
+    return `<tr><td><b>${k.name}</b><small>${k.sub}</small></td><td>${kmkF(k.target)}%</td>`
+      + cell(nat,'kmk-nat') + `<td class="kmk-gap${gap<0?' kmk-bad':''}">${(gap>=0?'+':'−')+kmkF(Math.abs(gap))}</td>`
+      + k.areas.map(a=>cell(pct(a))).join('') + '</tr>';
+  }).join('');
+  $('kmkTbl').innerHTML = '<thead><tr><th>KPI</th><th>Target</th><th>Nasional</th><th>Selisih</th><th>Area 1</th><th>Area 2</th><th>Area 3</th><th>Area 4</th></tr></thead><tbody>'+rows+'</tbody>';
 }
 
 /* SLA WSA REKON filter bar — Area/Region/Branch cascade from the real
