@@ -815,37 +815,30 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .mom-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:4px 8px}
 .mom-del:hover{color:var(--red)}
 /* KPI Overview (mockup) */
-#page-kpimock{--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#F7F3EA;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
-#page-kpimock[data-kt="biru"]{--kt-head:#E4EBF4;--kt-alt:#F1F5FA;--kt-wil:#EEF2F8;--kt-line:#D3DCE9;--kt-soft:#E6ECF4}
-#page-kpimock[data-kt="abu"]{--kt-head:#ECECEC;--kt-alt:#F6F6F6;--kt-wil:#F3F3F3;--kt-line:#DCDCDC;--kt-soft:#EAEAEA}
-#page-kpimock[data-kt="merah"]{--kt-head:#F4E4E0;--kt-alt:#FAF1EF;--kt-wil:#F9EFEC;--kt-line:#E6D0CA;--kt-soft:#F0DEDA}
+#page-kpimock{--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#E2D5B8;--kt-wilh:#CDBB94;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
 #main:has(#page-kpimock.active),#main:has(#page-kpimock.active) .content{min-width:0}
 #page-kpimock .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
 .kmk-bar2{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .kmk-bar2 .tree-filter-bar{margin:0;padding:0;background:none;border:none;border-radius:0}
-.kmk-sw-row{display:flex;gap:8px;align-items:center;height:36px}
-.kmk-sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);cursor:pointer;padding:0}
-.kmk-sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--navy)}
 .kmk-btns{display:flex;gap:8px}
 .kmk-btn{font:inherit;font-size:.76rem;font-weight:600;padding:7px 12px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--navy);cursor:pointer}
 .kmk-btn:hover{border-color:var(--navy)}
 .kmk-btn:disabled{opacity:.35;cursor:default;border-color:var(--border)}
 .kmk-btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .kmk-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.kmk-arrows{margin-left:auto;display:flex;gap:6px}
 .kmk-scroll{overflow:auto;max-height:68vh;border:1px solid var(--kt-line);border-radius:8px;cursor:grab}
 .kmk-scroll.kmk-drag{cursor:grabbing;user-select:none}
 .kmk-tbl{table-layout:auto;width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:.8rem;font-variant-numeric:tabular-nums}
 .kmk-tbl th,.kmk-tbl td{text-align:right;white-space:nowrap;border-bottom:1px solid var(--kt-soft)}
 .kmk-tbl td{padding:9px 12px;background:#fff;min-width:78px}
 .kmk-tbl th{position:sticky;z-index:3;background:var(--kt-head);color:var(--muted);font-size:.68rem;font-weight:600;padding:8px 12px}
-.kmk-tbl thead tr:first-child th{top:0;height:62px;color:var(--navy);font-size:.78rem;font-weight:700;text-align:center;border-bottom:1px solid var(--kt-line)}
+.kmk-tbl thead tr:first-child th{top:0;height:44px;color:var(--navy);font-size:.78rem;font-weight:700;text-align:center;border-bottom:1px solid var(--kt-line)}
 .kmk-tbl thead tr:first-child th small{display:block;font-weight:500;font-size:.64rem;color:var(--muted)}
 .kmk-tbl thead tr:first-child th.kmk-alt,.kmk-tbl thead tr:nth-child(2) th.kmk-alt{background:var(--kt-alt)}
-.kmk-tbl thead tr:nth-child(2) th{top:62px;border-bottom:1px solid var(--kt-line)}
-.kmk-tbl .kmk-c0{position:sticky;left:0;z-index:2;text-align:left;min-width:210px;border-right:1px solid var(--kt-line)}
+.kmk-tbl thead tr:nth-child(2) th{top:44px;border-bottom:1px solid var(--kt-line)}
+.kmk-tbl .kmk-c0{position:sticky;left:0;z-index:2;text-align:left;width:170px;min-width:170px;max-width:170px;overflow:hidden;text-overflow:ellipsis;border-right:2px solid var(--kt-wilh)}
 .kmk-tbl tbody td.kmk-c0{background:var(--kt-wil)}
-.kmk-tbl thead th.kmk-c0{z-index:5;top:0;background:var(--kt-head);vertical-align:middle}
+.kmk-tbl thead th.kmk-c0{z-index:5;top:0;background:var(--kt-wilh);color:#2B2418;vertical-align:middle}
 .kmk-tbl .kmk-gs{border-left:1px solid var(--kt-line)}
 .kmk-tbl tr.l0 td{font-weight:600}
 .kmk-tbl tr.l2 td.kmk-c0{color:#4A4036}
@@ -855,15 +848,19 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-chev:hover{color:var(--navy)}
 .kmk-sp{display:inline-block;width:20px;flex-shrink:0}
 .kmk-tbl tfoot td{position:sticky;bottom:0;z-index:2;background:var(--kt-head);font-weight:700;border-top:1.5px solid var(--kt-line);border-bottom:none}
-.kmk-tbl tfoot td.kmk-c0{z-index:4}
+.kmk-tbl tfoot td.kmk-c0{z-index:4;background:var(--kt-wilh)}
+.kmk-tbl tr.kmk-empty td{text-align:center;color:var(--muted);padding:34px 12px;font-size:.82rem;white-space:normal}
+.kmk-tbl tr.kmk-empty td.kmk-c0{background:var(--kt-wil)}
 .kmk-tbl td.kmk-bad,.kmk-tbl tfoot td.kmk-bad{color:var(--red)}
 .kmk-tbl td.kmk-good,.kmk-tbl tfoot td.kmk-good{color:var(--green)}
 .kmk-key{font-weight:600}
-.kmk-gtog{display:block;margin:5px auto 0;font:inherit;font-size:.62rem;font-weight:600;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer;text-transform:none;letter-spacing:0}
-.kmk-gtog:hover{border-color:var(--navy)}
-.kmk-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:.72rem;color:var(--muted)}
-.kmk-legend b{color:var(--text);font-weight:600}
-.kmk-legend .kmk-lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.kmk-gtog{display:inline;margin-left:10px;padding:2px 4px;font:inherit;font-size:.64rem;font-weight:500;color:var(--muted);background:none;border:none;border-radius:4px;cursor:pointer;text-transform:none;letter-spacing:0;vertical-align:1px}
+.kmk-gtog:hover{color:var(--navy);background:rgba(0,0,0,.05)}
+.kmk-gtog:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.kmk-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.kmk-tlab{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.kmk-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--kt-line);border-radius:999px;background:var(--kt-alt);font-size:.74rem;color:var(--text)}
+.kmk-pill b{font-weight:700;color:var(--navy)}
 .kmk-note{margin-top:12px;font-size:.7rem;color:var(--muted)}
 </style>
 </head>
@@ -1554,14 +1551,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
           <div class="tree-filter-bar">
             <div class="filter-group"><label>Periode</label><select id="kmkPeriod" onchange="kmkRender()"></select></div>
             <div class="filter-group"><label>Territory</label>
-              <select id="kmkTerr" onchange="kmkRender()"><option value="ALL">TIF + TSEL</option><option value="TIF">TIF</option><option value="TSEL">TSEL</option></select></div>
-            <div class="filter-group"><label>Warna tabel</label>
-              <div class="kmk-sw-row" id="kmkSw">
-                <button type="button" class="kmk-sw" data-t="krem"  style="background:#F0E9DA" title="Krem"  aria-label="Warna krem"  aria-pressed="true"  onclick="kmkTheme('krem')"></button>
-                <button type="button" class="kmk-sw" data-t="biru"  style="background:#E4EBF4" title="Biru"  aria-label="Warna biru"  aria-pressed="false" onclick="kmkTheme('biru')"></button>
-                <button type="button" class="kmk-sw" data-t="abu"   style="background:#ECECEC" title="Abu"   aria-label="Warna abu"   aria-pressed="false" onclick="kmkTheme('abu')"></button>
-                <button type="button" class="kmk-sw" data-t="merah" style="background:#F4E4E0" title="Merah" aria-label="Warna merah" aria-pressed="false" onclick="kmkTheme('merah')"></button>
-              </div></div>
+              <select id="kmkTerr" onchange="kmkRender()"><option value="" selected></option><option value="TIF">TIF</option><option value="TSEL">TSEL</option></select></div>
           </div>
           <div class="kmk-btns">
             <button type="button" class="kmk-btn" onclick="kmkExpand(true)">Expand wilayah</button>
@@ -2392,9 +2382,8 @@ function kmkInit(){
   $('kmkPeriod').innerHTML = KMK_MON.map((m,i)=>`<option value="${i}">${m} 2026</option>`).join('');
   $('kmkPeriod').value = String(KMK_MON.length-1);
   $('kmkNav').innerHTML = KMK_KPI.map((k,i)=>`<button type="button" class="kmk-btn" data-g="${i}" onclick="kmkGo(${i})">${k.name}</button>`).join('')
-    + '<span class="kmk-arrows"><button type="button" class="kmk-btn" id="kmkPrev" aria-label="Geser ke kiri" onclick="kmkStep(-1)">◀</button><button type="button" class="kmk-btn" id="kmkNext" aria-label="Geser ke kanan" onclick="kmkStep(1)">▶</button></span>';
-  $('kmkLegend').innerHTML = '<span class="kmk-lg"><i style="background:var(--green)"></i>Real dan Ach mencapai target</span><span class="kmk-lg"><i style="background:var(--red)"></i>Di bawah target</span>'
-    + '<span><b>Target:</b> ' + KMK_KPI.map(k => `${k.name} ${kmkPct(k.target)}%`).join(' · ') + '</span>';
+;
+  $('kmkLegend').innerHTML = '<span class="kmk-tlab">Target</span>' + KMK_KPI.map(k => `<span class="kmk-pill">${k.name}<b>${kmkPct(k.target)}%</b></span>`).join('');
   const sc = $('kmkScroll');
   sc.addEventListener('scroll', kmkSyncNav, {passive:true});
   let drag = null;
@@ -2411,20 +2400,21 @@ function kmkRender(){
   const terr = $('kmkTerr').value, pi = +$('kmkPeriod').value;
   const head1 = '<th class="kmk-c0" rowspan="2">Wilayah</th>' + KMK_KPI.map((k,i)=>{
     const open = kmkColsOpen.has(k.key);
-    return `<th colspan="${kmkCols(k).length}" class="kmk-gs${i%2?' kmk-alt':''}">${k.name}<small>Target ${kmkPct(k.target)}%</small>`
-         + `<button type="button" class="kmk-gtog" data-k="${k.key}" aria-expanded="${open}">${open?'− Ringkas':'+ Detail'}</button></th>`;
+    return `<th colspan="${kmkCols(k).length}" class="kmk-gs${i%2?' kmk-alt':''}">${k.name}`
+         + `<button type="button" class="kmk-gtog" data-k="${k.key}" aria-expanded="${open}" title="${open?'Ringkas':'Tampilkan detail'}">${open?'− Ringkas':'+ Detail'}</button></th>`;
   }).join('');
   const head2 = KMK_KPI.map((k,i)=>kmkCols(k).map((c,j)=>`<th class="${j===0?'kmk-gs':''}${i%2?' kmk-alt':''}">${c.l}</th>`).join('')).join('');
-  const rows = kmkVisible(kmkTree, []).map(n => {
+  const ncol = KMK_KPI.reduce((a,k)=>a+kmkCols(k).length, 0);
+  const rows = !terr ? `<tr class="kmk-empty"><td class="kmk-c0"></td><td colspan="${ncol}">Pilih Territory (TIF atau TSEL) untuk menampilkan data.</td></tr>` : kmkVisible(kmkTree, []).map(n => {
     const has = n.kids.length, open = kmkOpen.has(n.id);
     const lab = `<span class="kmk-lab" style="padding-left:${n.level*18}px">${has
       ? `<button type="button" class="kmk-chev" aria-expanded="${open}" aria-label="${open?'Collapse':'Expand'} ${n.label}" data-id="${n.id}">${open?'▾':'▸'}</button>`
       : '<span class="kmk-sp"></span>'}${n.label}</span>`;
     return `<tr class="l${n.level}"><td class="kmk-c0">${lab}</td>${kmkCells(kmkSum(n, terr, pi))}</tr>`;
   }).join('');
-  const nat = kmkSum({kids:kmkTree}, terr, pi);
+  const nat = terr ? kmkSum({kids:kmkTree}, terr, pi) : null;
   $('kmkTbl').innerHTML = `<thead><tr>${head1}</tr><tr>${head2}</tr></thead><tbody>${rows}</tbody>`
-    + `<tfoot><tr><td class="kmk-c0"><span class="kmk-lab"><span class="kmk-sp"></span>Nasional</span></td>${kmkCells(nat)}</tr></tfoot>`;
+    + (!terr ? '' : `<tfoot><tr><td class="kmk-c0"><span class="kmk-lab"><span class="kmk-sp"></span>Nasional</span></td>${kmkCells(nat)}</tr></tfoot>`);
   $('kmkTbl').querySelectorAll('.kmk-chev').forEach(b => b.onclick = () => { const id = b.dataset.id; kmkOpen.has(id) ? kmkOpen.delete(id) : kmkOpen.add(id); kmkRender(); });
   $('kmkTbl').querySelectorAll('.kmk-gtog').forEach(b => b.onclick = () => kmkToggleCols(b.dataset.k));
   $('kmkColsBtn').textContent = kmkColsOpen.size === KMK_KPI.length ? 'Ringkas semua KPI' : 'Detail semua KPI';
@@ -2432,10 +2422,6 @@ function kmkRender(){
   const tl = $('kmkTbl').getBoundingClientRect().left, c0 = $('kmkTbl').querySelector('thead .kmk-c0').getBoundingClientRect().width;
   kmkGroupX = [...$('kmkTbl').querySelectorAll('thead tr:first-child th:not(.kmk-c0)')].map(th => Math.max(0, Math.round(th.getBoundingClientRect().left - tl - c0)));
   kmkSyncNav();
-}
-function kmkTheme(t){
-  $('page-kpimock').dataset.kt = t;
-  document.querySelectorAll('#kmkSw .kmk-sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
 }
 function kmkToggleCols(key){ kmkColsOpen.has(key) ? kmkColsOpen.delete(key) : kmkColsOpen.add(key); kmkRender(); }
 function kmkColsAll(){
@@ -2455,11 +2441,8 @@ function kmkCur(){
 function kmkSyncNav(){
   const sc = $('kmkScroll'), g = kmkCur(), atEnd = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2, canScroll = sc.scrollWidth > sc.clientWidth + 2;
   document.querySelectorAll('#kmkNav .kmk-btn[data-g]').forEach(b => b.classList.toggle('on', +b.dataset.g === (canScroll && atEnd ? KMK_KPI.length-1 : g)));
-  $('kmkPrev').disabled = sc.scrollLeft <= 2;
-  $('kmkNext').disabled = atEnd;
 }
 function kmkGo(i){ $('kmkScroll').scrollTo({left:kmkGroupX[i]||0, behavior:'smooth'}); }
-function kmkStep(d){ kmkGo(Math.max(0, Math.min(KMK_KPI.length-1, kmkCur()+d))); }
 
 /* SLA WSA REKON filter bar — Area/Region/Branch cascade from the real
    Area→Regional→Branch hierarchy in sto_hierarchy_map.json (not invented),
