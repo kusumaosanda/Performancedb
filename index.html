@@ -818,14 +818,15 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 #page-kpimock{--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#E2D5B8;--kt-wilh:#CDBB94;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
 #main:has(#page-kpimock.active),#main:has(#page-kpimock.active) .content{min-width:0}
 #page-kpimock .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
-.kmk-bar2{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.kmk-bar2{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.kmk-row{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:8px}
 .kmk-bar2 .tree-filter-bar{margin:0;padding:0;background:none;border:none;border-radius:0}
 .kmk-btns{display:flex;gap:8px}
 .kmk-btn{font:inherit;font-size:.76rem;font-weight:600;padding:7px 12px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--navy);cursor:pointer}
 .kmk-btn:hover{border-color:var(--navy)}
 .kmk-btn:disabled{opacity:.35;cursor:default;border-color:var(--border)}
 .kmk-btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.kmk-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kmk-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .kmk-scroll{overflow:auto;max-height:68vh;border:1px solid var(--kt-line);border-radius:8px;cursor:grab}
 .kmk-scroll.kmk-drag{cursor:grabbing;user-select:none}
 .kmk-tbl{table-layout:auto;width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:.8rem;font-variant-numeric:tabular-nums}
@@ -1553,13 +1554,15 @@ button.kc-day.picked{background:var(--navy);color:#fff}
             <div class="filter-group"><label>Territory</label>
               <select id="kmkTerr" onchange="kmkRender()"><option value="TIF" selected>TIF</option><option value="TSEL">TSEL</option></select></div>
           </div>
+        </div>
+        <div class="kmk-row">
+          <div class="kmk-nav" id="kmkNav"></div>
           <div class="kmk-btns">
             <button type="button" class="kmk-btn" onclick="kmkExpand(true)">Expand wilayah</button>
             <button type="button" class="kmk-btn" onclick="kmkExpand(false)">Collapse wilayah</button>
             <button type="button" class="kmk-btn" id="kmkColsBtn" onclick="kmkColsAll()">Detail semua KPI</button>
           </div>
         </div>
-        <div class="kmk-nav" id="kmkNav"></div>
         <div class="kmk-scroll" id="kmkScroll"><table class="kmk-tbl" id="kmkTbl"></table></div>
         <div class="kmk-legend" id="kmkLegend"></div>
       </div>
