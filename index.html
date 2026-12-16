@@ -858,6 +858,32 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-gtog{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;display:flex;align-items:center;justify-content:center;font:inherit;font-size:.95rem;font-weight:500;line-height:1;color:var(--muted);background:rgba(255,255,255,.55);border:1px solid var(--kt-line);border-radius:6px;cursor:pointer;text-transform:none;letter-spacing:0}
 .kmk-gtog:hover{color:var(--navy);background:#fff;border-color:var(--navy)}
 .kmk-gtog:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.kmk-trend{margin-top:16px}
+.kmk-th{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.kmk-th h3{margin:0;font-size:1rem;color:var(--navy)}
+.kmk-th p{margin:3px 0 0;font-size:.76rem;color:var(--muted)}
+#kmkTrNav{margin-bottom:6px}
+.kmk-svg{display:block;width:100%;height:auto}
+.kmk-svg text{font-family:inherit;fill:var(--muted);font-size:11px}
+.kmk-svg .kmk-grid{stroke:var(--kt-soft);stroke-width:1}
+.kmk-svg .kmk-axis{stroke:var(--kt-line);stroke-width:1}
+.kmk-svg .kmk-tgt{stroke:var(--red);stroke-width:1.2;stroke-dasharray:5 4;opacity:.7}
+.kmk-svg .kmk-tgtl{fill:var(--red);font-weight:600;opacity:.85}
+.kmk-svg .kmk-line{fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.kmk-svg .kmk-ok{fill:var(--green)}
+.kmk-svg .kmk-no{fill:var(--red)}
+.kmk-svg circle{stroke:#fff;stroke-width:1.5}
+.kmk-svg .kmk-ring{fill:none;stroke:var(--navy);stroke-width:1.5}
+.kmk-svg .kmk-val{fill:var(--text);font-weight:600}
+.kmk-svg .kmk-cur{fill:var(--navy);font-weight:700}
+.kmk-ttwrap{overflow-x:auto;border:1px solid var(--kt-line);border-radius:8px;margin-top:10px}
+.kmk-ttbl{width:100%;table-layout:auto;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
+.kmk-ttbl th,.kmk-ttbl td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--kt-soft)}
+.kmk-ttbl th{background:var(--kt-head);color:var(--muted);font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kmk-ttbl th.cur,.kmk-ttbl td.cur{background:var(--kt-alt)}
+.kmk-ttbl th:first-child,.kmk-ttbl td:first-child{text-align:left;font-weight:600;color:var(--navy);background:var(--kt-wil)}
+.kmk-ttbl tr:last-child td{border-bottom:none}
+.kmk-ttbl .up{color:var(--green)}.kmk-ttbl .dn{color:var(--red)}
 .kmk-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .kmk-tlab{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .kmk-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--kt-line);border-radius:999px;background:var(--kt-alt);font-size:.74rem;color:var(--text)}
@@ -1565,6 +1591,17 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         </div>
         <div class="kmk-scroll" id="kmkScroll"><table class="kmk-tbl" id="kmkTbl"></table></div>
         <div class="kmk-legend" id="kmkLegend"></div>
+      </div>
+
+      <div class="card kmk-card kmk-trend" id="kmkTrend">
+        <div class="kmk-th">
+          <div><h3>Tren Bulanan</h3><p id="kmkTrSub"></p></div>
+          <div class="filter-group"><label for="kmkTrArea">Wilayah</label>
+            <select id="kmkTrArea" onchange="kmkTrendRender()"></select></div>
+        </div>
+        <div class="kmk-nav" id="kmkTrNav"></div>
+        <div id="kmkTrChart"></div>
+        <div class="kmk-ttwrap"><table class="kmk-ttbl" id="kmkTrTbl"></table></div>
       </div>
     </div><!-- /page-kpimock -->
 
@@ -2425,6 +2462,34 @@ function kmkRender(){
   const tl = $('kmkTbl').getBoundingClientRect().left, c0 = $('kmkTbl').querySelector('thead .kmk-c0').getBoundingClientRect().width;
   kmkGroupX = [...$('kmkTbl').querySelectorAll('thead tr:first-child th:not(.kmk-c0)')].map(th => Math.max(0, Math.round(th.getBoundingClientRect().left - tl - c0)));
   kmkSyncNav();
+  kmkTrendRender();
+}
+let kmkTrK = 0;
+function kmkTrendRender(){
+  const sel = $('kmkTrArea');
+  if(!sel.options.length) sel.innerHTML = '<option value="N">Nasional</option>' + kmkTree.map((a,i)=>`<option value="${i}">${a.label}</option>`).join('');
+  $('kmkTrNav').innerHTML = KMK_KPI.map((k,i)=>`<button type="button" class="kmk-btn${i===kmkTrK?' on':''}" data-i="${i}">${k.name}</button>`).join('');
+  $('kmkTrNav').querySelectorAll('.kmk-btn').forEach(b => b.onclick = () => { kmkTrK = +b.dataset.i; kmkTrendRender(); });
+  const k = KMK_KPI[kmkTrK], terr = $('kmkTerr').value, cur = +$('kmkPeriod').value;
+  const node = sel.value === 'N' ? {kids:kmkTree} : kmkTree[+sel.value], areaName = sel.value === 'N' ? 'Nasional' : kmkTree[+sel.value].label;
+  const vals = KMK_MON.map((m,i)=> k.real(kmkSum(node, terr, i)[kmkTrK]));
+  $('kmkTrSub').textContent = `${k.name} · ${areaName} · Territory ${terr} · Real per bulan vs target ${kmkPct(k.target)}%`;
+  /* inline SVG line chart (no library) */
+  const W=1000, H=270, L=78, R=30, T=30, B=30, n=vals.length;
+  let lo = Math.min(k.target, ...vals), hi = Math.max(k.target, ...vals); const pad = Math.max((hi-lo)*0.25, 0.4); lo -= pad; hi += pad;
+  const X = i => L + (W-L-R) * i/(n-1), Y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
+  const grid = [0,1,2,3].map(g => { const v = lo + (hi-lo)*g/3, y = Y(v); return `<line class="kmk-grid" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${kmkPct(v)}%</text>`; }).join('');
+  const pts = vals.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const dots = vals.map((v,i)=>`${i===cur?`<circle class="kmk-ring" cx="${X(i)}" cy="${Y(v)}" r="9"/>`:''}<circle class="${v>=k.target?'kmk-ok':'kmk-no'}" cx="${X(i)}" cy="${Y(v)}" r="${i===cur?6:4.5}"><title>${KMK_MON[i]} 2026: ${kmkPct(v)}%</title></circle><text class="${i===cur?'kmk-cur':'kmk-val'}" x="${X(i)}" y="${Y(v)-13}" text-anchor="middle">${kmkPct(v)}</text>`).join('');
+  const months = KMK_MON.map((m,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle"${i===cur?' class="kmk-cur"':''}>${m.slice(0,3)}</text>`).join('');
+  $('kmkTrChart').innerHTML = `<svg class="kmk-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tren Real ${k.name} ${areaName} Januari sampai November 2026">${grid}<line class="kmk-axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`
+    + `<line class="kmk-tgt" x1="${L}" x2="${W-R}" y1="${Y(k.target)}" y2="${Y(k.target)}"/><text class="kmk-tgtl" x="${W-R}" y="${Y(k.target)-6}" text-anchor="end">Target ${kmkPct(k.target)}%</text>`
+    + `<polyline class="kmk-line" points="${pts}"/>${dots}${months}</svg>`;
+  const th = '<th></th>' + KMK_MON.map((m,i)=>`<th class="${i===cur?'cur':''}">${m.slice(0,3)}</th>`).join('');
+  const rReal = '<td>Real</td>' + vals.map((v,i)=>`<td class="${i===cur?'cur ':''}${v>=k.target?'up':'dn'}">${kmkPct(v)}%</td>`).join('');
+  const rAch = '<td>Ach</td>' + vals.map((v,i)=>`<td class="${i===cur?'cur ':''}${v>=k.target?'up':'dn'}">${kmkPct(v/k.target*100)}%</td>`).join('');
+  const rDel = '<td>vs bulan lalu</td>' + vals.map((v,i)=>{ if(!i) return `<td class="${i===cur?'cur':''}">–</td>`; const d = v-vals[i-1]; return `<td class="${i===cur?'cur ':''}${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${kmkPct(Math.abs(d))}</td>`; }).join('');
+  $('kmkTrTbl').innerHTML = `<thead><tr>${th}</tr></thead><tbody><tr>${rReal}</tr><tr>${rAch}</tr><tr>${rDel}</tr></tbody>`;
 }
 function kmkToggleCols(key){ kmkColsOpen.has(key) ? kmkColsOpen.delete(key) : kmkColsOpen.add(key); kmkRender(); }
 function kmkColsAll(){
