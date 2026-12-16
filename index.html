@@ -832,10 +832,10 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-tbl th,.kmk-tbl td{text-align:right;white-space:nowrap;border-bottom:1px solid #F1ECE1}
 .kmk-tbl td{padding:9px 12px;background:#fff;min-width:78px}
 .kmk-tbl th{position:sticky;z-index:3;background:#F4EFE4;color:var(--muted);font-size:.68rem;font-weight:600;padding:8px 12px}
-.kmk-tbl thead tr:first-child th{top:0;height:42px;color:var(--navy);font-size:.78rem;font-weight:700;text-align:center;border-bottom:1px solid var(--border)}
+.kmk-tbl thead tr:first-child th{top:0;height:62px;color:var(--navy);font-size:.78rem;font-weight:700;text-align:center;border-bottom:1px solid var(--border)}
 .kmk-tbl thead tr:first-child th small{display:block;font-weight:500;font-size:.64rem;color:var(--muted)}
 .kmk-tbl thead tr:first-child th.kmk-alt{background:#FBF9F4}
-.kmk-tbl thead tr:nth-child(2) th{top:42px;border-bottom:1px solid var(--border)}
+.kmk-tbl thead tr:nth-child(2) th{top:62px;border-bottom:1px solid var(--border)}
 .kmk-tbl thead tr:nth-child(2) th.kmk-alt{background:#FBF9F4}
 .kmk-tbl .kmk-c0{position:sticky;left:0;z-index:2;text-align:left;min-width:210px;border-right:1px solid #E7E1D5}
 .kmk-tbl thead th.kmk-c0{z-index:5;top:0;background:#F4EFE4;vertical-align:middle}
@@ -850,6 +850,9 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-tbl tfoot td{position:sticky;bottom:0;z-index:2;background:#F4EFE4;font-weight:700;border-top:1.5px solid var(--border);border-bottom:none}
 .kmk-tbl tfoot td.kmk-c0{z-index:4}
 .kmk-bad{color:var(--red)}
+.kmk-key{font-weight:600}
+.kmk-gtog{display:block;margin:5px auto 0;font:inherit;font-size:.62rem;font-weight:600;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer;text-transform:none;letter-spacing:0}
+.kmk-gtog:hover{border-color:var(--navy)}
 .kmk-note{margin-top:12px;font-size:.7rem;color:var(--muted)}
 </style>
 </head>
@@ -1533,7 +1536,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
          = Nasional dan TIF + TSEL = Semua. Belum ada sumber data di baliknya. -->
     <div class="page" id="page-kpimock">
       <div class="mrg-warn" style="margin:0 0 16px">
-        <strong>🧪 Halaman mockup</strong> — angka contoh, belum terhubung ke sumber data. Filter, expand/collapse dan geser kanan–kiri sudah berfungsi.
+        <strong>🧪 Halaman mockup</strong> — angka contoh, belum terhubung ke sumber data. Filter, expand/collapse, detail per KPI dan geser kanan–kiri sudah berfungsi. Rumus Real dan Ach masih asumsi.
       </div>
       <div class="card kmk-card">
         <div class="kmk-bar2">
@@ -1543,13 +1546,14 @@ button.kc-day.picked{background:var(--navy);color:#fff}
               <select id="kmkTerr" onchange="kmkRender()"><option value="ALL">TIF + TSEL</option><option value="TIF">TIF</option><option value="TSEL">TSEL</option></select></div>
           </div>
           <div class="kmk-btns">
-            <button type="button" class="kmk-btn" onclick="kmkExpand(true)">Expand semua</button>
-            <button type="button" class="kmk-btn" onclick="kmkExpand(false)">Collapse semua</button>
+            <button type="button" class="kmk-btn" onclick="kmkExpand(true)">Expand wilayah</button>
+            <button type="button" class="kmk-btn" onclick="kmkExpand(false)">Collapse wilayah</button>
+            <button type="button" class="kmk-btn" id="kmkColsBtn" onclick="kmkColsAll()">Detail semua KPI</button>
           </div>
         </div>
         <div class="kmk-nav" id="kmkNav"></div>
         <div class="kmk-scroll" id="kmkScroll"><table class="kmk-tbl" id="kmkTbl"></table></div>
-        <p class="kmk-note">Angka merah = di bawah target. Selisih = SLA − target, dalam poin persentase. Geser dengan tombol ◀ ▶, chip KPI, seret tabel, atau scroll.</p>
+        <p class="kmk-note">Angka merah = Real di bawah target (Ach &lt; 100%). Klik “+ Detail” di judul KPI untuk membuka field lengkapnya. Geser dengan tombol ◀ ▶, chip KPI, seret tabel, atau scroll.</p>
       </div>
     </div><!-- /page-kpimock -->
 
@@ -2276,17 +2280,43 @@ function showPage(id){
    Angka contoh, bukan data. Setiap Branch × KPI × Territory × Periode dibangkitkan
    deterministik dari namanya (seed), lalu Region, Area dan Nasional dihitung dengan
    menjumlah Branch di bawahnya — jadi semua level selalu konsisten, dan
-   TIF + TSEL = Semua. Hierarki memakai REKON_HIER (Area → Region → Branch). */
+   TIF + TSEL = Semua. Hierarki memakai REKON_HIER (Area → Region → Branch).
+
+   Tiap KPI punya daftar field sendiri (AO 6, MO dan PDA 8, PC/RE 8, FFG 6). Field "detail"
+   (jumlah-jumlah) disembunyikan secara default; yang selalu tampil hanya Real dan Ach.
+   Rumus Real dan Ach di bawah adalah ASUMSI untuk mockup:
+     AO     Real = Comply ÷ (Comply + Not Comply)
+     MO/PDA Real = PC Comply ÷ RE Nett
+     PC/RE  RE Nett = RE Gross − Cancel − RE Exclude;  Real = PC ÷ RE Nett
+     FFG    Real = PC Comply ÷ (PC Comply + PC Not Comply)
+     Ach    = Real ÷ Target (sama dengan %Ach di halaman SLA WSA REKON) */
+const kmkSafe = (a,b) => b ? a/b*100 : 0;
+const kmkI = f => s => kmkInt(f(s));
 const KMK_KPI = [
-  {key:'AO',   name:'Fulfill AO',  target:95.50,  vol:1500, bias:-0.4, spread:2.2},
-  {key:'MO',   name:'Fulfill MO',  target:95.00,  vol:260,  bias:-0.8, spread:2.6},
-  {key:'PDA',  name:'Fulfill PDA', target:100.00, vol:38,   bias:-3.0, spread:3.0, perfect:.28},
-  {key:'PSRE', name:'PS-RE',       target:75.17,  vol:1400, bias:2.0,  spread:3.0},
-  {key:'FFG',  name:'FFG',         target:98.50,  vol:1500, bias:0.2,  spread:0.9},
+  {key:'AO', name:'Fulfill AO', target:95.50, vol:1500, bias:-0.4, spread:2.2, base:['ok','nc','x'],
+   gen:(t,sla,r)=>{ const x=Math.round(t*0.035*(0.6+r())), ok=Math.round((t-x)*sla/100); return {ok, nc:t-x-ok, x}; },
+   real:s=>kmkSafe(s.ok, s.ok+s.nc),
+   detail:[['Comply',kmkI(s=>s.ok)],['Not Comply',kmkI(s=>s.nc)],['Exclude',kmkI(s=>s.x)],['Total PS',kmkI(s=>s.ok+s.nc+s.x)]]},
+  {key:'MO', name:'Fulfill MO', target:95.00, vol:260, bias:-0.8, spread:2.6, base:['pcOk','pcNc','re','rex'],
+   gen:(t,sla,r)=>{ const rex=Math.round(t*0.03*(0.6+r())), nett=t-rex, pcOk=Math.round(nett*sla/100); return {pcOk, pcNc:Math.round((nett-pcOk)*0.55), re:t, rex}; },
+   real:s=>kmkSafe(s.pcOk, s.re-s.rex),
+   detail:[['PC Comply',kmkI(s=>s.pcOk)],['PC Not Comply',kmkI(s=>s.pcNc)],['PC Total',kmkI(s=>s.pcOk+s.pcNc)],['RE',kmkI(s=>s.re)],['RE Exclude',kmkI(s=>s.rex)],['RE Nett',kmkI(s=>s.re-s.rex)]]},
+  {key:'PDA', name:'Fulfill PDA', target:100.00, vol:38, bias:-3.0, spread:3.0, perfect:.28, base:['pcOk','pcNc','re','rex'],
+   gen:(t,sla,r)=>{ const rex=Math.round(t*0.03*(0.6+r())), nett=t-rex, pcOk=Math.round(nett*sla/100); return {pcOk, pcNc:Math.round((nett-pcOk)*0.55), re:t, rex}; },
+   real:s=>kmkSafe(s.pcOk, s.re-s.rex),
+   detail:[['PC Comply',kmkI(s=>s.pcOk)],['PC Not Comply',kmkI(s=>s.pcNc)],['PC Total',kmkI(s=>s.pcOk+s.pcNc)],['RE',kmkI(s=>s.re)],['RE Exclude',kmkI(s=>s.rex)],['RE Nett',kmkI(s=>s.re-s.rex)]]},
+  {key:'PCRE', name:'PC/RE', target:75.17, vol:1400, bias:2.0, spread:3.0, base:['pc','reG','cn','reX','co'],
+   gen:(t,sla,r)=>{ const cn=Math.round(t*0.05*(0.6+r())), reX=Math.round(t*0.03*(0.6+r())), nett=t-cn-reX, pc=Math.round(nett*sla/100); return {pc, reG:t, cn, reX, co:Math.round((nett-pc)*0.4)}; },
+   real:s=>kmkSafe(s.pc, s.reG-s.cn-s.reX),
+   detail:[['PC',kmkI(s=>s.pc)],['RE Gross',kmkI(s=>s.reG)],['Cancel',kmkI(s=>s.cn)],['RE Exclude',kmkI(s=>s.reX)],['RE Nett',kmkI(s=>s.reG-s.cn-s.reX)],['RE Carry Over',kmkI(s=>s.co)]]},
+  {key:'FFG', name:'FFG', target:98.50, vol:1500, bias:0.2, spread:0.9, base:['ok','nc','x'],
+   gen:(t,sla,r)=>{ const x=Math.round(t*0.04*(0.6+r())), ok=Math.round((t-x)*sla/100); return {ok, nc:t-x-ok, x}; },
+   real:s=>kmkSafe(s.ok, s.ok+s.nc),
+   detail:[['PC Comply',kmkI(s=>s.ok)],['PC Not Comply',kmkI(s=>s.nc)],['Gangguan Exclude',kmkI(s=>s.x)],['Total Gangguan',kmkI(s=>s.ok+s.nc+s.x)]]},
 ];
-const KMK_COLS = ['Total','Comply','Not comply','SLA','Selisih'];
 const KMK_MON = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November'];
-const kmkOpen = new Set();
+const kmkOpen = new Set();      // baris (wilayah) yang di-expand
+const kmkColsOpen = new Set();  // KPI yang kolom detailnya dibuka
 let kmkReady = false, kmkTree = null, kmkGroupX = [];
 
 const kmkInt = n => Math.round(n).toLocaleString('id-ID');
@@ -2305,7 +2335,7 @@ function kmkBuildTree(){
     }))
   }));
 }
-/* [total, comply] per KPI for one Branch, one Territory ('TIF' | 'TSEL'), one period index. */
+/* Nilai dasar (bisa dijumlah) per KPI untuk satu Branch, satu Territory ('TIF' | 'TSEL'), satu periode. */
 function kmkLeaf(branchId, terr, pi){
   const w = 0.5 + kmkRand(branchId)() * 1.1;
   return KMK_KPI.map(k => {
@@ -2314,23 +2344,27 @@ function kmkLeaf(branchId, terr, pi){
     let sla = k.target + k.bias + (terr==='TIF' ? 0.3 : -0.4) + pi*0.05 + (r()-0.5)*2*k.spread;
     if(k.perfect && r() < k.perfect) sla = 100;
     sla = Math.max(40, Math.min(100, sla));
-    return [total, Math.min(total, Math.round(total*sla/100))];
+    return k.gen(total, sla, r);
   });
 }
 function kmkSum(node, terr, pi){
-  const acc = KMK_KPI.map(()=>[0,0]);
-  const add = (src) => src.forEach((v,i)=>{ acc[i][0]+=v[0]; acc[i][1]+=v[1]; });
+  const acc = KMK_KPI.map(k => Object.fromEntries(k.base.map(b => [b,0])));
   (function walk(n){
     if(n.kids.length){ n.kids.forEach(walk); return; }
-    (terr==='ALL' ? ['TIF','TSEL'] : [terr]).forEach(t => add(kmkLeaf(n.id, t, pi)));
+    (terr==='ALL' ? ['TIF','TSEL'] : [terr]).forEach(t => kmkLeaf(n.id, t, pi).forEach((v,i)=>{ for(const b in v) acc[i][b] += v[b]; }));
   })(node);
   return acc;
 }
-function kmkCells(vals){
-  return vals.map((v,i)=>{
-    const k = KMK_KPI[i], total = v[0], ok = v[1], sla = total ? ok/total*100 : 0, gap = sla - k.target, bad = sla < k.target ? 'kmk-bad' : '';
-    return `<td class="kmk-gs">${kmkInt(total)}</td><td>${kmkInt(ok)}</td><td>${kmkInt(total-ok)}</td>`
-         + `<td class="${bad}">${kmkPct(sla)}%</td><td class="${bad}">${(gap>=0?'+':'−')+kmkPct(Math.abs(gap))}</td>`;
+/* Kolom yang tampil untuk satu KPI: detail (bila dibuka) lalu Real dan Ach. */
+function kmkCols(k){
+  const real = {l:'Real', key:true, v:(s,k)=>kmkPct(k.real(s))+'%', bad:(s,k)=>k.real(s) < k.target};
+  const ach  = {l:'Ach',  key:true, v:(s,k)=>kmkPct(k.real(s)/k.target*100)+'%', bad:(s,k)=>k.real(s) < k.target};
+  return (kmkColsOpen.has(k.key) ? k.detail.map(([l,v])=>({l,v:(s)=>v(s)})) : []).concat([real, ach]);
+}
+function kmkCells(sums){
+  return sums.map((s,i)=>{
+    const k = KMK_KPI[i];
+    return kmkCols(k).map((c,j)=>`<td class="${j===0?'kmk-gs ':''}${c.key?'kmk-key ':''}${c.bad&&c.bad(s,k)?'kmk-bad':''}">${c.v(s,k)}</td>`).join('');
   }).join('');
 }
 function kmkInit(){
@@ -2354,8 +2388,12 @@ function kmkVisible(nodes, out){
 function kmkRender(){
   kmkInit();
   const terr = $('kmkTerr').value, pi = +$('kmkPeriod').value;
-  const head1 = '<th class="kmk-c0" rowspan="2">Wilayah</th>' + KMK_KPI.map((k,i)=>`<th colspan="5" class="kmk-gs${i%2?' kmk-alt':''}">${k.name}<small>Target ${kmkPct(k.target)}%</small></th>`).join('');
-  const head2 = KMK_KPI.map((k,i)=>KMK_COLS.map((c,j)=>`<th class="${j===0?'kmk-gs':''}${i%2?' kmk-alt':''}">${c}</th>`).join('')).join('');
+  const head1 = '<th class="kmk-c0" rowspan="2">Wilayah</th>' + KMK_KPI.map((k,i)=>{
+    const open = kmkColsOpen.has(k.key);
+    return `<th colspan="${kmkCols(k).length}" class="kmk-gs${i%2?' kmk-alt':''}">${k.name}<small>Target ${kmkPct(k.target)}%</small>`
+         + `<button type="button" class="kmk-gtog" data-k="${k.key}" aria-expanded="${open}">${open?'− Ringkas':'+ Detail'}</button></th>`;
+  }).join('');
+  const head2 = KMK_KPI.map((k,i)=>kmkCols(k).map((c,j)=>`<th class="${j===0?'kmk-gs':''}${i%2?' kmk-alt':''}">${c.l}</th>`).join('')).join('');
   const rows = kmkVisible(kmkTree, []).map(n => {
     const has = n.kids.length, open = kmkOpen.has(n.id);
     const lab = `<span class="kmk-lab" style="padding-left:${n.level*18}px">${has
@@ -2367,10 +2405,17 @@ function kmkRender(){
   $('kmkTbl').innerHTML = `<thead><tr>${head1}</tr><tr>${head2}</tr></thead><tbody>${rows}</tbody>`
     + `<tfoot><tr><td class="kmk-c0"><span class="kmk-lab"><span class="kmk-sp"></span>Nasional</span></td>${kmkCells(nat)}</tr></tfoot>`;
   $('kmkTbl').querySelectorAll('.kmk-chev').forEach(b => b.onclick = () => { const id = b.dataset.id; kmkOpen.has(id) ? kmkOpen.delete(id) : kmkOpen.add(id); kmkRender(); });
+  $('kmkTbl').querySelectorAll('.kmk-gtog').forEach(b => b.onclick = () => kmkToggleCols(b.dataset.k));
+  $('kmkColsBtn').textContent = kmkColsOpen.size === KMK_KPI.length ? 'Ringkas semua KPI' : 'Detail semua KPI';
   /* getBoundingClientRect, not offsetLeft: sticky cells report offsetLeft against a far-away ancestor. */
   const tl = $('kmkTbl').getBoundingClientRect().left, c0 = $('kmkTbl').querySelector('thead .kmk-c0').getBoundingClientRect().width;
   kmkGroupX = [...$('kmkTbl').querySelectorAll('thead tr:first-child th:not(.kmk-c0)')].map(th => Math.max(0, Math.round(th.getBoundingClientRect().left - tl - c0)));
   kmkSyncNav();
+}
+function kmkToggleCols(key){ kmkColsOpen.has(key) ? kmkColsOpen.delete(key) : kmkColsOpen.add(key); kmkRender(); }
+function kmkColsAll(){
+  if(kmkColsOpen.size === KMK_KPI.length) kmkColsOpen.clear(); else KMK_KPI.forEach(k => kmkColsOpen.add(k.key));
+  kmkRender();
 }
 function kmkExpand(all){
   kmkOpen.clear();
@@ -2383,8 +2428,8 @@ function kmkCur(){
   return g;
 }
 function kmkSyncNav(){
-  const sc = $('kmkScroll'), g = kmkCur(), atEnd = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
-  document.querySelectorAll('#kmkNav .kmk-btn[data-g]').forEach(b => b.classList.toggle('on', +b.dataset.g === (atEnd ? KMK_KPI.length-1 : g)));
+  const sc = $('kmkScroll'), g = kmkCur(), atEnd = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2, canScroll = sc.scrollWidth > sc.clientWidth + 2;
+  document.querySelectorAll('#kmkNav .kmk-btn[data-g]').forEach(b => b.classList.toggle('on', +b.dataset.g === (canScroll && atEnd ? KMK_KPI.length-1 : g)));
   $('kmkPrev').disabled = sc.scrollLeft <= 2;
   $('kmkNext').disabled = atEnd;
 }
