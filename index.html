@@ -1615,11 +1615,12 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         <div class="kmk-th"><div><h3>Definisi PI &mdash; Fulfill MO</h3><p>Threshold: Logic 1 jam, Fisik 24 jam</p></div></div>
         <ol class="kmk-rules">
           <li>Jenis order: <code>TGL_MANJA</code> terisi = Fisik, kosong = Logic.</li>
-          <li>Durasi (jam) = <code>TGL_MANJA &minus; STATUS DATE</code>. Lebih dari threshold = Not Comply, selain itu Comply.</li>
+          <li>Durasi Fisik (jam) = <code>STATUS_DATE &minus; TGL_MANJA</code></li>
+          <li>Durasi Logic (jam) = <code>STATUS_DATE &minus; TGL_PI</code></li>
+          <li>Durasi lebih dari threshold = Not Comply, selain itu Comply.</li>
           <li><b>A:</b> <code>C_ERRORCODE</code> atau <code>C_ERRORCODE_AKHIR</code> berisi KENDALA PELANGGAN, order di-exclude.</li>
           <li><b>B:</b> status = <code>CANCLWRK</code>, order di-exclude.</li>
           <li>Real = Comply &divide; (All Order &minus; A &minus; B)</li>
-          <li>Belum ditentukan: titik akhir durasi untuk order Logic, karena <code>TGL_MANJA</code>-nya kosong.</li>
         </ol>
       </div>
     </div><!-- /page-kpisim -->
