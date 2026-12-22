@@ -2493,7 +2493,7 @@ function simInit(){
   $('simPeriod').value = '202611';
   $('simTrArea').innerHTML = '<option value="">Nasional</option>' + simTree('TIF').map(a=>`<option value="${a.id}">${a.label}</option>`).join('');
   $('simNav').innerHTML = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn" data-g="${i}" onclick="simGo(${i})">${K.name}</button>`).join('');
-  $('simLegend').innerHTML = '<span class="kmk-tlab">Target</span>' + SIM_KPI.concat({name:'FFG', target:98.2}).map(K => `<span class="kmk-pill">${K.name}<b>${kmkPct(K.target)}%</b></span>`).join('');
+  $('simLegend').innerHTML = '<span class="kmk-tlab">Target Q4&#39;27</span>' + SIM_KPI.concat({name:'FFG', target:98.2}).map(K => `<span class="kmk-pill">${K.name}<b>${kmkPct(K.target)}%</b></span>`).join('');
   const sc = $('simScroll');
   sc.addEventListener('scroll', simSyncNav, {passive:true});
   let drag = null;
