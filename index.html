@@ -897,6 +897,72 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--kt-line);border-radius:999px;background:var(--kt-alt);font-size:.74rem;color:var(--text)}
 .kmk-pill b{font-weight:700;color:var(--navy)}
 .kmk-note{margin-top:12px;font-size:.7rem;color:var(--muted)}
+/* KPI 2026 Simulation: palet minimalis (abu-abu netral, satu aksen magenta) */
+body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted:#6F6F78;--border:#DDDDE2;--navy:#3A3A41;--navy2:#2A2A30;
+  --teal:#C2185B;--teal2:#7B1157;--accent:#C2185B;--accent2:#7B1157;--accent-grad:linear-gradient(135deg,#D41B5C 0%,#7B1157 100%);--red:#C8174F;--green:#23814B}
+#page-kpisim{--kt-head:#F7F7F9;--kt-alt:#FBFBFC;--kt-wil:#F1F1F4;--kt-wilh:#3A3A41;--kt-line:#E3E3E8;--kt-soft:#EFEFF2}
+#page-kpisim .kmk-card{border:none;border-radius:12px;box-shadow:0 2px 10px rgba(30,30,40,.09)}
+#page-kpisim .kmk-btn.on{background:var(--accent-grad);border-color:transparent}
+#page-kpisim .kmk-tbl thead th.kmk-c0{color:#fff}
+#page-kpisim .kmk-tbl .kmk-c0{border-right:1px solid var(--kt-line)}
+#page-kpisim .kmk-tbl tfoot td{background:#ECECF0}
+#page-kpisim .kmk-tbl tfoot td.kmk-c0{background:#E2E2E7}
+#page-kpisim .kmk-tbl tr.l2 td.kmk-c0{color:var(--muted)}
+#page-kpisim .kmk-svg .kmk-line{stroke:var(--accent);stroke-width:2.2}
+#page-kpisim .kmk-svg .kmk-tgt{stroke:#8A8A93}
+#page-kpisim .kmk-svg .kmk-tgtl{fill:var(--muted);opacity:1}
+#page-kpisim .kmk-svg .kmk-val,#page-kpisim .kmk-svg .kmk-cur{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+#page-kpisim .kmk-ttbl th,#page-kpisim .kmk-ttbl td{padding:7px 4px;font-size:.66rem}
+#page-kpisim .kmk-ttbl th:first-child,#page-kpisim .kmk-ttbl td:first-child{padding-left:8px}
+#page-kpisim .kmk-ttbl th{letter-spacing:0;font-size:.6rem}
+.sim-duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.sim-duo>.kmk-trend{margin-top:0}
+.sim-mapcard{position:relative;display:flex;flex-direction:column}
+.sim-mapcard #simMap{margin:auto 0}
+.sim-map{display:block;width:100%;height:auto;overflow:visible;margin:6px 0 12px}
+.sim-ar{outline:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.sim-ar path{fill:#CFCFD6;stroke:#CFCFD6;stroke-width:1.6;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.sim-ar path.sim-hit{fill:transparent;stroke:transparent;stroke-width:12}
+.sim-ar text{font-family:inherit;font-size:13px;font-weight:600;fill:var(--muted);text-anchor:middle;transition:fill .2s}
+.sim-ar text.v{font-size:14px;font-weight:700;fill:var(--text)}
+.sim-ar.odd path:not(.sim-hit){fill:var(--accent);stroke:var(--accent)}
+.sim-ar.odd text.v{fill:var(--accent)}
+.sim-list{display:flex;flex-direction:column;gap:4px}
+.sim-li{display:grid;grid-template-columns:minmax(0,1fr) 34% 58px;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;transition:opacity .2s,background .2s,transform .2s}
+.sim-li b{display:block;font-size:.78rem;color:var(--text)}
+.sim-li small{display:block;font-size:.66rem;color:var(--muted);line-height:1.35}
+.sim-li i{position:relative;display:block;height:6px;border-radius:3px;background:#E6E6EB}
+.sim-li i u{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#A9A9B3;transition:background .2s}
+.sim-li i s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--navy)}
+.sim-li span{font-size:.8rem;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.sim-li.odd i u{background:var(--accent)}
+/* Yang disorot menonjol, sisanya memudar */
+.sim-mapcard.hot .sim-ar:not(.on),.sim-mapcard.hot .sim-li:not(.on){opacity:.32}
+.sim-mapcard.hot .sim-ar:not(.on) path:not(.sim-hit){fill:#CFCFD6;stroke:#CFCFD6}
+.sim-mapcard.hot .sim-ar:not(.on) text.v{fill:var(--muted)}
+.sim-mapcard.hot .sim-li:not(.on) i u{background:#A9A9B3}
+.sim-ar.on{transform:translateY(-4px);filter:drop-shadow(0 5px 5px rgba(123,17,87,.32))}
+.sim-ar.on path:not(.sim-hit){fill:var(--accent);stroke:var(--accent)}
+.sim-ar.on text.v{fill:var(--accent)}
+.sim-li.on{background:#FBEEF3;transform:translateX(3px)}
+.sim-li.on i u{background:var(--accent)}
+.sim-tip{position:absolute;z-index:6;pointer-events:none;background:#2E2E33;color:#fff;border-radius:8px;padding:8px 11px;font-size:.7rem;line-height:1.55;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.sim-tip b{font-size:.76rem}
+.sim-tip[hidden]{display:none}
+.sim-defs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sim-dc{border:1px solid var(--kt-line);border-radius:12px;padding:14px 10px 10px;background:#fff;transition:box-shadow .2s,transform .2s,border-color .2s}
+.sim-dc:hover{box-shadow:0 8px 22px rgba(30,30,40,.13);transform:translateY(-3px);border-color:transparent}
+.sim-dc h4{margin:0 6px;font-size:.88rem;color:var(--text)}
+.sim-dc p{margin:2px 6px 8px;font-size:.68rem;color:var(--muted);line-height:1.5}
+.sim-dc p b{color:var(--accent)}
+.sim-dc ul{list-style:none;margin:0;padding:0}
+.sim-dc li{padding:6px;border-radius:7px;font-size:.71rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere;transition:opacity .18s,background .18s,transform .18s,box-shadow .18s}
+.sim-dc ul:hover li{opacity:.35}
+.sim-dc ul li:hover{opacity:1;background:#FBEEF3;box-shadow:inset 3px 0 0 var(--accent);transform:translateX(3px)}
+.sim-dc li code{font-size:.64rem;background:none;border:none;padding:0;font-weight:600}
+.sim-dc.sim-off{background:#FAFAFB;border-style:dashed}
+@media(max-width:1100px){.sim-duo{grid-template-columns:minmax(0,1fr)}.sim-defs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media(prefers-reduced-motion:reduce){.sim-ar,.sim-li,.sim-dc,.sim-dc li{transition:none}.sim-ar.on,.sim-li.on,.sim-dc:hover,.sim-dc ul li:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1584,7 +1650,6 @@ button.kc-day.picked{background:var(--navy);color:#fff}
           <div class="tree-filter-bar">
             <div class="filter-group"><label>Periode</label><select id="simPeriod" onchange="simRender()"></select></div>
             <div class="filter-group"><label>Territory</label><select id="simTerr" onchange="simRender()"><option value="TIF" selected>TIF</option><option value="TSEL">TSEL</option></select></div>
-            <div class="filter-group"><label>Sumber Data PDA</label><select id="simSrc" onchange="simRender()"><option value="ALL" selected>Semua</option><option value="PDA">PDA</option><option value="MIG">Migrate</option></select></div>
           </div>
         </div>
         <div class="kmk-warn" id="simWarn" hidden></div>
@@ -1600,64 +1665,40 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         <div class="kmk-legend" id="simLegend"></div>
       </div>
 
-      <div class="card kmk-card kmk-trend">
-        <div class="kmk-th">
-          <div><h3>Tren Bulanan</h3><p id="simTrSub"></p></div>
-          <div class="tree-filter-bar" style="margin:0;padding:0;background:none;border:none"><div class="filter-group"><label>Wilayah</label><select id="simTrArea" onchange="simTrendRender()"></select></div></div>
+      <div class="sim-duo">
+        <div class="card kmk-card kmk-trend">
+          <div class="kmk-th">
+            <div><h3>Tren Bulanan</h3><p id="simTrSub"></p></div>
+            <div class="tree-filter-bar" style="margin:0;padding:0;background:none;border:none"><div class="filter-group"><label>Wilayah</label><select id="simTrArea" onchange="simTrendRender()"></select></div></div>
+          </div>
+          <div class="kmk-nav" id="simTrNav" style="margin-bottom:8px"></div>
+          <div id="simTrChart"></div>
+          <div class="kmk-ttwrap"><table class="kmk-ttbl" id="simTrTbl"></table></div>
         </div>
-        <div class="kmk-nav" id="simTrNav" style="margin-bottom:8px"></div>
-        <div id="simTrChart"></div>
-        <div class="kmk-ttwrap"><table class="kmk-ttbl" id="simTrTbl"></table></div>
+        <div class="card kmk-card sim-mapcard" id="simMapCard">
+          <h3 style="margin:0;font-size:1rem;color:var(--navy)">Performa per Area</h3>
+          <p id="simMapSub" style="margin:3px 0 0;font-size:.76rem;color:var(--muted)"></p>
+          <div id="simMap"></div>
+          <div class="sim-list" id="simMapList"></div>
+          <div class="sim-tip" id="simTip" hidden></div>
+        </div>
       </div>
 
       <div class="card kmk-card kmk-trend">
-        <div class="kmk-th"><div><h3>Definisi PI</h3><p>Klik nama KPI untuk melihat cara hitungnya.</p></div></div>
-        <details class="kmk-def"><summary>Fulfill AO &middot; threshold 24 jam</summary>
-          <ol class="kmk-rules">
-            <li>Durasi (jam) = <code>TANGGAL_MANJA &minus; C_STATUSDATE</code></li>
-            <li>Jika <code>TANGGAL_MANJA</code> kosong, order di-exclude.</li>
-            <li>Jarak <code>LATITUDE_INS, LONGITUDE_INS</code> ke <code>LAT_RETAG_UT, LONG_RETAG_UT</code> lebih dari 50 m, order di-exclude. Jika ada kolom koordinat kosong, order tetap dihitung.</li>
-            <li>Jika <code>C_ERRORCODE</code> = KENDALA PELANGGAN, durasi dikurangi <code>TGL_FO_AKHIR &minus; TGL_FO_AWAL</code> (jam). Pengurangan hanya berlaku bila hasilnya positif.</li>
-            <li>Lebih dari 24 jam = Not Comply, sampai dengan 24 jam = Comply.</li>
-            <li>Real = Comply &divide; (Comply + Not Comply). Ach = Real &divide; target 95,50%.</li>
-            <li>Sumber: file <code>ps_bulanan</code> per bulan status. <code>TANGGAL_MANJA</code> yang kosong di file sumber diisi dari data TTI (<code>tgl_manja_awal</code>).</li>
-          </ol>
-        </details>
-        <details class="kmk-def"><summary>Fulfill MO &middot; Logic 1 jam, Fisik 24 jam</summary>
-          <ol class="kmk-rules">
-            <li><code>TGL_MANJA</code> terisi = Fisik, kosong = Logic.</li>
-            <li>Durasi Fisik = <code>STATUSDATE &minus; TGL_MANJA</code>. Durasi Logic = <code>STATUSDATE &minus; TGL_PI_AWAL</code>, bila kosong memakai <code>DATECREATED</code>.</li>
-            <li>Lebih dari threshold = Not Comply, selain itu Comply.</li>
-            <li>Durasi hanya dihitung untuk <code>STATUS</code> = <code>COMPWORK</code>. Exclude: <code>ERRORCODE_AWAL</code> atau <code>ERRORCODE_AKHIR</code> = KENDALA PELANGGAN, serta semua status selain <code>COMPWORK</code> (termasuk <code>CANCLWORK</code>).</li>
-            <li>Real = Comply &divide; (All Order &minus; Exclude). Ach = Real &divide; target 95,00%.</li>
-            <li>Sumber: file <code>mo</code> per bulan order dibuat.</li>
-          </ol>
-        </details>
-        <details class="kmk-def"><summary>Fulfill PDA &middot; PDA 2&times;24 jam, Migrate 1&times;24 jam</summary>
-          <ol class="kmk-rules">
-            <li>Threshold per baris menurut <code>SUMBER_DATA</code>: PDA 48 jam, MIGRATE 24 jam.</li>
-            <li>Durasi = <code>STATUSDATE &minus; TGL_MANJA</code>. Lebih dari threshold = Not Comply, selain itu Comply.</li>
-            <li>Exclude: <code>TGL_MANJA</code> kosong; jarak pemasangan ke retag lebih dari 50 m (koordinat kosong tetap dihitung); <code>ERRORCODE_AWAL</code> atau <code>ERRORCODE_AKHIR</code> = KENDALA PELANGGAN; semua status selain <code>COMPWORK</code> (termasuk <code>CANCLWORK</code>). Durasi hanya dihitung untuk <code>COMPWORK</code>.</li>
-            <li>Real = Comply &divide; (All Order &minus; Exclude). Ach = Real &divide; target 100,00%.</li>
-            <li>Order migrate tercatat dua kali di sumber (sebagai PDA dan sebagai MIGRATE), sehingga pilihan Semua menghitungnya dua kali dengan threshold masing-masing.</li>
-            <li>Sumber: file <code>pda</code> per bulan order dibuat.</li>
-          </ol>
-        </details>
-        <details class="kmk-def"><summary>PC/RE &middot; November dan Desember</summary>
-          <ol class="kmk-rules">
-            <li>Status setiap order dilihat pada hari terakhir bulan N.</li>
-            <li>Real = PC &divide; RE Nett. RE Nett = RE Gross &minus; Cancel &minus; RE Exclude.</li>
-            <li>PC = <code>STATUS</code> <code>COMPWORK</code> dengan <code>STATUSDATE</code> di bulan N.</li>
-            <li>RE Gross = order yang belum closing pada awal bulan N dengan <code>TGL_MANJA</code> di bulan N atau sebelumnya (carry over maksimum 6 bulan; data sejak Juni 2026), ditambah semua order yang <code>COMPWORK</code> di bulan N.</li>
-            <li>Cancel = <code>STATUS</code> <code>CANCLWORK</code> dengan <code>STATUSDATE</code> di bulan N.</li>
-            <li>Order yang baru <code>COMPWORK</code> atau <code>CANCLWORK</code> setelah bulan N dihitung open di bulan N. Contoh: dibuat 1 November, cancel 1 Desember = open di November, cancel di Desember.</li>
-            <li>RE Exclude: <code>ERRORCODE_AWAL</code> atau <code>ERRORCODE_AKHIR</code> = KENDALA PELANGGAN (termasuk yang akhirnya <code>COMPWORK</code>), serta jarak pemasangan ke retag lebih dari 50 m (koordinat kosong tetap dihitung). Berlaku di semua bulan order tersebut muncul.</li>
-            <li>Carry Over = bagian RE Gross yang dibuat sebelum bulan N.</li>
-            <li>Belum diterapkan karena tidak ada kolom penandanya: pekerjaan non-partnership TIF, kendala IT Tools Telkomsel, program Telkomsel, order PT-2 dan PT-3.</li>
-            <li>Ach = Real &divide; target 95,00%. Data Desember sampai tanggal 22.</li>
-          </ol>
-        </details>
-        <div class="kmk-note">Territory dipetakan per STO: TIF memakai mapping struktur baru TIF, TSEL memakai mapping STO dashboard. Desember s.d. 22 Des.</div>
+        <div class="kmk-th"><div><h3>Definisi KPI</h3><p>Arahkan kursor ke sebuah aturan untuk menyorotnya.</p></div></div>
+        <div class="sim-defs">
+          <div class="sim-dc"><h4>Fulfill AO</h4><p>Threshold 24 jam<br>Target <b>95,50%</b></p>
+            <ul><li>Durasi = <code>TANGGAL_MANJA &minus; C_STATUSDATE</code></li><li>Sampai 24 jam = Comply, lebih dari itu Not Comply</li><li><code>TANGGAL_MANJA</code> kosong diisi dari data TTI. Bila tetap kosong, exclude</li><li>Jarak pemasangan ke retag lebih dari 50 m, exclude. Koordinat kosong tetap dihitung</li><li>KENDALA PELANGGAN: durasi dikurangi <code>TGL_FO_AKHIR &minus; TGL_FO_AWAL</code> bila hasilnya positif</li><li>Real = Comply &divide; (Comply + Not Comply)</li></ul></div>
+          <div class="sim-dc"><h4>Fulfill MO</h4><p>Logic 1 jam, Fisik 24 jam<br>Target <b>95,00%</b></p>
+            <ul><li><code>TGL_MANJA</code> terisi = Fisik, kosong = Logic</li><li>Fisik = <code>STATUSDATE &minus; TGL_MANJA</code></li><li>Logic = <code>STATUSDATE &minus; TGL_PI_AWAL</code>. Bila PI kosong memakai <code>DATECREATED</code></li><li>Durasi hanya untuk status <code>COMPWORK</code>. Status lain, termasuk <code>CANCLWORK</code>, exclude</li><li>KENDALA PELANGGAN, exclude</li><li>Real = Comply &divide; (All Order &minus; Exclude)</li></ul></div>
+          <div class="sim-dc"><h4>Fulfill PDA</h4><p>PDA 2&times;24 jam, Migrate 1&times;24 jam<br>Target <b>100,00%</b></p>
+            <ul><li>Gabungan PDA dan Migrate, masing-masing dengan threshold sendiri</li><li>Durasi = <code>STATUSDATE &minus; TGL_MANJA</code></li><li>Durasi hanya untuk status <code>COMPWORK</code>. Status lain, termasuk <code>CANCLWORK</code>, exclude</li><li><code>TGL_MANJA</code> kosong, exclude</li><li>Jarak pemasangan ke retag lebih dari 50 m, exclude. Koordinat kosong tetap dihitung</li><li>KENDALA PELANGGAN, exclude</li><li>Order migrate tercatat di kedua sumber, sehingga dihitung dua kali</li><li>Real = Comply &divide; (All Order &minus; Exclude)</li></ul></div>
+          <div class="sim-dc"><h4>PC/RE</h4><p>Status per akhir bulan N<br>Target <b>95,00%</b></p>
+            <ul><li>PC = <code>COMPWORK</code> di bulan N</li><li>RE Gross = order dengan manja sampai bulan N yang belum closing di awal bulan (carry over maksimum 6 bulan), ditambah semua PC bulan N</li><li>Cancel = <code>CANCLWORK</code> di bulan N</li><li>Closing setelah bulan N = masih open di bulan N</li><li>KENDALA PELANGGAN dan jarak lebih dari 50 m, exclude, termasuk yang sudah <code>COMPWORK</code></li><li>Real = PC &divide; (RE Gross &minus; Cancel &minus; Exclude)</li><li>Belum diterapkan karena tidak ada kolomnya: non-partnership TIF, IT Tools dan program Telkomsel, PT-2 dan PT-3</li></ul></div>
+          <div class="sim-dc sim-off"><h4>FFG</h4><p>Belum dihitung<br>Target <b>98,50%</b></p>
+            <ul><li>Menunggu data dan rumus</li></ul></div>
+        </div>
+        <div class="kmk-note">YTD 2026 = total order Januari s.d. 22 Desember (PC/RE: November dan Desember), bukan rata-rata persentase bulanan. Territory dipetakan per STO: TIF memakai mapping struktur baru TIF, TSEL memakai mapping STO dashboard.</div>
       </div>
     </div><!-- /page-kpisim -->
 
@@ -2406,9 +2447,8 @@ const SIM_KPI = [
   { key:'MO', name:'Fulfill MO', target:95.0, data:SIM_MO, n:4, heads:['Comply','Not Comply','Exclude','All Order'],
     calc:([ok,nc,a,b]) => ({cells:[ok,nc,a+b,ok+nc+a+b], ok, den:ok+nc, tot:ok+nc+a+b, ex:a+b}) },
   { key:'PDA', name:'Fulfill PDA', target:100.0, data:SIM_PDA, n:12, heads:['Comply','Not Comply','Exclude','All Order'],
-    calc:v => { const src = $('simSrc').value, p = v.slice(0,6), m = v.slice(6);
-      const [ok,nc,...x] = src==='PDA' ? p : src==='MIG' ? m : p.map((n,i)=>n+m[i]);
-      const ex = x.reduce((t,n)=>t+n,0); return {cells:[ok,nc,ex,ok+nc+ex], ok, den:ok+nc, tot:ok+nc+ex, ex}; } },
+    calc:v => { const [ok,nc,...x] = v.slice(0,6).map((n,i)=>n+v[i+6]);   // baris PDA + baris Migrate
+      const ex = x.reduce((t,n)=>t+n,0); return {cells:[ok,nc,ex,ok+nc+ex], ok, den:ok+nc, tot:ok+nc+ex, ex, noman:x[2]}; } },
   { key:'PCRE', name:'PC/RE', target:95.00, data:SIM_PCRE, n:5, heads:['PC','RE Gross','Cancel','RE Exclude','RE Nett','Carry Over'],
     calc:([pc,gross,cancel,excl,carry]) => { const nett = gross-cancel-excl;
       return {cells:[pc,gross,cancel,excl,nett,carry], ok:pc, den:nett, tot:gross, ex:cancel+excl}; } },
@@ -2451,7 +2491,7 @@ function simInit(){
   $('simPeriod').value = '202611';
   $('simTrArea').innerHTML = '<option value="">Nasional</option>' + simTree('TIF').map(a=>`<option value="${a.id}">${a.label}</option>`).join('');
   $('simNav').innerHTML = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn" data-g="${i}" onclick="simGo(${i})">${K.name}</button>`).join('');
-  $('simLegend').innerHTML = '<span class="kmk-tlab">Target</span>' + SIM_KPI.map(K => `<span class="kmk-pill">${K.name}<b>${K.target===null?'belum ditetapkan':kmkPct(K.target)+'%'}</b></span>`).join('');
+  $('simLegend').innerHTML = '<span class="kmk-tlab">Target</span>' + SIM_KPI.concat({name:'FFG', target:98.5}).map(K => `<span class="kmk-pill">${K.name}<b>${kmkPct(K.target)}%</b></span>`).join('');
   const sc = $('simScroll');
   sc.addEventListener('scroll', simSyncNav, {passive:true});
   let drag = null;
@@ -2464,7 +2504,8 @@ function simWarnText(terr, per, months){
   const t = [];
   SIM_KPI.forEach(K => {
     const s = simSum(K, terr, months);
-    if(s.tot && s.ex/s.tot > .9) t.push(`${K.name}: ${kmkPct(s.ex/s.tot*100)}% order di-exclude, Real hanya dari ${kmkInt(s.den)} dari ${kmkInt(s.tot)} order.`);
+    if(s.tot && s.ex/s.tot > .9) t.push((s.den ? `${K.name}: ${kmkPct(s.ex/s.tot*100)}% order di-exclude, Real hanya dari ${kmkInt(s.den)} dari ${kmkInt(s.tot)} order.` : `${K.name}: tidak ada order yang bisa dihitung.`)
+      + (s.noman ? ` TGL_MANJA kosong di file sumber pada ${kmkInt(s.noman)} order COMPWORK.` : ''));
   });
   if(SIM_MO_NOMANJA.includes(per)) t.push('Fulfill MO: TGL_MANJA kosong pada semua order bulan ini, sehingga seluruhnya dihitung Logic.');
   return t.length ? 'Perhatian: ' + t.join(' ') : '';
@@ -2524,23 +2565,88 @@ function simTrendRender(){
   const vals = sums.map(s => s.real), mon = simKeys.map(k => SIM_MON[+k.slice(4)-1]);
   const low = sums.map((s,i) => (s.tot && s.ex/s.tot > .9) || (K.key==='MO' && SIM_MO_NOMANJA.includes(simKeys[i])));
   const T0 = K.target;
-  $('simTrSub').textContent = `${K.name} · ${name} · Territory ${terr} · Real per bulan` + (T0===null ? ' · target belum ditetapkan' : ` vs target ${kmkPct(T0)}%`) + (low.some(Boolean) ? ' · titik abu-abu = data tidak mewakili' : '');
-  const W=1000, H=270, L=64, R=104, T=30, B=30, n=vals.length, got = vals.filter(v=>v!==null);
+  $('simTrSub').textContent = `${K.name} · ${name} · Territory ${terr} · Real per bulan` + '' + (low.some(Boolean) ? ' · titik abu-abu = data tidak mewakili' : '');
+  const W=640, H=250, L=40, R=8, T=40, B=26, n=vals.length, got = vals.filter(v=>v!==null);
   const ref = T0===null ? got : got.concat(T0);
-  let lo = ref.length ? Math.min(...ref) : 0, hi = ref.length ? Math.max(...ref) : 100; const top = hi, pad = Math.max((hi-lo)*0.18, 0.4); lo -= pad; hi = top<=100 ? Math.min(hi + pad, 102) : hi + pad;
-  const X = i => L + 28 + (W-L-R-60) * i/(n-1), Y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
-  const grid = [0,1,2,3].map(g => { const v = lo + (hi-lo)*g/3, y = Y(v); return `<line class="kmk-grid" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${kmkPct(v)}%</text>`; }).join('');
-  const pts = vals.map((v,i)=> v===null ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  let lo = ref.length ? Math.min(...ref) : 0, hi = ref.length ? Math.max(...ref) : 100;
+  const step = [1,2,5,10,20,25].find(q => (hi-lo)/q <= 4) || 25;
+  lo = Math.floor((lo-step*.2)/step)*step; hi = Math.ceil(hi/step)*step;
+  const ticks = []; for(let v=lo; v<=hi+1e-9; v+=step) ticks.push(v);
+  const X = i => L + 22 + (W-L-R-44) * i/(n-1), Y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
+  const grid = ticks.map(v => { const y = Y(v); return `<line class="kmk-grid" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${v}%</text>`; }).join('');
+  const runs = [[]]; vals.forEach((v,i)=> v===null ? runs.push([]) : runs[runs.length-1].push(`${X(i).toFixed(1)},${Y(v).toFixed(1)}`));   // garis putus di bulan tanpa data
   const dots = vals.map((v,i)=> v===null ? '' : `${i===cur?`<circle class="kmk-ring" cx="${X(i)}" cy="${Y(v)}" r="9"/>`:''}<circle class="${low[i]?'kmk-low':T0===null?'kmk-nt':v>=T0?'kmk-ok':'kmk-no'}" cx="${X(i)}" cy="${Y(v)}" r="${i===cur?6:4.5}"><title>${mon[i]}: ${kmkPct(v)}%</title></circle><text class="${i===cur?'kmk-cur':'kmk-val'}" x="${X(i)}" y="${Y(v)-13}" text-anchor="middle">${kmkPct(v)}</text>`).join('');
   const months = mon.map((m,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle"${i===cur?' class="kmk-cur"':''}>${m.slice(0,3)}</text>`).join('');
   $('simTrChart').innerHTML = `<svg class="kmk-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tren Real ${K.name} ${name} 2026">${grid}<line class="kmk-axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`
-    + (T0===null ? '' : `<line class="kmk-tgt" x1="${L}" x2="${W-R}" y1="${Y(T0)}" y2="${Y(T0)}"/><text class="kmk-tgtl" x="${W-R+6}" y="${Y(T0)+4}">Target ${kmkPct(T0)}%</text>`)
-    + `<polyline class="kmk-line" points="${pts}"/>${dots}${months}</svg>`;
+    + (T0===null ? '' : `<line class="kmk-tgt" x1="${L}" x2="${W-R}" y1="${Y(T0)}" y2="${Y(T0)}"/><line class="kmk-tgt" x1="${W-R-122}" x2="${W-R-98}" y1="10" y2="10"/><text class="kmk-tgtl" x="${W-R}" y="14" text-anchor="end">Target ${kmkPct(T0)}%</text>`)
+    + `${runs.filter(r=>r.length>1).map(r=>`<polyline class="kmk-line" points="${r.join(' ')}"/>`).join('')}${dots}${months}</svg>`;
   const c = i => i===cur ? 'cur ' : '', tone = v => T0===null ? '' : v>=T0 ? 'up' : 'dn';
-  const rReal = '<td>Real</td>' + vals.map((v,i)=> v===null ? '<td>–</td>' : `<td class="${c(i)}${tone(v)}">${kmkPct(v)}%</td>`).join('');
-  const rAch = '<td>Ach</td>' + vals.map((v,i)=> v===null||T0===null ? `<td class="${c(i)}">–</td>` : `<td class="${c(i)}${tone(v)}">${kmkPct(v/K.target*100)}%</td>`).join('');
-  const rDel = '<td>vs bulan lalu</td>' + vals.map((v,i)=>{ if(!i || v===null || vals[i-1]===null) return `<td class="${c(i)}">–</td>`; const d = v-vals[i-1]; return `<td class="${c(i)}${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${kmkPct(Math.abs(d))}</td>`; }).join('');
+  const rReal = '<td>Real (%)</td>' + vals.map((v,i)=> v===null ? '<td>–</td>' : `<td class="${c(i)}${tone(v)}">${kmkPct(v)}</td>`).join('');
+  const rAch = '<td>Ach (%)</td>' + vals.map((v,i)=> v===null||T0===null ? `<td class="${c(i)}">–</td>` : `<td class="${c(i)}${tone(v)}">${kmkPct(v/K.target*100)}</td>`).join('');
+  const rDel = '<td>vs bln lalu</td>' + vals.map((v,i)=>{ if(!i || v===null || vals[i-1]===null) return `<td class="${c(i)}">–</td>`; const d = v-vals[i-1]; return `<td class="${c(i)}${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${kmkPct(Math.abs(d))}</td>`; }).join('');
   $('simTrTbl').innerHTML = `<thead><tr><th></th>${mon.map((m,i)=>`<th class="${c(i)}">${m.slice(0,3)}</th>`).join('')}</tr></thead><tbody><tr>${rReal}</tr><tr>${rAch}</tr><tr>${rDel}</tr></tbody>`;
+  simMapRender(K, terr, per);
+}
+/* Peta Indonesia disederhanakan (digambar tangan, lon/lat perkiraan), hanya untuk menunjukkan area,
+   bukan batas administratif. Area TIF dan TSEL mencakup wilayah yang sama. */
+const SIM_AREAS = {
+  'AREA 1': { ket:'Sumatera', lab:[97.6,-3.6], geo:[
+    [[95.3,5.6],[96.5,5.25],[97.5,5.2],[98.3,4.3],[98.9,3.6],[100.1,2.7],[100.9,2.1],[101.6,1.7],[102.4,.9],[103.1,.5],[103.7,-.1],[103.5,-.9],[104.4,-1.1],[104.6,-1.9],[105.1,-2.4],[106,-3],[105.8,-4.3],[105.8,-5.7],[105.2,-5.5],[104.6,-5.8],[103.8,-5],[102.3,-3.9],[101.2,-2.7],[100.4,-1.2],[99.8,-.1],[99.1,.4],[98.7,1.7],[97.7,2.4],[97,3.3],[96,4.1],[95.3,4.9]],
+    [[105.1,-2],[105.8,-1.5],[106.2,-2.2],[106.8,-2.9],[106.4,-3.1],[105.9,-2.6]], [[107.6,-2.6],[108.3,-2.7],[108.1,-3.2],[107.6,-3.1]],
+    [[97.1,1.4],[97.6,1.1],[97.9,.6],[97.5,.8]], [[98.6,-1],[99,-1.5],[99.3,-1.9],[98.8,-1.6]], [[104,1.2],[104.6,1.2],[104.5,.8],[104,.9]] ]},
+  'AREA 2': { ket:'Banten, Jakarta, Jawa Barat', lab:[104.6,-9], geo:[
+    [[105.2,-6.8],[105.9,-5.9],[106.7,-6],[107.3,-5.9],[108.3,-6.2],[108.65,-6.8],[108.65,-7.75],[108.1,-7.8],[106.5,-7.4]] ]},
+  'AREA 3': { ket:'Jateng, DIY, Jatim, Bali, Nusra', lab:[113.3,-10.3], geo:[
+    [[108.8,-6.8],[109.5,-6.85],[110.4,-6.95],[110.8,-6.4],[111.3,-6.6],[112.1,-6.85],[112.7,-6.9],[112.8,-7.5],[113.9,-7.65],[114.5,-7.8],[114.4,-8.7],[113.3,-8.4],[112,-8.3],[110.9,-8.2],[109.5,-7.8],[108.8,-7.75]],
+    [[112.8,-7],[113.4,-6.85],[114.1,-6.95],[113.8,-7.25],[112.9,-7.2]], [[114.5,-8.1],[115.2,-8.05],[115.7,-8.4],[115.2,-8.9],[114.7,-8.5]],
+    [[115.9,-8.8],[116.1,-8.3],[116.7,-8.3],[116.6,-8.95],[116.1,-9]], [[116.8,-8.9],[117.2,-8.4],[118,-8.1],[119,-8.3],[119.1,-8.7],[118,-8.9],[117,-9.1]],
+    [[119.9,-8.4],[120.8,-8.2],[122,-8.45],[122.9,-8.1],[122.9,-8.5],[121.5,-8.95],[120.2,-8.85]], [[119,-9.6],[120,-9.3],[120.8,-10],[120.4,-10.4],[119.6,-9.9]],
+    [[123.5,-10.4],[123.7,-9.8],[124.3,-9.3],[125.1,-9],[124.9,-9.6],[124.1,-10.3]], [[123.4,-8.4],[124.4,-8.2],[125.1,-8.2],[124.7,-8.5],[123.6,-8.6]] ]},
+  'AREA 4': { ket:'Kalimantan, Sulawesi, Maluku, Papua', lab:[129.4,4], geo:[
+    [[109.6,2],[110.1,1.3],[111,1],[112,1.4],[113,1.5],[114.3,1.4],[114.9,2.3],[115.6,3.4],[115.8,4.3],[117.5,4.2],[117.8,3.2],[118.1,2.2],[119,1],[117.8,.8],[117.5,-.5],[116.6,-1.5],[116.3,-2.5],[116.1,-4],[114.6,-4.2],[114.4,-3.4],[113,-3.2],[111.8,-3.5],[110.2,-2.9],[110,-1.4],[109.2,-.4],[109,.4],[109.2,1.4]],
+    [[125.2,1.7],[124.5,1.2],[123.8,.95],[122.6,1.05],[121.3,1.2],[120.6,1.35],[119.9,.9],[119.75,.1],[119.7,-.7],[119.4,-1.7],[119,-2.6],[118.8,-3.1],[119.4,-3.6],[119.6,-4.4],[119.4,-5.5],[120.4,-5.6],[120.4,-4.5],[120.3,-3.1],[120.9,-2.7],[121.2,-3.7],[121.6,-4.7],[122.5,-4.9],[122.7,-4.2],[122.2,-3.3],[121.9,-2.3],[122.5,-1.8],[123.5,-1],[122.7,-.8],[121.5,-.95],[120.8,-1.4],[120.3,-1],[120.2,-.2],[120.3,.45],[121.2,.45],[122.5,.45],[123.6,.3],[124.5,.35]],
+    [[122.9,-4.6],[123.2,-5],[122.9,-5.6],[122.6,-5.3]], [[127.5,2.2],[128,2],[127.8,1.2],[128.8,1.5],[128.6,.6],[128,.5],[128.4,-.9],[127.8,-.7],[127.7,.2],[127.4,1]],
+    [[126,-3.2],[127,-3],[127.3,-3.5],[126.7,-3.9],[126,-3.6]], [[127.9,-3.1],[129,-2.7],[130.4,-3],[130.9,-3.8],[129.4,-3.4],[128.2,-3.5]],
+    [[134.3,-5.6],[134.8,-5.9],[134.6,-6.9],[134.1,-6.6],[134.1,-6]], [[131.2,-7.4],[131.7,-7.1],[131.6,-7.9],[131.2,-8.1]], [[135.6,-.8],[136.3,-1.1],[136,-1.3]], [[135.2,-1.6],[136.9,-1.8],[135.4,-1.95]], [[130.5,-.1],[131.3,-.1],[131,-.5],[130.5,-.4]],
+    [[131.1,-1],[132.1,-.3],[133.9,-.7],[134.2,-1.5],[134.1,-2.4],[134.8,-3.3],[135.8,-3.2],[136.9,-2.2],[137.9,-1.5],[139.3,-1.9],[141,-2.6],[141,-2.7],[141,-9],[141,-9.2],[139.8,-8.1],[138.2,-8.5],[138.9,-7.2],[138.2,-5.9],[137,-5],[135.2,-4.5],[133.9,-3.9],[132.9,-4.1],[132.7,-3.5],[132,-2.9],[133.6,-2.55],[132.2,-2.15],[131.9,-1.6]] ]},
+};
+const simGeoXY = ([lo,la]) => [(lo-94.5)*12, (6.4-la)*12];
+function simGeoPath(poly){   // sudut dihaluskan: kurva lewat titik tengah tiap sisi
+  const q = poly.map(simGeoXY), n = q.length, mid = i => [(q[i][0]+q[(i+1)%n][0])/2, (q[i][1]+q[(i+1)%n][1])/2], f = a => a.map(v=>v.toFixed(1)).join(' ');
+  return 'M' + f(mid(n-1)) + q.map((v,i)=>'Q'+f(v)+' '+f(mid(i))).join('') + 'Z';
+}
+function simHot(id){
+  const c = $('simMapCard'); c.classList.toggle('hot', !!id);
+  c.querySelectorAll('[data-a]').forEach(e => e.classList.toggle('on', e.dataset.a===id));
+  if(!id) $('simTip').hidden = true;
+}
+function simMapRender(K, terr, per){
+  const months = per==='YTD' ? simKeys : [per], perName = per==='YTD' ? 'YTD 2026' : SIM_MON[+per.slice(4)-1]+' '+per.slice(0,4);
+  const A = Object.entries(SIM_AREAS).map(([id,g]) => ({ id, ...g, name:id.replace('AREA','Area'), s:simSum(K, terr, months, k=>k.startsWith(id+'|')) }));
+  const has = A.filter(a => a.s.real!==null), min = has.length>1 ? Math.min(...has.map(a=>a.s.real)) : null;
+  const odd = has.filter(a => a.s.real===min).length===1 ? has.find(a => a.s.real===min) : null;
+  const pct = a => a.s.real===null ? '–' : kmkPct(a.s.real)+'%', cls = a => odd && a.id===odd.id ? ' odd' : '';
+  $('simMapSub').textContent = `${K.name} · ${perName}` + (odd ? ` · terendah: ${odd.name}` : has.length ? '' : ' · belum ada data');
+  $('simMap').innerHTML = `<svg class="sim-map" viewBox="0 -8 566 224" role="group" aria-label="Peta performa ${K.name} per area">` + A.map(a => {
+    const d = a.geo.map(simGeoPath).join(''), [x,y] = simGeoXY(a.lab);
+    return `<g class="sim-ar${cls(a)}" data-a="${a.id}" tabindex="0" role="img" aria-label="${a.name}, ${a.ket}: ${pct(a)}"><path class="sim-hit" d="${d}"/><path d="${d}"/><text x="${x}" y="${y}">${a.name}</text><text class="v" x="${x}" y="${y+16}">${pct(a)}</text></g>`;
+  }).join('') + '</svg>';
+  $('simMapList').innerHTML = A.map(a => `<div class="sim-li${cls(a)}" data-a="${a.id}"><div><b>${a.name}</b><small>${a.ket}</small></div><i><u style="width:${Math.min(100,a.s.real||0)}%"></u><s style="left:calc(${K.target}% - 2px)" title="Target ${kmkPct(K.target)}%"></s></i>`
+    + `<span style="color:var(${a.s.real===null?'--muted':a.s.real>=K.target?'--green':'--red'})">${pct(a)}</span></div>`).join('');
+  const card = $('simMapCard'), tip = $('simTip');
+  card.querySelectorAll('[data-a]').forEach(e => {
+    const a = A.find(v => v.id===e.dataset.a);
+    const show = (x,y) => {
+      simHot(a.id); tip.hidden = false;
+      tip.innerHTML = `<b>${a.name}</b><br>` + (a.s.real===null ? 'Belum ada data' : `Real ${pct(a)} · Ach ${kmkPct(a.s.real/K.target*100)}%<br>${K.key==='PCRE'?'PC':'Comply'} ${kmkInt(a.s.ok)} dari ${kmkInt(a.s.den)}`);
+      const r = card.getBoundingClientRect();
+      tip.style.left = Math.max(6, Math.min(x-r.left+14, r.width-tip.offsetWidth-6))+'px'; tip.style.top = Math.max(6, y-r.top-tip.offsetHeight-12)+'px';
+    };
+    e.onpointermove = ev => show(ev.clientX, ev.clientY);
+    e.onfocus = () => { const b = e.getBoundingClientRect(); show(b.left+b.width/2, b.top+b.height/2); };
+    e.onpointerleave = e.onblur = () => simHot(null);
+  });
+  simHot(null);
 }
 const navGroups = {
   fileedit: ['converter', 'merger'],
