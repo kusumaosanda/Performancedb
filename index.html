@@ -815,9 +815,9 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .mom-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:4px 8px}
 .mom-del:hover{color:var(--red)}
 /* KPI Overview (mockup) */
-#page-kpimock{--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#E2D5B8;--kt-wilh:#CDBB94;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
-#main:has(#page-kpimock.active),#main:has(#page-kpimock.active) .content{min-width:0}
-#page-kpimock .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
+#page-kpimock,#page-kpisim{--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#E2D5B8;--kt-wilh:#CDBB94;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
+#main:has(#page-kpimock.active),#main:has(#page-kpimock.active) .content,#main:has(#page-kpisim.active),#main:has(#page-kpisim.active) .content{min-width:0}
+#page-kpimock .kmk-card,#page-kpisim .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
 .kmk-bar2{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .kmk-row{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:8px}
 .kmk-bar2 .tree-filter-bar{margin:0;padding:0;background:none;border:none;border-radius:0}
@@ -884,6 +884,8 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-ttbl th:first-child,.kmk-ttbl td:first-child{text-align:left;font-weight:600;color:var(--navy);background:var(--kt-wil)}
 .kmk-ttbl tr:last-child td{border-bottom:none}
 .kmk-ttbl .up{color:var(--green)}.kmk-ttbl .dn{color:var(--red)}
+.kmk-rules{margin:0;padding-left:20px;font-size:.8rem;line-height:1.7}
+.kmk-rules code{font-size:.76rem;background:var(--kt-alt);border:1px solid var(--kt-line);border-radius:5px;padding:1px 6px}
 .kmk-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .kmk-tlab{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .kmk-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--kt-line);border-radius:999px;background:var(--kt-alt);font-size:.74rem;color:var(--text)}
@@ -915,7 +917,8 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         <span class="icon">📊</span> KPI <em class="nav-chevron">▶</em>
       </div>
       <div class="nav-submenu" id="nav-sub-kpi">
-        <a class="active" onclick="showPage('kpi')" id="nav-kpi">KPI 2025</a>
+        <a class="active" onclick="showPage('kpi')" id="nav-kpi">KPI 2026</a>
+        <a onclick="showPage('kpisim')" id="nav-kpisim">KPI 2026 Simulation</a>
         <a onclick="showPage('kpidef')" id="nav-kpidef">KPI Definition</a>
       </div>
     </div>
@@ -940,7 +943,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
   <header>
     <div style="display:flex;align-items:center;gap:10px">
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
-      <h1 id="pageTitle">KPI 2025</h1>
+      <h1 id="pageTitle">KPI 2026</h1>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span class="header-meta" id="headerDate"></span>
@@ -967,7 +970,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
         <!-- Banner -->
         <div class="kpi-banner">
           <div class="kpi-banner-left">
-            <h2>KPI 2025</h2>
+            <h2>KPI 2026</h2>
             <p>SLA Compliance Dashboard</p>
           </div>
           <div class="last-update-box">
@@ -1569,6 +1572,38 @@ button.kc-day.picked{background:var(--navy);color:#fff}
          Filter Periode dan Territory (TIF / TSEL) bekerja pada angka CONTOH yang
          dibangkitkan deterministik per Branch, sehingga jumlah Branch = Region = Area
          = Nasional dan TIF + TSEL = Semua. Belum ada sumber data di baliknya. -->
+    <div class="page" id="page-kpisim">
+      <div class="card kmk-card">
+        <div class="kmk-bar2">
+          <div class="tree-filter-bar">
+            <div class="filter-group"><label>Periode</label><select disabled><option>Belum ada data</option></select></div>
+            <div class="filter-group"><label>Territory</label><select disabled><option>TIF</option></select></div>
+          </div>
+        </div>
+        <div class="kmk-row">
+          <div class="kmk-nav"><button type="button" class="kmk-btn on">Fulfill AO</button></div>
+        </div>
+        <div class="kmk-scroll"><table class="kmk-tbl">
+          <thead>
+            <tr><th class="kmk-c0" rowspan="2">Wilayah</th><th colspan="6" class="kmk-gs">Fulfill AO</th></tr>
+            <tr><th class="kmk-gs">Comply</th><th>Not Comply</th><th>Exclude</th><th>Total</th><th>Real</th><th>Ach</th></tr>
+          </thead>
+          <tbody><tr class="kmk-empty"><td class="kmk-c0"></td><td colspan="6">Menunggu file data AO di folder 2026_simulation.</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div class="card kmk-card kmk-trend">
+        <div class="kmk-th"><div><h3>Definisi PI &mdash; Fulfill AO</h3><p>Threshold 24 jam</p></div></div>
+        <ol class="kmk-rules">
+          <li>Durasi (jam) = <code>TANGGAL_MANJA &minus; C_STATUSDATE</code></li>
+          <li>Jika <code>TANGGAL_MANJA</code> kosong, order di-exclude.</li>
+          <li>Jarak <code>LATITUDE_INS, LONGITUDE_INS</code> ke <code>LAT_RETAG_UT, LONG_RETAG_UT</code> lebih dari 50 m, order di-exclude. Jika ada kolom koordinat kosong, order tetap dihitung.</li>
+          <li>Jika <code>C_ERRORCODE</code> = KENDALA PELANGGAN, durasi dikurangi <code>TGL_FO_AKHIR &minus; TGL_FO_AWAL</code> (jam).</li>
+          <li>Durasi akhir lebih dari 24 jam = Not Comply, sampai dengan 24 jam = Comply.</li>
+        </ol>
+      </div>
+    </div><!-- /page-kpisim -->
+
     <div class="page" id="page-kpimock">
       <div class="mrg-warn" style="margin:0 0 16px">
         <strong>🧪 Halaman mockup</strong> — angka contoh, belum terhubung ke sumber data. Filter, expand/collapse, detail per KPI dan geser kanan–kiri sudah berfungsi. Rumus Real dan Ach masih asumsi.
@@ -2295,14 +2330,14 @@ async function fetchJSON(url){
 }
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
-const pageTitles = { kpi:'KPI 2025', kpidef:'KPI Definition', tracker:'Project Tracker', calendar:'Calendar of Event', converter:'File Converter', merger:'File Merger', devprogress:'Dev Progress', slawsarekon:'SLA WSA REKON', kpimock:'KPI Overview' };
+const pageTitles = { kpisim:'KPI 2026 Simulation', kpi:'KPI 2026', kpidef:'KPI Definition', tracker:'Project Tracker', calendar:'Calendar of Event', converter:'File Converter', merger:'File Merger', devprogress:'Dev Progress', slawsarekon:'SLA WSA REKON', kpimock:'KPI Overview' };
 
 // Collapsible sidebar groups: group id → the page ids living inside it.
 // showPage() auto-expands whichever group owns the page being opened, so adding
 // a group means adding one line here rather than another if-branch below.
 const navGroups = {
   fileedit: ['converter', 'merger'],
-  kpi:      ['kpi', 'kpidef'],
+  kpi:      ['kpi', 'kpisim', 'kpidef'],
   mockup:   ['slawsarekon', 'kpimock'],
 };
 
@@ -2645,7 +2680,7 @@ function renderKPIs(data){
     $('kpiBody').innerHTML = `
       <div class="card" style="padding:48px 24px;text-align:center">
         <div style="font-size:2.2rem;margin-bottom:12px">📭</div>
-        <div style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px">No KPI 2025 data available</div>
+        <div style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px">No KPI 2026 data available</div>
         <div style="color:var(--muted);font-size:.84rem">Once update_dashboard.py processes a source file, its result shows up here.</div>
       </div>`;
     return;
