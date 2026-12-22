@@ -915,6 +915,17 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
 #page-kpisim .kmk-ttbl th,#page-kpisim .kmk-ttbl td{padding:7px 4px;font-size:.66rem}
 #page-kpisim .kmk-ttbl th:first-child,#page-kpisim .kmk-ttbl td:first-child{padding-left:8px}
 #page-kpisim .kmk-ttbl th{letter-spacing:0;font-size:.6rem}
+.sim-s{outline:none;transition:opacity .18s}
+.sim-s .hit{fill:none;stroke:transparent;stroke-width:13;pointer-events:stroke}
+.sim-s .end{font-size:10.5px;font-weight:500}
+.sim-s.nas .end{fill:var(--accent);font-weight:700}
+#page-kpisim .kmk-svg .sim-s.ar .kmk-line{stroke:#BDBDC7;stroke-width:1.4}
+.sim-s.ar .pt{opacity:0;pointer-events:none}
+.sim-s.ar.on .pt{opacity:1}
+#page-kpisim .kmk-svg .sim-s.ar.on .kmk-line{stroke:#3A3A41;stroke-width:2.2}
+.kmk-svg .sim-s.ar.on .end{fill:#3A3A41;font-weight:700}
+.hot .sim-s:not(.on){opacity:.28}
+.hot .sim-s:not(.on) .pt text{opacity:0}
 .sim-duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .sim-duo>.kmk-trend{margin-top:0}
 .sim-mapcard{position:relative;display:flex;flex-direction:column}
@@ -951,19 +962,21 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
 .sim-tip b{font-size:.76rem}
 .sim-tip[hidden]{display:none}
 .sim-defs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.sim-dc{border:1px solid var(--kt-line);border-radius:12px;padding:14px 10px 10px;background:#fff;transition:box-shadow .2s,transform .2s,border-color .2s}
+.sim-dc{position:relative;isolation:isolate;border:1px solid var(--kt-line);border-radius:12px;padding:14px 10px 10px;background:#fff;transition:box-shadow .2s,transform .2s,border-color .2s}
 .sim-dc:hover{box-shadow:0 8px 22px rgba(30,30,40,.13);transform:translateY(-3px);border-color:transparent}
+.sim-dc::before{content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(165deg,#FFFDFE 0%,#FDF6F9 50%,#F9EBF1 100%);opacity:0;transition:opacity .25s}
+.sim-dc:hover::before{opacity:1}
 .sim-dc h4{margin:0 6px;font-size:.88rem;color:var(--text)}
 .sim-dc p{margin:2px 6px 8px;font-size:.68rem;color:var(--muted);line-height:1.5}
 .sim-dc p b{color:var(--accent)}
 .sim-dc ul{list-style:none;margin:0;padding:0}
 .sim-dc li{padding:6px;border-radius:7px;font-size:.71rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere;transition:opacity .18s,background .18s,transform .18s,box-shadow .18s}
 .sim-dc ul:hover li{opacity:.35}
-.sim-dc ul li:hover{opacity:1;background:#FBEEF3;box-shadow:inset 3px 0 0 var(--accent);transform:translateX(3px)}
+.sim-dc ul li:hover{opacity:1;background:#F6DDE7;box-shadow:inset 3px 0 0 var(--accent);transform:translateX(3px)}
 .sim-dc li code{font-size:.64rem;background:none;border:none;padding:0;font-weight:600}
 .sim-dc.sim-off{background:#FAFAFB;border-style:dashed}
 @media(max-width:1100px){.sim-duo{grid-template-columns:minmax(0,1fr)}.sim-defs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
-@media(prefers-reduced-motion:reduce){.sim-ar,.sim-li,.sim-dc,.sim-dc li{transition:none}.sim-ar.on,.sim-li.on,.sim-dc:hover,.sim-dc ul li:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.sim-ar,.sim-li,.sim-dc,.sim-dc::before,.sim-dc li,.sim-s{transition:none}.sim-ar.on,.sim-li.on,.sim-dc:hover,.sim-dc ul li:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1670,7 +1683,6 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
         <div class="card kmk-card kmk-trend">
           <div class="kmk-th">
             <div><h3>Tren Bulanan</h3><p id="simTrSub"></p></div>
-            <div class="tree-filter-bar" style="margin:0;padding:0;background:none;border:none"><div class="filter-group"><label>Wilayah</label><select id="simTrArea" onchange="simTrendRender()"></select></div></div>
           </div>
           <div class="kmk-nav" id="simTrNav" style="margin-bottom:8px"></div>
           <div id="simTrChart"></div>
@@ -2491,7 +2503,6 @@ function simInit(){
   if(simReady) return; simReady = true;
   $('simPeriod').innerHTML = simKeys.map(k => `<option value="${k}">${SIM_MON[+k.slice(4)-1]} ${k.slice(0,4)}</option>`).join('');
   $('simPeriod').value = '202611';
-  $('simTrArea').innerHTML = '<option value="">Nasional</option>' + simTree('TIF').map(a=>`<option value="${a.id}">${a.label}</option>`).join('');
   $('simNav').innerHTML = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn" data-g="${i}" onclick="simGo(${i})">${K.name}</button>`).join('');
   $('simLegend').innerHTML = '<span class="kmk-tlab">Target Q4&#39;27</span>' + SIM_KPI.concat({name:'FFG', target:98.2}).map(K => `<span class="kmk-pill">${K.name}<b>${kmkPct(K.target)}%</b></span>`).join('');
   const sc = $('simScroll');
@@ -2561,32 +2572,43 @@ function simColsAll(){
 function simTrendRender(){
   $('simTrNav').innerHTML = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn${i===simTrK?' on':''}" data-i="${i}">${K.name}</button>`).join('');
   $('simTrNav').querySelectorAll('.kmk-btn').forEach(b => b.onclick = () => { simTrK = +b.dataset.i; simTrendRender(); });
-  const K = SIM_KPI[simTrK], terr = $('simTerr').value, per = $('simPeriod').value, area = $('simTrArea').value;
-  const cur = simKeys.indexOf(per), name = area ? area.replace('AREA','Area') : 'Nasional';
-  const sums = simKeys.map(m => simSum(K, terr, [m], area ? k=>k.startsWith(area+'|') : null));
-  const vals = sums.map(s => s.real), mon = simKeys.map(k => SIM_MON[+k.slice(4)-1]);
-  const low = sums.map((s,i) => (s.tot && s.ex/s.tot > .9) || (K.key==='MO' && SIM_MO_NOMANJA.includes(simKeys[i])));
-  const T0 = K.target;
-  $('simTrSub').textContent = `${K.name} · ${name} · Territory ${terr} · Real per bulan` + '' + (low.some(Boolean) ? ' · titik abu-abu = data tidak mewakili' : '');
-  const W=640, H=250, L=40, R=8, T=40, B=26, n=vals.length, got = vals.filter(v=>v!==null);
-  const ref = T0===null ? got : got.concat(T0);
+  const K = SIM_KPI[simTrK], terr = $('simTerr').value, per = $('simPeriod').value, cur = simKeys.indexOf(per), T0 = K.target;
+  const mon = simKeys.map(k => SIM_MON[+k.slice(4)-1]), n = simKeys.length;
+  const mk = (id, name) => { const q = simKeys.map(m => simSum(K, terr, [m], id==='NAS' ? null : k=>k.startsWith(id+'|')));
+    return { id, name, vals:q.map(v=>v.real), low:q.map((v,i) => (v.tot && v.ex/v.tot > .9) || (K.key==='MO' && SIM_MO_NOMANJA.includes(simKeys[i]))) }; };
+  const S = Object.keys(SIM_AREAS).map(id => mk(id, id.replace('AREA','Area'))).concat(mk('NAS','Nasional')), vals = S[S.length-1].vals;
+  $('simTrSub').textContent = `${K.name} · Nasional dan 4 area · Territory ${terr} · Real per bulan` + (S.some(q=>q.low.some(Boolean)) ? ' · titik abu-abu = data tidak mewakili' : '');
+  const W=640, H=270, L=40, R=62, T=36, B=26, ref = S.flatMap(q=>q.vals).filter(v=>v!==null).concat(T0===null?[]:T0);
   let lo = ref.length ? Math.min(...ref) : 0, hi = ref.length ? Math.max(...ref) : 100;
   const step = [1,2,5,10,20,25].find(q => (hi-lo)/q <= 4) || 25;
-  lo = Math.floor((lo-step*.2)/step)*step; hi = Math.ceil(hi/step)*step;
+  lo = Math.max(0, Math.floor((lo-step*.2)/step)*step); hi = Math.ceil(hi/step)*step;
   const ticks = []; for(let v=lo; v<=hi+1e-9; v+=step) ticks.push(v);
-  const X = i => L + 22 + (W-L-R-44) * i/(n-1), Y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
+  const X = i => L + 20 + (W-L-R-28) * i/(n-1), Y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
   const grid = ticks.map(v => { const y = Y(v); return `<line class="kmk-grid" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${v}%</text>`; }).join('');
-  const runs = [[]]; vals.forEach((v,i)=> v===null ? runs.push([]) : runs[runs.length-1].push(`${X(i).toFixed(1)},${Y(v).toFixed(1)}`));   // garis putus di bulan tanpa data
-  const dots = vals.map((v,i)=> v===null ? '' : `${i===cur?`<circle class="kmk-ring" cx="${X(i)}" cy="${Y(v)}" r="9"/>`:''}<circle class="${low[i]?'kmk-low':T0===null?'kmk-nt':v>=T0?'kmk-ok':'kmk-no'}" cx="${X(i)}" cy="${Y(v)}" r="${i===cur?6:4.5}"><title>${mon[i]}: ${kmkPct(v)}%</title></circle><text class="${i===cur?'kmk-cur':'kmk-val'}" x="${X(i)}" y="${Y(v)-13}" text-anchor="middle">${kmkPct(v)}</text>`).join('');
+  // nama garis langsung di ujung kanan, digeser bila berdekatan
+  const ends = S.map(q => { let i = n-1; while(i>=0 && q.vals[i]===null) i--; q.at = i; q.ly = i<0 ? null : Y(q.vals[i]); return q; }).filter(q => q.at>=0).sort((x,y) => x.ly-y.ly);
+  ends.forEach((q,i) => { if(i) q.ly = Math.max(q.ly, ends[i-1].ly+12); });
+  for(let i=ends.length-1, m=H-B-3; i>=0; i--, m=ends[i+1].ly-12) ends[i].ly = Math.min(ends[i].ly, m);
+  const draw = q => {
+    const runs = [[]]; q.vals.forEach((v,i)=> v===null ? runs.push([]) : runs[runs.length-1].push(`${X(i).toFixed(1)},${Y(v).toFixed(1)}`));   // garis putus di bulan tanpa data
+    const ln = c => runs.filter(r=>r.length>1).map(r=>`<polyline class="${c}" points="${r.join(' ')}"/>`).join('');
+    const pts = q.vals.map((v,i)=> v===null ? '' : `${i===cur?`<circle class="kmk-ring" cx="${X(i)}" cy="${Y(v)}" r="9"/>`:''}<circle class="${q.low[i]?'kmk-low':T0===null?'kmk-nt':v>=T0?'kmk-ok':'kmk-no'}" cx="${X(i)}" cy="${Y(v)}" r="${i===cur?6:4.5}"><title>${q.name}, ${mon[i]}: ${kmkPct(v)}%</title></circle><text class="${i===cur?'kmk-cur':'kmk-val'}" x="${X(i)}" y="${Y(v)-13}" text-anchor="middle">${kmkPct(v)}</text>`).join('');
+    const say = q.vals.map((v,i)=> v===null ? '' : `${mon[i]} ${kmkPct(v)}%`).filter(Boolean).join(', ');
+    return `<g class="sim-s ${q.id==='NAS'?'nas':'ar'}" data-s="${q.id}" tabindex="0" role="img" aria-label="${q.name}: ${say||'belum ada data'}">${ln('kmk-line')}<g class="pt">${pts}</g>${q.at<0?'':`<text class="end" x="${X(q.at)+12}" y="${q.ly+4}">${q.name}</text>`}${ln('hit')}</g>`;
+  };
   const months = mon.map((m,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle"${i===cur?' class="kmk-cur"':''}>${m.slice(0,3)}</text>`).join('');
-  $('simTrChart').innerHTML = `<svg class="kmk-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tren Real ${K.name} ${name} 2026">${grid}<line class="kmk-axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`
-    + (T0===null ? '' : `<line class="kmk-tgt" x1="${L}" x2="${W-R}" y1="${Y(T0)}" y2="${Y(T0)}"/><line class="kmk-tgt" x1="${W-R-122}" x2="${W-R-98}" y1="10" y2="10"/><text class="kmk-tgtl" x="${W-R}" y="14" text-anchor="end">Target ${kmkPct(T0)}%</text>`)
-    + `${runs.filter(r=>r.length>1).map(r=>`<polyline class="kmk-line" points="${r.join(' ')}"/>`).join('')}${dots}${months}</svg>`;
+  $('simTrChart').innerHTML = `<svg class="kmk-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Tren Real ${K.name} 2026, Nasional dan 4 area">${grid}<line class="kmk-axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`
+    + (T0===null ? '' : `<line class="kmk-tgt" x1="${L}" x2="${W-R}" y1="${Y(T0)}" y2="${Y(T0)}"/><line class="kmk-tgt" x1="${W-122}" x2="${W-98}" y1="10" y2="10"/><text class="kmk-tgtl" x="${W}" y="14" text-anchor="end">Target ${kmkPct(T0)}%</text>`)
+    + `${S.map(draw).join('')}${months}</svg>`;
+  $('simTrChart').querySelectorAll('[data-s]').forEach(e => {
+    e.onpointerenter = e.onfocus = () => simHot(e.dataset.s);
+    e.onpointerleave = e.onblur = () => simHot(null);
+  });
   const c = i => i===cur ? 'cur ' : '', tone = v => T0===null ? '' : v>=T0 ? 'up' : 'dn';
   const rReal = '<td>Real (%)</td>' + vals.map((v,i)=> v===null ? '<td>–</td>' : `<td class="${c(i)}${tone(v)}">${kmkPct(v)}</td>`).join('');
   const rAch = '<td>Ach (%)</td>' + vals.map((v,i)=> v===null||T0===null ? `<td class="${c(i)}">–</td>` : `<td class="${c(i)}${tone(v)}">${kmkPct(v/K.target*100)}</td>`).join('');
   const rDel = '<td>vs bln lalu</td>' + vals.map((v,i)=>{ if(!i || v===null || vals[i-1]===null) return `<td class="${c(i)}">–</td>`; const d = v-vals[i-1]; return `<td class="${c(i)}${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${kmkPct(Math.abs(d))}</td>`; }).join('');
-  $('simTrTbl').innerHTML = `<thead><tr><th></th>${mon.map((m,i)=>`<th class="${c(i)}">${m.slice(0,3)}</th>`).join('')}</tr></thead><tbody><tr>${rReal}</tr><tr>${rAch}</tr><tr>${rDel}</tr></tbody>`;
+  $('simTrTbl').innerHTML = `<thead><tr><th>Nasional</th>${mon.map((m,i)=>`<th class="${c(i)}">${m.slice(0,3)}</th>`).join('')}</tr></thead><tbody><tr>${rReal}</tr><tr>${rAch}</tr><tr>${rDel}</tr></tbody>`;
   simMapRender(K, terr, per);
 }
 /* Peta Indonesia disederhanakan (digambar tangan, lon/lat perkiraan), hanya untuk menunjukkan area,
@@ -2618,7 +2640,9 @@ function simGeoPath(poly){   // sudut dihaluskan: kurva lewat titik tengah tiap 
   return 'M' + f(mid(n-1)) + q.map((v,i)=>'Q'+f(v)+' '+f(mid(i))).join('') + 'Z';
 }
 function simHot(id){
-  const c = $('simMapCard'); c.classList.toggle('hot', !!id);
+  const c = $('simMapCard'), t = $('simTrChart');   // grafik dan peta saling menyorot area yang sama
+  c.classList.toggle('hot', !!id && id!=='NAS'); t.classList.toggle('hot', !!id);
+  t.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', e.dataset.s===id));
   c.querySelectorAll('[data-a]').forEach(e => e.classList.toggle('on', e.dataset.a===id));
   if(!id) $('simTip').hidden = true;
 }
