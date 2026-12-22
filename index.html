@@ -884,6 +884,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-ttbl th:first-child,.kmk-ttbl td:first-child{text-align:left;font-weight:600;color:var(--navy);background:var(--kt-wil)}
 .kmk-ttbl tr:last-child td{border-bottom:none}
 .kmk-ttbl .up{color:var(--green)}.kmk-ttbl .dn{color:var(--red)}
+.kmk-scroll[hidden],.kmk-card[hidden]{display:none}
 .kmk-rules{margin:0;padding-left:20px;font-size:.8rem;line-height:1.7}
 .kmk-rules code{font-size:.76rem;background:var(--kt-alt);border:1px solid var(--kt-line);border-radius:5px;padding:1px 6px}
 .kmk-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
@@ -1581,18 +1582,25 @@ button.kc-day.picked{background:var(--navy);color:#fff}
           </div>
         </div>
         <div class="kmk-row">
-          <div class="kmk-nav"><button type="button" class="kmk-btn on">Fulfill AO</button></div>
+          <div class="kmk-nav" id="simNav"><button type="button" class="kmk-btn on" data-k="AO" onclick="simShow('AO')">Fulfill AO</button><button type="button" class="kmk-btn" data-k="MO" onclick="simShow('MO')">Fulfill MO</button></div>
         </div>
-        <div class="kmk-scroll"><table class="kmk-tbl">
+        <div class="kmk-scroll" data-sim="AO"><table class="kmk-tbl">
           <thead>
             <tr><th class="kmk-c0" rowspan="2">Wilayah</th><th colspan="6" class="kmk-gs">Fulfill AO</th></tr>
             <tr><th class="kmk-gs">Comply</th><th>Not Comply</th><th>Exclude</th><th>Total</th><th>Real</th><th>Ach</th></tr>
           </thead>
           <tbody><tr class="kmk-empty"><td class="kmk-c0"></td><td colspan="6">Menunggu file data AO di folder 2026_simulation.</td></tr></tbody>
         </table></div>
+        <div class="kmk-scroll" data-sim="MO" hidden><table class="kmk-tbl">
+          <thead>
+            <tr><th class="kmk-c0" rowspan="2">Wilayah</th><th colspan="7" class="kmk-gs">Fulfill MO</th></tr>
+            <tr><th class="kmk-gs">Comply</th><th>Not Comply</th><th>Exclude A</th><th>Exclude B</th><th>All Order</th><th>Real</th><th>Ach</th></tr>
+          </thead>
+          <tbody><tr class="kmk-empty"><td class="kmk-c0"></td><td colspan="7">Menunggu file data MO di folder 2026_simulation.</td></tr></tbody>
+        </table></div>
       </div>
 
-      <div class="card kmk-card kmk-trend">
+      <div class="card kmk-card kmk-trend" data-sim="AO">
         <div class="kmk-th"><div><h3>Definisi PI &mdash; Fulfill AO</h3><p>Threshold 24 jam</p></div></div>
         <ol class="kmk-rules">
           <li>Durasi (jam) = <code>TANGGAL_MANJA &minus; C_STATUSDATE</code></li>
@@ -1600,6 +1608,18 @@ button.kc-day.picked{background:var(--navy);color:#fff}
           <li>Jarak <code>LATITUDE_INS, LONGITUDE_INS</code> ke <code>LAT_RETAG_UT, LONG_RETAG_UT</code> lebih dari 50 m, order di-exclude. Jika ada kolom koordinat kosong, order tetap dihitung.</li>
           <li>Jika <code>C_ERRORCODE</code> = KENDALA PELANGGAN, durasi dikurangi <code>TGL_FO_AKHIR &minus; TGL_FO_AWAL</code> (jam).</li>
           <li>Durasi akhir lebih dari 24 jam = Not Comply, sampai dengan 24 jam = Comply.</li>
+        </ol>
+      </div>
+
+      <div class="card kmk-card kmk-trend" data-sim="MO" hidden>
+        <div class="kmk-th"><div><h3>Definisi PI &mdash; Fulfill MO</h3><p>Threshold: Logic 1 jam, Fisik 24 jam</p></div></div>
+        <ol class="kmk-rules">
+          <li>Jenis order: <code>TGL_MANJA</code> terisi = Fisik, kosong = Logic.</li>
+          <li>Durasi (jam) = <code>TGL_MANJA &minus; STATUS DATE</code>. Lebih dari threshold = Not Comply, selain itu Comply.</li>
+          <li><b>A:</b> <code>C_ERRORCODE</code> atau <code>C_ERRORCODE_AKHIR</code> berisi KENDALA PELANGGAN, order di-exclude.</li>
+          <li><b>B:</b> status = <code>CANCLWRK</code>, order di-exclude.</li>
+          <li>Real = Comply &divide; (All Order &minus; A &minus; B)</li>
+          <li>Belum ditentukan: titik akhir durasi untuk order Logic, karena <code>TGL_MANJA</code>-nya kosong.</li>
         </ol>
       </div>
     </div><!-- /page-kpisim -->
@@ -2335,6 +2355,10 @@ const pageTitles = { kpisim:'KPI 2026 Simulation', kpi:'KPI 2026', kpidef:'KPI D
 // Collapsible sidebar groups: group id → the page ids living inside it.
 // showPage() auto-expands whichever group owns the page being opened, so adding
 // a group means adding one line here rather than another if-branch below.
+function simShow(k){
+  document.querySelectorAll('#page-kpisim [data-sim]').forEach(e=>{ e.hidden = e.dataset.sim !== k; });
+  document.querySelectorAll('#simNav .kmk-btn').forEach(b=>b.classList.toggle('on', b.dataset.k === k));
+}
 const navGroups = {
   fileedit: ['converter', 'merger'],
   kpi:      ['kpi', 'kpisim', 'kpidef'],
