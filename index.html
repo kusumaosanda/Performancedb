@@ -1654,7 +1654,7 @@ button.kc-day.picked{background:var(--navy);color:#fff}
             <li>RE Exclude: <code>ERRORCODE_AWAL</code> atau <code>ERRORCODE_AKHIR</code> = KENDALA PELANGGAN (termasuk yang akhirnya <code>COMPWORK</code>), serta jarak pemasangan ke retag lebih dari 50 m (koordinat kosong tetap dihitung). Berlaku di semua bulan order tersebut muncul.</li>
             <li>Carry Over = bagian RE Gross yang dibuat sebelum bulan N.</li>
             <li>Belum diterapkan karena tidak ada kolom penandanya: pekerjaan non-partnership TIF, kendala IT Tools Telkomsel, program Telkomsel, order PT-2 dan PT-3.</li>
-            <li>Ach = Real &divide; target 75,17%. Data Desember sampai tanggal 22.</li>
+            <li>Ach = Real &divide; target 95,00%. Data Desember sampai tanggal 22.</li>
           </ol>
         </details>
         <div class="kmk-note">Territory dipetakan per STO: TIF memakai mapping struktur baru TIF, TSEL memakai mapping STO dashboard. Desember s.d. 22 Des.</div>
@@ -2409,7 +2409,7 @@ const SIM_KPI = [
     calc:v => { const src = $('simSrc').value, p = v.slice(0,6), m = v.slice(6);
       const [ok,nc,...x] = src==='PDA' ? p : src==='MIG' ? m : p.map((n,i)=>n+m[i]);
       const ex = x.reduce((t,n)=>t+n,0); return {cells:[ok,nc,ex,ok+nc+ex], ok, den:ok+nc, tot:ok+nc+ex, ex}; } },
-  { key:'PCRE', name:'PC/RE', target:75.17, data:SIM_PCRE, n:5, heads:['PC','RE Gross','Cancel','RE Exclude','RE Nett','Carry Over'],
+  { key:'PCRE', name:'PC/RE', target:95.00, data:SIM_PCRE, n:5, heads:['PC','RE Gross','Cancel','RE Exclude','RE Nett','Carry Over'],
     calc:([pc,gross,cancel,excl,carry]) => { const nett = gross-cancel-excl;
       return {cells:[pc,gross,cancel,excl,nett,carry], ok:pc, den:nett, tot:gross, ex:cancel+excl}; } },
 ];
