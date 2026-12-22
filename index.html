@@ -1698,7 +1698,7 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
           <div class="sim-dc sim-off"><h4>FFG</h4><p>Belum dihitung<br>Target <b>98,50%</b></p>
             <ul><li>Menunggu data dan rumus</li></ul></div>
         </div>
-        <div class="kmk-note">YTD 2026 = total order Januari s.d. 22 Desember (PC/RE: November dan Desember), bukan rata-rata persentase bulanan. Territory dipetakan per STO: TIF memakai mapping struktur baru TIF, TSEL memakai mapping STO dashboard.</div>
+        <div class="kmk-note">Data Desember s.d. 22 Desember. Territory dipetakan per STO: TIF memakai mapping struktur baru TIF, TSEL memakai mapping STO dashboard.</div>
       </div>
     </div><!-- /page-kpisim -->
 
@@ -2487,7 +2487,7 @@ function simCells(terr, months, match){
 }
 function simInit(){
   if(simReady) return; simReady = true;
-  $('simPeriod').innerHTML = simKeys.map(k => `<option value="${k}">${SIM_MON[+k.slice(4)-1]} ${k.slice(0,4)}</option>`).join('') + '<option value="YTD">YTD 2026</option>';
+  $('simPeriod').innerHTML = simKeys.map(k => `<option value="${k}">${SIM_MON[+k.slice(4)-1]} ${k.slice(0,4)}</option>`).join('');
   $('simPeriod').value = '202611';
   $('simTrArea').innerHTML = '<option value="">Nasional</option>' + simTree('TIF').map(a=>`<option value="${a.id}">${a.label}</option>`).join('');
   $('simNav').innerHTML = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn" data-g="${i}" onclick="simGo(${i})">${K.name}</button>`).join('');
@@ -2512,7 +2512,7 @@ function simWarnText(terr, per, months){
 }
 function simRender(){
   simInit();
-  const terr = $('simTerr').value, per = $('simPeriod').value, months = per==='YTD' ? simKeys : [per];
+  const terr = $('simTerr').value, per = $('simPeriod').value, months = [per];
   const tree = simTree(terr), rows = [];
   (function walk(ns){ ns.forEach(n => { rows.push(n); if(n.kids.length && simOpen.has(n.id)) walk(n.kids); }); })(tree);
   const head1 = '<th class="kmk-c0" rowspan="2">Wilayah</th>' + SIM_KPI.map((K,i)=>{
@@ -2621,7 +2621,7 @@ function simHot(id){
   if(!id) $('simTip').hidden = true;
 }
 function simMapRender(K, terr, per){
-  const months = per==='YTD' ? simKeys : [per], perName = per==='YTD' ? 'YTD 2026' : SIM_MON[+per.slice(4)-1]+' '+per.slice(0,4);
+  const months = [per], perName = SIM_MON[+per.slice(4)-1]+' '+per.slice(0,4);
   const A = Object.entries(SIM_AREAS).map(([id,g]) => ({ id, ...g, name:id.replace('AREA','Area'), s:simSum(K, terr, months, k=>k.startsWith(id+'|')) }));
   const has = A.filter(a => a.s.real!==null), min = has.length>1 ? Math.min(...has.map(a=>a.s.real)) : null;
   const odd = has.filter(a => a.s.real===min).length===1 ? has.find(a => a.s.real===min) : null;
