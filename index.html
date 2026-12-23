@@ -2507,7 +2507,7 @@ function simCells(terr, months, match){
 }
 function simInit(){
   if(simReady) return; simReady = true;
-  $('simPeriod').innerHTML = simKeys.map(k => `<option value="${k}">${SIM_MON[+k.slice(4)-1]} ${k.slice(0,4)}</option>`).join('');
+  $('simPeriod').innerHTML = simKeys.map(k => `<option value="${k}">${k.slice(0,4)}-${k.slice(4)}</option>`).join('');
   $('simPeriod').value = '202611';
   $('simNav').innerHTML = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn" data-g="${i}" onclick="simGo(${i})">${K.name}</button>`).join('');
   $('simLegend').innerHTML = '<span class="kmk-tlab">Target Q4&#39;27</span>' + SIM_KPI.map(K => `<span class="kmk-pill">${K.name}<b>${kmkPct(K.target)}%</b></span>`).join('');
