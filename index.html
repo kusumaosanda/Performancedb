@@ -491,6 +491,27 @@ tr.drop-below{box-shadow:inset 0 -3px 0 0 var(--teal)}
 .kpidef-trend tr.cur{background:rgba(56,189,248,.08)}
 .kpidef-trend tr.cur td{font-weight:800;color:var(--navy);border-bottom:none}
 .kpidef-tabs .dur-pkg-btn{font-size:.72rem}
+/* KPI Definition → versi KPI 2026 Simulation */
+.kds-frac{display:inline-flex;flex-direction:column;text-align:center;font-size:.86rem;font-weight:700;color:var(--navy);line-height:1.5}
+.kds-frac span:first-child{border-bottom:1.5px solid var(--navy);padding:0 10px 5px}
+.kds-frac span:last-child{padding:5px 10px 0}
+.kds-fx{background:var(--bg);border-radius:10px;padding:16px;text-align:center;overflow-x:auto}
+.kds-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.kds-meta>div,.kds-cols>div{border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.kds-meta b{display:block;font-size:.84rem;color:var(--navy);line-height:1.5}
+.kds-meta small,.kds-h{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.kds-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.kds-cols h4{margin:0 0 8px;font-size:.84rem;color:var(--navy)}
+.kds-cols ol{margin:0;padding-left:20px;font-size:.8rem;line-height:1.65;color:var(--text)}
+.kds-cols li{margin-bottom:6px}
+.kds-t{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+.kds-t th,.kds-t td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+.kds-t th:first-child,.kds-t td:first-child{text-align:left;font-weight:700;color:var(--navy)}
+.kds-t th{font-size:.74rem;color:var(--muted);font-weight:700}
+.kds-t .ind{color:var(--muted)}
+.kds-t tr.on td{background:rgba(127,29,29,.07)}
+.kds-t tbody tr{cursor:pointer}
+@media(max-width:820px){.kds-meta,.kds-cols{grid-template-columns:1fr}}
 .kpimap-row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:stretch}
 .kpimap-row+.kpimap-row{margin-top:16px}
 .kpimap-label{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:18px;color:#fff;font-weight:800;font-size:.86rem;letter-spacing:.4px;line-height:1.5;padding:14px 8px;text-transform:uppercase;gap:4px;box-shadow:0 4px 14px rgba(30,27,75,.18)}
@@ -1105,9 +1126,26 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
         </div>
         <div class="last-update-box">
           <div class="lu-label">Source</div>
-          <div class="lu-val" style="font-size:.72rem;line-height:1.5">WSA 2023<br>+ 3 Addenda</div>
+          <div class="lu-val" id="kpidefSrc" style="font-size:.72rem;line-height:1.5">WSA 2023<br>+ 3 Addenda</div>
         </div>
       </div>
+
+      <div class="tree-filter-bar" style="margin-bottom:16px">
+        <div class="filter-group"><label for="kpidefVer">Definisi</label>
+          <select id="kpidefVer" onchange="kdsVer(this.value)"><option value="2026" selected>KPI 2026 (komitmen 2025)</option><option value="sim">KPI 2026 Simulation (rencana berlaku 2027)</option></select></div>
+      </div>
+
+      <div id="kpidef-v-sim" style="display:none">
+        <div class="card kpidef-tabs" id="kdsTabs" style="margin-bottom:16px;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div class="card" id="kdsBody" style="margin-bottom:16px"></div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin:0 0 12px;font-size:1rem;color:var(--navy)">Target nasional per triwulan</h3>
+          <div style="overflow-x:auto"><table class="kds-t" id="kdsTbl"></table></div>
+          <p style="margin:10px 0 0;font-size:.76rem;color:var(--muted)">Target 2027 sudah disepakati. Target 2028 masih indikatif dan akan ditinjau di akhir 2027.</p>
+        </div>
+      </div>
+
+      <div id="kpidef-v-2026">
 
       <!-- Tabs -->
       <div class="card kpidef-tabs" style="margin-bottom:16px;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap">
@@ -1523,6 +1561,7 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
         </div>
       </div>
 
+      </div><!-- /kpidef-v-2026 -->
     </div>
 
     <!-- ══ KPI OVERVIEW (Mockup → KPI Overview) ══
@@ -2785,10 +2824,33 @@ const REKON_HIER = {
              SULAWESI:['BONE','KENDARI','MAKASSAR','MANADO','PALU','PARE-PARE','TERNATE'],
              PUMA:['AMBON','JAYAPURA','SORONG','TIMIKA']},
 };
+/* KPI Definition, versi "KPI 2026 Simulation": lima SLA Fulfillment dari WSA SLA Update 23 Okt 2026. */
+const KDS = [{"id": "ao", "tab": "TT AO", "nm": "Time to Fulfill: TTI (AO)", "lim": "1×24 jam", "t": [87, 89, 92, 95, 95, 95, 95, 95], "df": "Jumlah pelanggan yang berhasil Pasang Baru (PSB), diukur dari waktu appointment / MANJA sampai Provisioning Completed (PC), dalam kurun waktu kurang atau sama dengan limit waktu selama periode bulan berjalan.", "a": "Σ TTI AO yang selesai dalam limit waktu ≤ 1×24 jam", "b": "Σ Total order PC AO", "w": "Dari appointment time / MANJA pertama sampai PC.", "r": ["Threshold 1×24 jam.", "Pembagi memakai PC, karena aspek completeness sudah diukur terpisah lewat PC/RE AO.", "Pengukuran dimulai dari MANJA. Slot MANJA harus terbuka berdasarkan preferensi pelanggan, dengan ketersediaan dan transparansi slot dipenuhi oleh TIF.", "Sistem Remanja hanya dibuka atas permintaan pelanggan dan di bawah kendali Telkomsel.", "Order dengan sales tagging masuk dalam perhitungan selama akurasi tagging terpenuhi. Order dengan HomeID valid tidak memerlukan persyaratan ini.", "Untuk order dengan HomeID valid, lokasi pemasangan ONT oleh teknisi wajib berada di dalam poligon HomeID tersebut.", "Layanan yang diinstalasi sebelum jam MANJA: perhitungan TTI dinolkan dan dianggap WO Comply.", "Termasuk order PT-1 dengan penambahan tiang (untuk kemudahan rekonsiliasi; target end-state akan disesuaikan berdasarkan data TIF atas jumlah order dengan penambahan tiang)."], "x": ["Order AO tanpa MANJA (MANJA null). Perbaikan IT dari sisi TSEL dan TIF akan dilakukan untuk menghindari bug system yang menghasilkan MANJA null.", "MANJA di bulan N+1.", "Kesalahan tagging input dan lokasi instalasi di atas 50 meter.", "Pekerjaan instalasi yang dikerjakan Non-Partnership TIF.", "Kendala di IT Tools Telkomsel, contoh: getresponWSATask / Activation Task TSEL.", "Kendala pelanggan.", "Program Telkomsel, contoh: piloting program, implementasi program marketing tanpa komersialisasi (input order AO bundling dengan OTT, bundling dengan produk mobile)."]}, {"id": "mo", "tab": "TT MO", "nm": "Time to Fulfill: TT MO", "lim": "Logic 1 jam · Fisik 1×24 jam", "t": [80, 82, 85, 92, 95, 95, 95, 95], "df": "Jumlah pelanggan yang berhasil Modify Order (MO) dalam kurun waktu kurang atau sama dengan limit waktu, terhadap total RE Berkualitas MO pada periode pengukuran bulan berjalan.", "a": "Σ TTI MO yang selesai dalam limit waktu", "b": "Σ Total order RE Berkualitas MO", "w": "Dari appointment time / MANJA pertama sampai PC.", "r": ["Threshold MO Logic 1 jam, MO Fisik 1×24 jam.", "Pembagi memakai RE Berkualitas: RE dikurangi RE Cancel dan RE fallout kendala pelanggan maupun perangkat, termasuk NTE dan STB.", "Perhitungan memakai RE dalam periode pengukuran.", "Pengukuran MO Fisik dimulai dari MANJA. Slot MANJA harus terbuka berdasarkan preferensi pelanggan, dengan ketersediaan dan transparansi slot dipenuhi oleh TIF.", "Sistem Remanja hanya dibuka atas permintaan pelanggan dan di bawah kendali Telkomsel.", "Bila terjadi perbedaan milestone, TTI MO dihitung dari capture task OSS terkait."], "x": ["RE carry-over.", "Root cause di sisi Telkomsel.", "Order MO bulk atau program loyalty secara masif.", "WO yang terkendala inventory (ONT, STB tidak tersedia).", "Order terkendala pelanggan, ketidaksesuaian atribut yang menyebabkan stuck order, double input.", "Fallout dari sisi Telkomsel (a.l. SLCS, UPCF, AAA, CTA Data Empty)."]}, {"id": "pda", "tab": "TT PDA", "nm": "Time to Fulfill: TT PDA", "lim": "Same STO 1×24 jam · Different STO 2×24 jam", "t": [67, 71, 75, 80, 83, 87, 91, 95], "df": "Jumlah pelanggan yang berhasil Pindah Alamat (PDA) dalam kurun waktu kurang atau sama dengan limit waktu, terhadap total RE Berkualitas PDA pada periode pengukuran bulan berjalan.", "a": "Σ TTI PDA yang selesai dalam limit waktu", "b": "Σ Total order RE Berkualitas PDA", "w": "Dari appointment time / MANJA pertama (bila MANJA null, dari open order PDA pelanggan) sampai PC.", "r": ["Threshold PDA Same STO 1×24 jam, PDA Different STO 2×24 jam.", "Pembagi memakai RE Berkualitas: RE dikurangi RE Cancel dan RE fallout kendala pelanggan maupun perangkat, termasuk NTE dan STB.", "Perhitungan memakai RE dalam periode pengukuran.", "Pengukuran dimulai dari MANJA. Slot MANJA harus terbuka berdasarkan preferensi pelanggan, dengan ketersediaan dan transparansi slot dipenuhi oleh TIF.", "Sistem Remanja hanya dibuka atas permintaan pelanggan dan di bawah kendali Telkomsel.", "Order PDA beda STO: kriteria mengikuti TTI AO. Termasuk order PT-1 dengan penambahan tiang (untuk kemudahan rekonsiliasi; target end-state akan disesuaikan berdasarkan data TIF atas jumlah order dengan penambahan tiang).", "Order PDA same STO: ONT di lokasi lama diambil oleh teknisi."], "x": ["RE carry-over.", "Order PDA tanpa MANJA (MANJA null). Perbaikan IT dari sisi TSEL dan TIF akan dilakukan untuk menghindari bug system yang menghasilkan MANJA null.", "Beda STO: MANJA di bulan N+1.", "Beda STO: kesalahan tagging input dan lokasi instalasi di atas 50 meter.", "Beda STO: pekerjaan instalasi yang dikerjakan Non-Partnership TIF.", "Beda STO: program Telkomsel, contoh: piloting program, implementasi program marketing tanpa komersialisasi (input order AO bundling dengan OTT, bundling dengan produk mobile).", "Kendala pelanggan.", "Kendala di IT Tools Telkomsel, contoh: getresponWSATask / Activation Task TSEL.", "Order yang tidak diterima karena kesalahan sistem IT TSEL.", "Fallout (SLCS, UPCF, AAA, CTA Data Empty).", "Kesalahan input sistem (misalnya double order).", "Kendala ketersediaan NTE."]}, {"id": "pcre", "tab": "PC/RE AO", "nm": "PC/RE AO", "lim": "Carry-over maksimum 6 bulan", "t": [86, 88, 90, 93, 95, 95, 95, 95], "df": "Persentase penyelesaian order pasang baru (PC) di bulan berjalan dibandingkan dengan total RE yang melakukan MANJA pada bulan tersebut, baik yang baru diorder maupun carry-over dari 6 bulan sebelumnya, dikurangi order yang cancel serta fallout kendala pelanggan.", "a": "Σ PC (N)", "b": "( Σ RE (N) + Σ RE (Carry Over) ) − Σ RE (Cancel) − Σ RE (Fallout Kendala Pelanggan)", "w": "Dari tanggal milestone Register PSB sampai PC.", "r": ["Jumlah PC adalah total ProvComp yang ada di bulan N.", "Pembagi memakai RE Berkualitas agar attributable ke TIF: RE dikurangi RE Cancel dan RE fallout karena kendala pelanggan maupun perangkat, termasuk NTE dan STB. Termasuk RE carry-over.", "Carry-over hanya mencakup order yang tercatat dalam sistem, maksimum 6 bulan.", "Order dengan sales tagging masuk dalam perhitungan selama akurasi tagging terpenuhi."], "x": ["RE dengan MANJA di bulan N+1.", "Kesalahan tagging input dan lokasi instalasi di atas 50 meter.", "Pekerjaan instalasi yang dikerjakan Non-Partnership TIF.", "Kendala di IT Tools Telkomsel, contoh: getresponWSATask / Activation Task TSEL.", "Kendala pelanggan.", "Program Telkomsel, contoh: piloting program, implementasi program marketing tanpa komersialisasi (input order AO bundling dengan OTT, bundling dengan produk mobile).", "Order Non PT-1 (PT-2 dan PT-3)."]}, {"id": "ffg", "tab": "FFG", "nm": "Fulfillment Guarantee (FFG)", "lim": "60 hari setelah PC", "t": [97.6, 97.8, 97.9, 98.2, 98.4, 98.5, 98.5, 98.5], "df": "Rasio tidak terjadinya gangguan pada pelanggan Layanan TELKOMSEL pada segmen instalasi ODP ke ONT customer (PT-1) dalam jangka waktu threshold hari setelah pasang baru (PSB), menghitung PSB yang tidak terganggu selama periode limit hari terhadap total Provisioning Completed (PC).", "a": "Σ Jumlah order PSB tidak terganggu dalam threshold", "b": "Σ Total order PC", "w": "Dari tanggal PC tercatat di sistem sampai hari ke-60 setelah PC. Order PC termasuk order PS pada 60 hari sebelumnya.", "r": ["Threshold 60 hari.", "Pengukuran pada segmen instalasi ODP ke ONT customer (PT-1).", "Seluruh order yang valid sesuai definisi instalasi ODP ke ONT customer (PT-1) dimasukkan dalam perhitungan.", "Termasuk tiket SQM LOS.", "Tiket FFG diidentifikasi melalui tagging manual post-mortem (tanpa penambahan flagging di sistem), dan order termasuk dalam order PS 60 hari sebelumnya."], "x": ["GAMAS segmen distribusi dan transport.", "Tiket SQM Underspec.", "Actsol kendala pelanggan.", "Pelanggan Orbit, InetBHOME, WiFi Mesh, Reseller, dan Partnership Non TIF.", "Gangguan akibat kegiatan maintenance atau aktivitas dalam waktu pengerjaan dengan adanya CRA dan CRQ.", "Gangguan yang disebabkan segment ONT/STB (NTE Pelanggan) dan kendala perangkat Telkomsel.", "Kendala yang diakibatkan program marketing pihak Telkomsel.", "Gangguan content dan IPTV (solver Telkomsel).", "Misaddressed ticket."]}];
+const KDS_Q = ["Q1'27","Q2'27","Q3'27","Q4'27","Q1'28","Q2'28","Q3'28","Q4'28"];
+let kdsId = 'ao';
+function kdsVer(v){
+  const sim = v==='sim';
+  $('kpidef-v-sim').style.display = sim ? '' : 'none';
+  $('kpidef-v-2026').style.display = sim ? 'none' : '';
+  $('kpidefSrc').innerHTML = sim ? 'WSA SLA Update<br>23 Okt 2026' : 'WSA 2023<br>+ 3 Addenda';
+  if(sim) kdsShow(kdsId);
+}
+function kdsShow(id){
+  kdsId = id;
+  const k = KDS.find(x=>x.id===id), li = a => a.map(t=>`<li>${t}</li>`).join('');
+  $('kdsTabs').innerHTML = KDS.map(x=>`<button type="button" class="dur-pkg-btn${x.id===id?' active':''}" aria-pressed="${x.id===id}" onclick="kdsShow('${x.id}')">${x.tab}</button>`).join('');
+  $('kdsBody').innerHTML = `<h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--navy)">${k.nm}</h3>
+    <p style="margin:0 0 14px;font-size:.84rem;line-height:1.7;color:var(--text)">${k.df}</p>
+    <div class="kds-fx"><span class="kds-frac"><span>${k.a}</span><span>${k.b}</span></span></div>
+    <div class="kds-meta"><div><small>Limit</small><b>${k.lim}</b></div><div><small>Periode ukur</small><b>${k.w}</b></div><div><small>Sumber data</small><b>Dashboard UTOIP</b></div></div>
+    <div class="kds-cols"><div><h4>Ketentuan</h4><ol>${li(k.r)}</ol></div><div><h4>Tidak termasuk</h4><ol>${li(k.x)}</ol></div></div>`;
+  const f = v => v.toFixed(2).replace('.',',')+'%';
+  $('kdsTbl').innerHTML = `<thead><tr><th>KPI</th>${KDS_Q.map((q,i)=>`<th${i>3?' class="ind"':''}>${q}</th>`).join('')}</tr></thead><tbody>${KDS.map(x=>`<tr class="${x.id===id?'on':''}" onclick="kdsShow('${x.id}')"><td>${x.tab}</td>${x.t.map((v,i)=>`<td${i>3?' class="ind"':''}>${f(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
 function showKpiDefTab(tab, btn){
   document.querySelectorAll('.kpidef-tab').forEach(el=>el.style.display='none');
   const el = $('kpidef-'+tab); if(el) el.style.display='';
-  document.querySelectorAll('.kpidef-tabs .dur-pkg-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#kpidef-v-2026 .kpidef-tabs .dur-pkg-btn').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
 }
 /* Accordion: at most one sidebar group is expanded at a time.
