@@ -838,9 +838,9 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .mom-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:4px 8px}
 .mom-del:hover{color:var(--red)}
 /* KPI Overview (mockup) */
-#page-kpimock,#page-kpisim{--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#E2D5B8;--kt-wilh:#CDBB94;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
-#main:has(#page-kpimock.active),#main:has(#page-kpimock.active) .content,#main:has(#page-kpisim.active),#main:has(#page-kpisim.active) .content{min-width:0}
-#page-kpimock .kmk-card,#page-kpisim .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
+#page-kpimock,:is(#page-kpisim,#page-kpi4){--kt-head:#F0E9DA;--kt-alt:#F8F4EA;--kt-wil:#E2D5B8;--kt-wilh:#CDBB94;--kt-line:#E3DACB;--kt-soft:#F1ECE1}
+#main:has(#page-kpimock.active),#main:has(#page-kpimock.active) .content,#main:has(:is(#page-kpisim,#page-kpi4).active),#main:has(:is(#page-kpisim,#page-kpi4).active) .content{min-width:0}
+#page-kpimock .kmk-card,:is(#page-kpisim,#page-kpi4) .kmk-card{background:#fff;border:1px solid #E7E1D5;box-shadow:none;padding:18px 20px}
 .kmk-bar2{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .kmk-row{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:8px}
 .kmk-bar2 .tree-filter-bar{margin:0;padding:0;background:none;border:none;border-radius:0}
@@ -921,33 +921,33 @@ button.kc-day.picked{background:var(--navy);color:#fff}
 .kmk-pill b{font-weight:700;color:var(--navy)}
 .kmk-note{margin-top:12px;font-size:.7rem;color:var(--muted)}
 /* KPI 2026 Simulation: palet minimalis (abu-abu netral, satu aksen magenta) */
-body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted:#6F6F78;--border:#DDDDE2;--navy:#3A3A41;--navy2:#2A2A30;
+body:has(:is(#page-kpisim,#page-kpi4).active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted:#6F6F78;--border:#DDDDE2;--navy:#3A3A41;--navy2:#2A2A30;
   --teal:#C2185B;--teal2:#7B1157;--accent:#C2185B;--accent2:#7B1157;--accent-grad:linear-gradient(135deg,#D41B5C 0%,#7B1157 100%);--red:#C8174F;--green:#23814B}
-#page-kpisim{--kt-head:#F7F7F9;--kt-alt:#FBFBFC;--kt-wil:#F1F1F4;--kt-wilh:#3A3A41;--kt-line:#E3E3E8;--kt-soft:#EFEFF2}
-#page-kpisim .kmk-card{border:none;border-radius:12px;box-shadow:0 2px 10px rgba(30,30,40,.09)}
-#page-kpisim .kmk-btn.on{background:var(--accent-grad);border-color:transparent}
-#page-kpisim .kmk-tbl thead th.kmk-c0{color:#fff}
-#page-kpisim .kmk-tbl .kmk-c0{border-right:1px solid var(--kt-line)}
-#page-kpisim .kmk-tbl tfoot td{background:#ECECF0}
-#page-kpisim .kmk-tbl tfoot td.kmk-c0{background:#E2E2E7}
-#page-kpisim .kmk-tbl tr.l2 td.kmk-c0{color:var(--muted)}
-#page-kpisim .kmk-svg .kmk-line{stroke:var(--accent);stroke-width:2.8}
-#page-kpisim .kmk-svg .kmk-tgt{stroke:#1B1B20;stroke-width:1.6;opacity:1}
-#page-kpisim .kmk-svg .kmk-tgtl{fill:#1B1B20;opacity:1}
-#page-kpisim .kmk-svg .kmk-val,#page-kpisim .kmk-svg .kmk-cur{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-#page-kpisim .kmk-ttbl th,#page-kpisim .kmk-ttbl td{padding:7px 4px;font-size:.66rem}
-#page-kpisim .kmk-ttbl th:first-child,#page-kpisim .kmk-ttbl td:first-child{padding-left:8px}
-#page-kpisim .kmk-ttbl th{letter-spacing:0;font-size:.6rem}
+:is(#page-kpisim,#page-kpi4){--kt-head:#F7F7F9;--kt-alt:#FBFBFC;--kt-wil:#F1F1F4;--kt-wilh:#3A3A41;--kt-line:#E3E3E8;--kt-soft:#EFEFF2}
+:is(#page-kpisim,#page-kpi4) .kmk-card{border:none;border-radius:12px;box-shadow:0 2px 10px rgba(30,30,40,.09)}
+:is(#page-kpisim,#page-kpi4) .kmk-btn.on{background:var(--accent-grad);border-color:transparent}
+:is(#page-kpisim,#page-kpi4) .kmk-tbl thead th.kmk-c0{color:#fff}
+:is(#page-kpisim,#page-kpi4) .kmk-tbl .kmk-c0{border-right:1px solid var(--kt-line)}
+:is(#page-kpisim,#page-kpi4) .kmk-tbl tfoot td{background:#ECECF0}
+:is(#page-kpisim,#page-kpi4) .kmk-tbl tfoot td.kmk-c0{background:#E2E2E7}
+:is(#page-kpisim,#page-kpi4) .kmk-tbl tr.l2 td.kmk-c0{color:var(--muted)}
+:is(#page-kpisim,#page-kpi4) .kmk-svg .kmk-line{stroke:var(--accent);stroke-width:2.8}
+:is(#page-kpisim,#page-kpi4) .kmk-svg .kmk-tgt{stroke:#1B1B20;stroke-width:1.6;opacity:1}
+:is(#page-kpisim,#page-kpi4) .kmk-svg .kmk-tgtl{fill:#1B1B20;opacity:1}
+:is(#page-kpisim,#page-kpi4) .kmk-svg .kmk-val,:is(#page-kpisim,#page-kpi4) .kmk-svg .kmk-cur{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+:is(#page-kpisim,#page-kpi4) .kmk-ttbl th,:is(#page-kpisim,#page-kpi4) .kmk-ttbl td{padding:7px 4px;font-size:.66rem}
+:is(#page-kpisim,#page-kpi4) .kmk-ttbl th:first-child,:is(#page-kpisim,#page-kpi4) .kmk-ttbl td:first-child{padding-left:8px}
+:is(#page-kpisim,#page-kpi4) .kmk-ttbl th{letter-spacing:0;font-size:.6rem}
 .sim-s{outline:none;transition:opacity .18s}
 .sim-s .hit{fill:none;stroke:transparent;stroke-width:13;pointer-events:stroke}
 .sim-s .end{font-size:10.5px;font-weight:500}
 .sim-s.nas .end{fill:var(--accent);font-weight:700}
-#page-kpisim .kmk-svg .sim-s.ar .kmk-line{stroke:var(--ac);stroke-width:1.6}
+:is(#page-kpisim,#page-kpi4) .kmk-svg .sim-s.ar .kmk-line{stroke:var(--ac);stroke-width:1.6}
 .kmk-svg .sim-s circle.key{fill:var(--ac);stroke:none}
 .kmk-svg .sim-s.ar .pt circle:not(.kmk-low):not(.kmk-ring){fill:var(--ac)}
 .sim-s.ar .pt{opacity:0;pointer-events:none}
 .sim-s.ar.on .pt{opacity:1}
-#page-kpisim .kmk-svg .sim-s.ar.on .kmk-line{stroke-width:2.8}
+:is(#page-kpisim,#page-kpi4) .kmk-svg .sim-s.ar.on .kmk-line{stroke-width:2.8}
 .kmk-svg .sim-s.ar.on .end{fill:#3A3A41;font-weight:700}
 .hot .sim-s:not(.on){opacity:.28}
 .hot .sim-s:not(.on) .pt text{opacity:0}
@@ -1002,6 +1002,31 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
 .sim-dc.sim-off{background:#FAFAFB;border-style:dashed}
 @media(max-width:1100px){.sim-duo{grid-template-columns:minmax(0,1fr)}.sim-defs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 @media(prefers-reduced-motion:reduce){.sim-ar,.sim-li,.sim-dc,.sim-dc::before,.sim-dc li,.sim-s{transition:none}.sim-ar.on,.sim-li.on,.sim-dc:hover,.sim-dc ul li:hover{transform:none}}
+
+/* ── 4 Branch Priority ── */
+.p4-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.p4-card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(30,30,40,.09);padding:16px 18px;outline:none;transition:transform .18s,box-shadow .18s,opacity .18s}
+.p4-card:hover,.p4-card:focus-visible,.p4-card.on{transform:translateY(-3px);box-shadow:0 8px 22px rgba(30,30,40,.15)}
+.p4-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}
+.p4-hd h3{margin:0;font-size:1rem;color:var(--navy)}
+.p4-hd h3::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:7px}
+.p4-hd{min-height:42px}
+.p4-hd small{display:block;font-size:.68rem;font-weight:500;color:var(--muted);margin-top:2px;white-space:nowrap}
+.p4-hd b{font-size:1.25rem;color:var(--text);white-space:nowrap;text-align:right;line-height:1.1}
+.p4-hd b small{font-weight:500}
+.p4-r{display:grid;grid-template-columns:44px minmax(0,1fr) 56px;align-items:center;gap:3px 9px;padding:6px 0;border-top:1px solid #EDEDF1}
+.p4-r em{font-style:normal;font-size:.74rem;font-weight:600;color:var(--text)}
+.p4-r i{position:relative;display:block;height:7px;border-radius:4px;background:#E6E6EB}
+.p4-r i u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--red)}
+.p4-r.ok i u{background:var(--green)}
+.p4-r i s{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--navy)}
+.p4-r strong{font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--red)}
+.p4-r.ok strong{color:var(--green)}
+.p4-r small{grid-column:2/4;display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted)}
+.p4-hot .p4-card:not(.on){opacity:.5}
+#p4Tbl tbody tr.on td{background:#FBF1F5}
+@media(max-width:1180px){.p4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.p4-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1030,6 +1055,7 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
       <div class="nav-submenu" id="nav-sub-kpi">
         <a class="active" onclick="showPage('kpi')" id="nav-kpi">KPI 2026</a>
         <a onclick="showPage('kpisim')" id="nav-kpisim">KPI 2026 Simulation</a>
+        <a onclick="showPage('kpi4')" id="nav-kpi4">4 Branch Priority</a>
         <a onclick="showPage('kpidef')" id="nav-kpidef">KPI Definition</a>
       </div>
     </div>
@@ -1630,6 +1656,34 @@ body:has(#page-kpisim.active){--bg:#F1F1F3;--card:#FFFFFF;--text:#2E2E33;--muted
         <div class="kmk-note">Data Desember s.d. 22 Desember. Territory dipetakan per STO: TIF memakai mapping struktur baru TIF, TSEL memakai mapping STO dashboard.</div>
       </div>
     </div><!-- /page-kpisim -->
+
+    <!-- 4 BRANCH PRIORITY: data dan rumus sama dengan KPI 2026 Simulation -->
+    <div class="page" id="page-kpi4">
+      <div class="card kmk-card">
+        <div class="kmk-bar2" style="margin-bottom:0">
+          <div class="tree-filter-bar">
+            <div class="filter-group"><label>Periode</label><select id="p4Period" onchange="p4Render()"></select></div>
+            <div class="filter-group"><label>Territory</label><select id="p4Terr" onchange="p4Render()"><option value="TIF" selected>TIF</option><option value="TSEL">TSEL</option></select></div>
+          </div>
+        </div>
+        <div class="kmk-warn" id="p4Warn" style="margin:12px 0 0" hidden></div>
+      </div>
+      <div class="p4-grid" id="p4Cards" style="margin-top:16px"></div>
+      <div class="card kmk-card kmk-trend" style="margin-top:0">
+        <div class="kmk-th"><div><h3>Tren Bulanan</h3><p id="p4TrSub"></p></div></div>
+        <div class="kmk-nav" id="p4TrNav" style="margin-bottom:8px"></div>
+        <div id="p4TrChart"></div>
+        <div class="kmk-ttwrap"><table class="kmk-ttbl" id="p4TrTbl"></table></div>
+      </div>
+      <div class="card kmk-card kmk-trend">
+        <div class="kmk-row">
+          <div class="kmk-th" style="margin:0"><div><h3>Rincian per KPI</h3><p id="p4DtSub"></p></div></div>
+          <div class="kmk-nav" id="p4DtNav"></div>
+        </div>
+        <div class="kmk-scroll"><table class="kmk-tbl" id="p4Tbl"></table></div>
+        <div class="kmk-note">Definisi dan target sama dengan menu KPI 2026 Simulation. Data Desember s.d. 22 Desember. Jumlah order PDA per branch kecil, sehingga persentasenya mudah berubah.</div>
+      </div>
+    </div><!-- /page-kpi4 -->
 
     <div class="page" id="page-kpimock">
       <div class="mrg-warn" style="margin:0 0 16px">
@@ -2357,7 +2411,7 @@ async function fetchJSON(url){
 }
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
-const pageTitles = { kpisim:'KPI 2026 Simulation', kpi:'KPI 2026', kpidef:'KPI Definition', tracker:'Project Tracker', calendar:'Calendar of Event', converter:'File Converter', merger:'File Merger', devprogress:'Dev Progress', kpimock:'KPI Overview' };
+const pageTitles = { kpisim:'KPI 2026 Simulation', kpi4:'4 Branch Priority', kpi:'KPI 2026', kpidef:'KPI Definition', tracker:'Project Tracker', calendar:'Calendar of Event', converter:'File Converter', merger:'File Merger', devprogress:'Dev Progress', kpimock:'KPI Overview' };
 
 // Collapsible sidebar groups: group id → the page ids living inside it.
 // showPage() auto-expands whichever group owns the page being opened, so adding
@@ -2599,9 +2653,83 @@ function simMapRender(K, terr, per){
 }
 const navGroups = {
   fileedit: ['converter', 'merger'],
-  kpi:      ['kpi', 'kpisim', 'kpidef'],
+  kpi:      ['kpi', 'kpisim','kpi4', 'kpidef'],
   mockup:   ['kpimock'],
 };
+
+/* ─── 4 BRANCH PRIORITY ────────────────────────────────────────────────────
+   Memakai SIM_KPI dan simSum, jadi angkanya selalu sama dengan KPI 2026 Simulation. */
+const P4 = [
+  {id:'KARAWANG', name:'Karawang', area:'Area 2, Eastern Jabotabek', c:SIM_AC['AREA 2']},
+  {id:'PADANG', name:'Padang', area:'Area 1, Sumbagteng', c:SIM_AC['AREA 1']},
+  {id:'SIDOARJO', name:'Sidoarjo', area:'Area 3, Jatim', c:SIM_AC['AREA 3']},
+  {id:'BANJARMASIN', name:'Banjarmasin', area:'Area 4, Kalimantan', c:SIM_AC['AREA 4']},
+];
+let p4Ready = false, p4K = 0;
+const p4Match = b => k => k.endsWith('|'+b.id);
+const p4Hit = (K, v) => v !== null && Math.round(v*100)/100 >= K.target;
+function p4Hot(id){
+  $('page-kpi4').classList.toggle('p4-hot', !!id && id!=='NAS'); $('p4TrChart').classList.toggle('hot', !!id);
+  $('page-kpi4').querySelectorAll('[data-p4]').forEach(e => e.classList.toggle('on', e.dataset.p4===id));
+}
+function p4Bind(root){ root.querySelectorAll('[data-p4]').forEach(e => { e.onpointerenter = e.onfocus = () => p4Hot(e.dataset.p4); e.onpointerleave = e.onblur = () => p4Hot(null); }); }
+function p4Render(){
+  if(!p4Ready){ p4Ready = true;
+    $('p4Period').innerHTML = simKeys.map(k => `<option value="${k}">${k.slice(0,4)}-${k.slice(4)}</option>`).join('');
+    $('p4Period').value = '202611';
+  }
+  const terr = $('p4Terr').value, per = $('p4Period').value, prev = simKeys[simKeys.indexOf(per)-1];
+  const t = [];
+  if(SIM_MO_NOMANJA.includes(per)) t.push('Fulfill MO: TGL_MANJA kosong pada semua order bulan ini, sehingga seluruhnya dihitung Logic.');
+  P4.forEach(b => SIM_KPI.forEach(K => { const s = simSum(K, terr, [per], p4Match(b)); if(s.tot && s.ex/s.tot > .9) t.push(`${b.name}, ${K.name}: ${kmkPct(s.ex/s.tot*100)}% order di-exclude, Real hanya dari ${kmkInt(s.den)} order.`); }));
+  if(per==='202612') t.push('Data Desember baru sampai 22 Desember. PC/RE masih bisa naik, dan FFG masih bisa turun.');
+  $('p4Warn').hidden = !t.length; $('p4Warn').textContent = t.length ? 'Perhatian: ' + t.join(' ') : '';
+  $('p4Cards').innerHTML = P4.map(b => {
+    const S = SIM_KPI.map(K => ({K, s:simSum(K, terr, [per], p4Match(b)), p:prev ? simSum(K, terr, [prev], p4Match(b)).real : null})), has = S.filter(q => q.s.real!==null);
+    return `<div class="p4-card" data-p4="${b.id}" tabindex="0" style="--ac:${b.c}"><div class="p4-hd"><h3>${b.name}<small>${b.area}</small></h3><b>${has.filter(q=>p4Hit(q.K,q.s.real)).length} dari ${has.length}<small>KPI capai target</small></b></div>`
+      + S.map(({K,s,p}) => { const v = s.real, d = v===null||p===null ? null : v-p;
+        return `<div class="p4-r${p4Hit(K,v)?' ok':''}"><em>${K.key==='PCRE'?'PC/RE':K.key}</em><i><u style="width:${v===null?0:Math.min(100,v)}%"></u><s style="left:${K.target}%"></s></i><strong>${v===null?'–':kmkPct(v)+'%'}</strong>`
+          + `<small><span>Target ${kmkPct(K.target)}%</span><span>${d===null?'':(d>=0?'▲ ':'▼ ')+kmkPct(Math.abs(d))+' poin'}</span></small></div>`; }).join('') + '</div>';
+  }).join('');
+  p4Bind($('p4Cards'));
+  const nav = SIM_KPI.map((K,i)=>`<button type="button" class="kmk-btn${i===p4K?' on':''}" data-i="${i}">${K.name}</button>`).join('');
+  ['p4TrNav','p4DtNav'].forEach(id => { $(id).innerHTML = nav; $(id).querySelectorAll('.kmk-btn').forEach(x => x.onclick = () => { p4K = +x.dataset.i; p4Render(); }); });
+  p4Trend(terr, per); p4Detail(terr, per);
+}
+function p4Trend(terr, per){
+  const K = SIM_KPI[p4K], T0 = K.target, cur = simKeys.indexOf(per), n = simKeys.length, mon = simKeys.map(k => SIM_MON[+k.slice(4)-1]);
+  const mk = (id, name, c, match) => { const q = simKeys.map(m => simSum(K, terr, [m], match)); return { id, name, c, vals:q.map(v=>v.real), low:q.map((v,i)=>(v.tot && v.ex/v.tot > .9) || (K.key==='MO' && SIM_MO_NOMANJA.includes(simKeys[i]))) }; };
+  const S = P4.map(b => mk(b.id, b.name, b.c, p4Match(b))).concat(mk('NAS','Nasional','var(--accent)',null));
+  $('p4TrSub').textContent = `${K.name} · 4 branch dan Nasional · Territory ${terr} · Real per bulan` + (S.some(q=>q.low.some(Boolean)) ? ' · titik abu-abu = data tidak mewakili' : '');
+  const W=1040, H=300, L=44, R=92, T=36, B=26, ref = S.flatMap(q=>q.vals).filter(v=>v!==null).concat(T0);
+  let lo = Math.min(...ref), hi = Math.max(...ref);
+  const step = [.5,1,2,5,10,20,25].find(q => (hi-lo)/q <= 5) || 25;
+  lo = Math.max(0, Math.floor((lo-step*.2)/step)*step); hi = Math.min(100, Math.ceil(hi/step)*step);
+  const X = i => L + 24 + (W-L-R-36) * i/(n-1), Y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
+  let grid = ''; for(let v=lo; v<=hi+1e-9; v+=step) grid += `<line class="kmk-grid" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${String(v).replace('.',',')}%</text>`;
+  const ends = S.map(q => { let i = n-1; while(i>=0 && q.vals[i]===null) i--; q.at = i; q.ly = i<0 ? null : Y(q.vals[i]); return q; }).filter(q => q.at>=0).sort((x,y)=>x.ly-y.ly);
+  ends.forEach((q,i) => { if(i) q.ly = Math.max(q.ly, ends[i-1].ly+14); });
+  for(let i=ends.length-1, m=H-B-3; i>=0; i--, m=ends[i+1].ly-14) ends[i].ly = Math.min(ends[i].ly, m);
+  const draw = q => {
+    const runs = [[]]; q.vals.forEach((v,i)=> v===null ? runs.push([]) : runs[runs.length-1].push(`${X(i).toFixed(1)},${Y(v).toFixed(1)}`));
+    const ln = c => runs.filter(r=>r.length>1).map(r=>`<polyline class="${c}" points="${r.join(' ')}"/>`).join('');
+    const pts = q.vals.map((v,i)=> v===null ? '' : `${i===cur?`<circle class="kmk-ring" cx="${X(i)}" cy="${Y(v)}" r="9"/>`:''}<circle class="${q.low[i]?'kmk-low':v>=T0?'kmk-ok':'kmk-no'}" cx="${X(i)}" cy="${Y(v)}" r="${i===cur?6:4.5}"><title>${q.name}, ${mon[i]}: ${kmkPct(v)}%</title></circle><text class="${i===cur?'kmk-cur':'kmk-val'}" x="${X(i)}" y="${Y(v)-13}" text-anchor="middle">${kmkPct(v)}</text>`).join('');
+    const say = q.vals.map((v,i)=> v===null ? '' : `${mon[i]} ${kmkPct(v)}%`).filter(Boolean).join(', ');
+    return `<g class="sim-s ar" data-p4="${q.id}" style="--ac:${q.c}" tabindex="0" role="img" aria-label="${q.name}: ${say||'belum ada data'}">${ln('kmk-line')}<g class="pt">${pts}</g>${q.at<0?'':`<circle class="key" cx="${X(q.at)}" cy="${Y(q.vals[q.at])}" r="3"/><text class="end" x="${X(q.at)+12}" y="${q.ly+4}">${q.name}</text>`}${ln('hit')}</g>`;
+  };
+  const months = mon.map((m,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle"${i===cur?' class="kmk-cur"':''}>${m.slice(0,3)}</text>`).join('');
+  $('p4TrChart').innerHTML = `<svg class="kmk-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Tren Real ${K.name} 2026, 4 branch dan Nasional">${grid}<line class="kmk-axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`
+    + `<line class="kmk-tgt" x1="${L}" x2="${W-R}" y1="${Y(T0)}" y2="${Y(T0)}"/><line class="kmk-tgt" x1="${W-122}" x2="${W-98}" y1="10" y2="10"/><text class="kmk-tgtl" x="${W}" y="14" text-anchor="end">Target ${kmkPct(T0)}%</text>${S.map(draw).join('')}${months}</svg>`;
+  p4Bind($('p4TrChart'));
+  $('p4TrTbl').innerHTML = `<thead><tr><th>Real (%)</th>${mon.map((m,i)=>`<th class="${i===cur?'cur':''}">${m.slice(0,3)}</th>`).join('')}</tr></thead><tbody>`
+    + S.map(q => `<tr data-p4="${q.id}"><td>${q.name}</td>${q.vals.map((v,i)=> `<td class="${i===cur?'cur ':''}${v===null?'':v>=T0?'up':'dn'}">${v===null?'–':kmkPct(v)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+function p4Detail(terr, per){
+  const K = SIM_KPI[p4K]; $('p4DtSub').textContent = `${K.name} · ${SIM_MON[+per.slice(4)-1]} ${per.slice(0,4)} · Territory ${terr}`;
+  const row = (id, name, match) => { const s = simSum(K, terr, [per], match), c = s.real===null ? '' : s.real>=K.target ? 'kmk-good' : 'kmk-bad', v = x => s.tot ? x : '–';
+    return `<tr${id?` data-p4="${id}"`:''}><td class="kmk-c0"><span class="kmk-lab">${name}</span></td>${s.cells.map(x=>`<td>${v(kmkInt(x))}</td>`).join('')}<td class="kmk-key ${c}">${s.real===null?'–':kmkPct(s.real)+'%'}</td><td class="kmk-key ${c}">${s.real===null?'–':kmkPct(s.real/K.target*100)+'%'}</td></tr>`; };
+  $('p4Tbl').innerHTML = `<thead><tr><th class="kmk-c0">Branch</th>${K.heads.concat(['Real','Ach']).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${P4.map(b=>row(b.id,b.name,p4Match(b))).join('')}</tbody><tfoot>${row('','Nasional',null)}</tfoot>`;
+}
 
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -2619,6 +2747,7 @@ function showPage(id){
   if(id==='calendar') calRender();
   if(id==='kpimock') kmkRender();
   if(id==='kpisim') simRender();
+  if(id==='kpi4') p4Render();
 }
 
 /* ─── KPI OVERVIEW (mockup) ────────────────────────────────────────────────
